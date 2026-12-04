@@ -37,7 +37,7 @@ npm run dev                   # http://localhost:5173
 2. **Faturalandırma:** Projeyi **Blaze (kullandıkça öde)** planına geçir. Storage ve Cloud Functions bunu gerektirir; okul ölçeğindeki kullanım ücretsiz kotalar içinde kalır. **Google Cloud › Faturalandırma › Bütçeler** bölümünden 50 TL gibi bir bütçe uyarısı kurman önerilir.
 3. **Authentication › Sign-in method:** **E-posta/Şifre** ve **Google**'ı etkinleştir.
 4. **Firestore Database › Veritabanı oluştur:** konum `eur3 (europe-west)`, üretim modu.
-5. **Storage › Başlayın:** aynı bölge.
+5. **Storage › Başlayın:** konum olarak **`us-central1`** seç. Yeni Storage alanlarında ücretsiz kota (Always Free) yalnızca `us-central1`, `us-east1` ve `us-west1` bölgelerinde geçerli; Avrupa bölgesi seçilirse küçük de olsa ücret çıkar. Bölge sonradan değiştirilemez.
 6. **Proje ayarları › Genel › Web uygulaması (</>)** ekle; `firebaseConfig` değerlerini `.env` dosyasına yaz:
 
 ```
