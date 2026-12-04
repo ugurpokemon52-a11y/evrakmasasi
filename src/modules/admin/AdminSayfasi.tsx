@@ -28,7 +28,7 @@ function Istatistik() {
     const say = async (et: string, q: Parameters<typeof getCountFromServer>[0]) => { try { return [et, (await getCountFromServer(q)).data().count] as [string, number]; } catch { return [et, '—'] as [string, string]; } };
     Promise.all([
       say('Kullanıcı', collection(fbDb(), 'users')),
-      say('Premium kullanıcı', query(collection(fbDb(), 'users'), where('paket', '==', 'premium'))),
+      say('Profili tamamlanmış', query(collection(fbDb(), 'users'), where('profilTamam', '==', true))),
       say('Üretilen belge', collectionGroup(fbDb(), 'dosyalar')),
       say('Yıllık plan', collectionGroup(fbDb(), 'planlar')),
       say('Hazır evrak', collection(fbDb(), 'arsiv')),
@@ -256,14 +256,11 @@ function Kullanicilar() {
       {durum && <Uyari tur={durum.tur}>{durum.m}</Uyari>}
       <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900">
         <table className="min-w-full text-sm">
-          <thead className="bg-slate-50 text-left dark:bg-slate-800"><tr><th className="px-3 py-2">Ad soyad</th><th>E-posta</th><th>Okul</th><th>Kayıt</th><th>Rol</th><th>Paket</th></tr></thead>
+          <thead className="bg-slate-50 text-left dark:bg-slate-800"><tr><th className="px-3 py-2">Ad soyad</th><th>E-posta</th><th>Okul</th><th>Kayıt</th><th>Rol</th><th>Profil</th></tr></thead>
           <tbody>{g.map(u => (
             <tr key={u.uid} className="border-t border-slate-100 dark:border-slate-800">
               <td className="px-3 py-2 font-medium">{u.adSoyad || '—'}</td><td>{u.eposta}</td><td className="max-w-56 truncate">{u.ilce} {u.okulAdi}</td><td>{tarihTR(u.olusturma)}</td><td>{u.rol}</td>
-              <td><select aria-label={`${u.adSoyad} paketi`} className="rounded-lg border border-slate-300 px-2 py-1 dark:border-slate-700 dark:bg-slate-900" value={u.paket} onChange={async e => {
-                try { await updateDoc(doc(fbDb(), 'users', u.uid), { paket: e.target.value }); setL(l.map(x => (x.uid === u.uid ? { ...x, paket: e.target.value as KullaniciProfili['paket'] } : x))); }
-                catch (x) { setDurum({ tur: 'hata', m: hataMesaji(x) }); }
-              }}><option value="ucretsiz">Ücretsiz</option><option value="premium">Premium</option></select></td>
+              <td>{u.profilTamam ? 'Tamam' : 'Eksik'}</td>
             </tr>
           ))}</tbody>
         </table>

@@ -7,8 +7,6 @@ const YOLLAR: Record<string, string> = {
   arsiv: 'M3 5h18v4H3zM5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4',
   gorev: 'M8 3v3M16 3v3M4 7h16v13H4zM8 12h3v3H8z',
   okul: 'M3 10l9-5 9 5-9 5zM7 12v5c0 1 2 3 5 3s5-2 5-3v-5M21 10v6',
-  oda: 'M7 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM17 10a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM2 20a5 5 0 0 1 10 0M12 20a5 5 0 0 1 10 0',
-  paket: 'M12 3l8 4v10l-8 4-8-4V7zM4 7l8 4 8-4M12 11v10',
   dosya: 'M3 6a1 1 0 0 1 1-1h5l2 2h9a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z',
   ev: 'M3 11l9-7 9 7M5 10v10h5v-6h4v6h5V10',
   kisi: 'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0',

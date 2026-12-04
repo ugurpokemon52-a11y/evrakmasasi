@@ -7,7 +7,7 @@ import { egitimYili } from '@/lib/format';
 import { AcikGorevler } from '@/modules/schools/gorevler';
 
 const SSS: [string, string][] = [
-  ['EvrakMasası ücretli mi?', 'Ücretsiz planla her ay sınırlı sayıda belge üretebilirsin. Daha fazlasına ihtiyacın olursa yıllık paketlerden birine geçebilirsin; paketlerin kotaları “Paketler” sayfasında karşılaştırılır.'],
+  ['EvrakMasası ücretli mi?', 'Hayır. Bütün modüller herkese açık ve ücretsiz; belge üretme sınırı yok.'],
   ['Belgelerimde okul ve müdür bilgileri nasıl yer alıyor?', 'Kayıt olurken girdiğin okul, il-ilçe ve müdür bilgileri her belgenin başlığına ve “Uygundur” imza alanına kendiliğinden yazılır. Bilgiler değişirse profilinden güncellemen yeterli.'],
   ['Hangi dosya biçimlerinde çıktı alabilirim?', 'Planlar ve tutanaklar Word (.docx), tablolar Excel (.xlsx), raporlar PDF olarak üretilir. Ürettiğin her belge “Dosyalarım” sayfasında saklanır.'],
   ['Yıllık planlardaki haftalar nasıl belirleniyor?', 'Haftalar o yılın çalışma takvimine göre oluşur; ara tatil, yarıyıl tatili, resmi tatiller ve sınav haftaları kendiliğinden işaretlenir.'],
@@ -64,7 +64,7 @@ export default function AnaSayfa() {
             <div className="mt-7 flex flex-wrap gap-3">
               {kullanici ? <LinkButon to="/planlar" tur="vurgu">Plan hazırla</LinkButon> : <LinkButon to="/giris" tur="vurgu">Giriş yap</LinkButon>}
               <Link to="/arsiv" className="inline-flex min-h-11 items-center rounded-xl border border-white/30 px-4 font-semibold hover:bg-white/10">Hazır evrakları gör</Link>
-              <Link to="/paketler" className="inline-flex min-h-11 items-center rounded-xl px-4 font-semibold text-marka-100 hover:bg-white/10">Paketler</Link>
+              <Link to="/oturma-plani" className="inline-flex min-h-11 items-center rounded-xl px-4 font-semibold text-marka-100 hover:bg-white/10">Oturma planını dene</Link>
             </div>
           </div>
           <div className="mx-auto aspect-[52/38] w-full max-w-md md:max-w-none"><MasaCizimi /></div>
@@ -98,7 +98,7 @@ export default function AnaSayfa() {
       <section className="grid gap-6 border-t border-slate-200 py-10 md:grid-cols-[1fr_2fr] dark:border-slate-800">
         <div>
           <h2 className="text-2xl font-bold text-slate-900 dark:text-white">Sıkça sorulanlar</h2>
-          <p className="mt-1 text-slate-600 dark:text-slate-400">Aklına takılan başka bir şey olursa profil sayfasından bize yazabilirsin.</p>
+          <p className="mt-1 text-slate-600 dark:text-slate-400">Aklına takılan başka bir şey olursa okulunun koordinatörüne ya da yöneticine sorabilirsin.</p>
         </div>
         <div className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
           {SSS.map(([s, c]) => (

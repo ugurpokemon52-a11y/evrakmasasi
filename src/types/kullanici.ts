@@ -11,7 +11,6 @@ export const KADEMELER: { deger: Kademe; ad: string }[] = [
 ];
 
 export type Rol = 'ogretmen' | 'admin';
-export type Paket = 'ucretsiz' | 'premium';
 
 /** users/{uid} belgesi */
 export interface KullaniciProfili {
@@ -26,7 +25,6 @@ export interface KullaniciProfili {
   okulAdi: string;
   mudurAdi: string;
   rol: Rol;
-  paket: Paket;
   profilTamam: boolean;
   olusturma: Timestamp | null;
   guncelleme: Timestamp | null;

@@ -83,7 +83,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const { user } = await createUserWithEmailAndPassword(fbAuth(), eposta.trim(), sifre);
     await updateProfile(user, { displayName: a.adSoyad });
     await setDoc(doc(fbDb(), 'users', user.uid), {
-      ...a, uid: user.uid, eposta: user.email ?? eposta.trim(), rol: 'ogretmen', paket: 'ucretsiz',
+      ...a, uid: user.uid, eposta: user.email ?? eposta.trim(), rol: 'ogretmen',
       profilTamam: profilEksikleri(a).length === 0, olusturma: serverTimestamp(), guncelleme: serverTimestamp()
     });
   }, []);
@@ -94,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (!(await getDoc(ref)).exists()) {
       await setDoc(ref, {
         uid: user.uid, eposta: user.email ?? '', adSoyad: user.displayName ?? '', brans: '', kademe: '', il: '', ilce: '',
-        okulId: null, okulAdi: '', mudurAdi: '', rol: 'ogretmen', paket: 'ucretsiz', profilTamam: false,
+        okulId: null, okulAdi: '', mudurAdi: '', rol: 'ogretmen', profilTamam: false,
         olusturma: serverTimestamp(), guncelleme: serverTimestamp()
       });
     }

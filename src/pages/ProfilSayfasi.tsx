@@ -50,7 +50,7 @@ export default function ProfilSayfasi({ tamamla }: { tamamla?: boolean }) {
       {!tamamla && profil && (
         <div className="kart mb-5 grid gap-1 text-sm sm:grid-cols-3">
           <div><span className="text-slate-500">E-posta</span><p className="truncate font-medium">{profil.eposta}</p></div>
-          <div><span className="text-slate-500">Paket</span><p className="font-medium">{profil.paket === 'premium' ? 'Premium' : 'Ücretsiz'}</p></div>
+          <div><span className="text-slate-500">Yetki</span><p className="font-medium">{profil.rol === 'admin' ? 'Yönetici' : 'Öğretmen'}</p></div>
           <div><span className="text-slate-500">Üyelik tarihi</span><p className="font-medium">{tarihTR(profil.olusturma) || '—'}</p></div>
         </div>
       )}

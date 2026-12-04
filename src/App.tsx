@@ -2,7 +2,6 @@ import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
 import KorumaliRota, { AdminRota, MisafirRota } from '@/components/KorumaliRota';
 import AppLayout from '@/components/layout/AppLayout';
-import { MODULLER } from '@/components/layout/menu';
 import { SayfaYukleniyor } from '@/components/ui';
 import AnaSayfa from '@/pages/AnaSayfa';
 import Bulunamadi from '@/pages/Bulunamadi';
@@ -11,7 +10,6 @@ const GirisSayfasi = lazy(() => import('@/pages/GirisSayfasi'));
 const KayitSayfasi = lazy(() => import('@/pages/KayitSayfasi'));
 const SifremiUnuttum = lazy(() => import('@/pages/SifremiUnuttum'));
 const ProfilSayfasi = lazy(() => import('@/pages/ProfilSayfasi'));
-const ModulYakinda = lazy(() => import('@/pages/ModulYakinda'));
 const PlanlarSayfasi = lazy(() => import('@/modules/plans/pages/PlanlarSayfasi'));
 const YeniPlanSayfasi = lazy(() => import('@/modules/plans/pages/YeniPlanSayfasi'));
 const PlanDuzenleSayfasi = lazy(() => import('@/modules/plans/pages/PlanDuzenleSayfasi'));
@@ -30,9 +28,6 @@ const SinavListesi = lazy(() => import('@/modules/exam-analysis/pages/SinavSayfa
 const SinavSayfasi = lazy(() => import('@/modules/exam-analysis/pages/SinavSayfalari').then(m => ({ default: m.SinavSayfasi })));
 
 const gec = (n: ReactNode) => <Suspense fallback={<SayfaYukleniyor />}>{n}</Suspense>;
-
-/** Giriş yapmadan da açılabilen modüller (ilgili aşamalarda içerik açık okunur, etkileşim giriş ister). */
-const ACIK_MODULLER = ['/arsiv', '/sinav-gorevleri', '/okullar', '/oda', '/paketler', '/oturma-plani'];
 
 const router = createBrowserRouter([
   {
@@ -63,11 +58,6 @@ const router = createBrowserRouter([
       { path: '/sinav-gorevleri', element: gec(<SinavGorevleriSayfasi />) },
       { path: '/admin', element: gec(<AdminRota><AdminSayfasi /></AdminRota>) },
       { path: '/admin/:sekme', element: gec(<AdminRota><AdminSayfasi /></AdminRota>) },
-      // Henüz yazılmamış modüller (Aşama 6+)
-      ...MODULLER.filter(m => m.asama > 5).map(m => ({
-        path: m.yol + '/*',
-        element: gec(ACIK_MODULLER.includes(m.yol) ? <ModulYakinda /> : <KorumaliRota><ModulYakinda /></KorumaliRota>)
-      })),
       { path: '*', element: <Bulunamadi /> }
     ]
   }
