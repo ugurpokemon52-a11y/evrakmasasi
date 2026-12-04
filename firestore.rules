@@ -1,0 +1,56 @@
+rules_version = '2';
+
+// Aşama 1 kuralları. Sonraki aşamalarda modül koleksiyonları eklenecek.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function girisli() { return request.auth != null; }
+    function admin() { return girisli() && request.auth.token.admin == true; }
+    function kendisi(uid) { return girisli() && request.auth.uid == uid; }
+
+    // Kullanıcının değiştirebileceği profil alanları
+    function profilAlanlari() {
+      return ['adSoyad', 'brans', 'kademe', 'il', 'ilce', 'okulId', 'okulAdi', 'mudurAdi', 'profilTamam', 'guncelleme'];
+    }
+    function metinGecerli(alan, enFazla) {
+      return request.resource.data[alan] is string && request.resource.data[alan].size() <= enFazla;
+    }
+    function profilGecerli() {
+      return metinGecerli('adSoyad', 80) && metinGecerli('brans', 80) && metinGecerli('il', 40)
+        && metinGecerli('ilce', 60) && metinGecerli('okulAdi', 160) && metinGecerli('mudurAdi', 80)
+        && request.resource.data.kademe in ['', 'okul-oncesi', 'ilkokul', 'ortaokul', 'lise', 'mesleki']
+        && (request.resource.data.okulId == null || request.resource.data.okulId is string)
+        && request.resource.data.profilTamam is bool;
+    }
+
+    match /users/{uid} {
+      allow read: if kendisi(uid) || admin();
+
+      // Kayıt: rol ve paket kullanıcı tarafından yükseltilemez.
+      allow create: if kendisi(uid)
+        && request.resource.data.uid == uid
+        && request.resource.data.rol == 'ogretmen'
+        && request.resource.data.paket == 'ucretsiz'
+        && profilGecerli();
+
+      // Güncelleme: yalnızca profil alanları değişebilir.
+      allow update: if (kendisi(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(profilAlanlari())
+          && profilGecerli())
+        || admin();
+
+      allow delete: if admin();
+    }
+
+    // Okul veritabanı: herkes okuyabilir, yalnızca admin yazar.
+    match /okullar/{okulId} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    // Tanımlanmamış her şey kapalı.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

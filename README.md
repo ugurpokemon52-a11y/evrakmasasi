@@ -1,0 +1,110 @@
+# EvrakMasası
+
+Öğretmenler için evrak asistanı: plan ve tutanak üretimi, staj koordinatörlüğü, sınav analizi, oturma planı ve öğretmenler odası.
+
+**Teknoloji:** React 18 · Vite 6 · TypeScript · Tailwind CSS 4 · Firebase (Auth, Firestore, Storage, Hosting)
+
+## Aşama durumu
+
+| Aşama | İçerik | Durum |
+|---|---|---|
+| 1 | İskelet, Firebase, giriş/kayıt, profil, ana sayfa, tema, yönlendirme | ✅ |
+| 2 | Plan ve evrak üretici + Dosyalarım | ⏳ |
+| 3 | Oturma planı + sınav analizi | ⏳ |
+| 4 | Mesleki eğitim / staj + öğrenci paneli | ⏳ |
+| 5 | Hazır evrak arşivi, okul veritabanı, sınav görevleri, admin paneli | ⏳ |
+| 6 | Öğretmenler odası | ⏳ |
+| 7 | Paketler/kota, güvenlik kuralları, dağıtım | ⏳ |
+
+## Kurulum
+
+Gerekenler: Node.js 20 veya üstü, bir Google hesabı.
+
+```bash
+npm install
+cp .env.example .env      # Windows: copy .env.example .env
+npm run dev               # http://localhost:5173
+```
+
+`.env` boşken uygulama açılır, üstte turuncu bir uyarı çıkar ve giriş gerektiren sayfalar çalışmaz.
+
+### Firebase projesini bağlama
+
+1. <https://console.firebase.google.com> › **Proje ekle** (ör. `evrakmasasi`).
+2. **Build › Authentication › Başlayın** › Sign-in method: **E-posta/Şifre** ve **Google**'ı etkinleştir.
+3. **Build › Firestore Database › Veritabanı oluştur** › konum `eur3 (europe-west)` › üretim modu.
+4. **Build › Storage › Başlayın** (Blaze planı isteyebilir; Aşama 2'ye kadar gerekmez).
+5. **Proje ayarları › Genel › Uygulamalarınız › Web (</>)** › uygulamayı kaydet › çıkan `firebaseConfig` değerlerini `.env` dosyasına yaz:
+
+```
+VITE_FIREBASE_API_KEY=...
+VITE_FIREBASE_AUTH_DOMAIN=evrakmasasi.firebaseapp.com
+VITE_FIREBASE_PROJECT_ID=evrakmasasi
+VITE_FIREBASE_STORAGE_BUCKET=evrakmasasi.firebasestorage.app
+VITE_FIREBASE_MESSAGING_SENDER_ID=...
+VITE_FIREBASE_APP_ID=...
+```
+
+6. Güvenlik kurallarını yükle:
+
+```bash
+npm i -g firebase-tools
+firebase login
+firebase use --add            # projeyi seç, takma ad: default
+firebase deploy --only firestore:rules,storage
+```
+
+### Okul listesini yükleme
+
+Kayıt formundaki okul seçimi `okullar` koleksiyonundan gelir. Bir ilçede okul yoksa öğretmen okulunun adını elle yazar.
+
+```bash
+# Proje ayarları › Hizmet hesapları › Yeni özel anahtar → proje köküne service-account.json
+node scripts/okul-yukle.mjs scripts/okullar.ornek.json
+```
+
+Kendi listenizi aynı biçimde (`kurumKodu, ad, il, ilce, tur`) hazırlayıp yükleyebilirsiniz.
+
+### Admin yetkisi
+
+```bash
+node scripts/admin-yap.mjs eposta@ornek.com
+```
+
+### Emülatörle yerel çalışma (isteğe bağlı)
+
+```bash
+firebase emulators:start      # ayrı bir terminalde
+# .env içinde VITE_USE_EMULATORS=1
+npm run dev
+```
+
+## Komutlar
+
+| Komut | İş |
+|---|---|
+| `npm run dev` | Geliştirme sunucusu |
+| `npm run build` | Tip kontrolü + üretim derlemesi (`dist/`) |
+| `npm run preview` | Derlenmiş sürümü yerelde aç |
+| `firebase deploy --only hosting` | Firebase Hosting'e yayınla |
+
+## Klasör yapısı
+
+```
+src/
+  App.tsx                 rotalar
+  main.tsx                sağlayıcılar (tema, oturum)
+  index.css               Tailwind teması (koyu mavi + turuncu)
+  lib/                    firebase, tarih biçimleri (dd.MM.yyyy), hata mesajları, branş listesi
+  contexts/               AuthContext (giriş, kayıt, profil), TemaContext (açık/koyu)
+  types/kullanici.ts      kullanıcı profili modeli
+  components/             arayüz parçaları, üst/alt menü, korumalı rota, profil formu
+  pages/                  ana sayfa, giriş, kayıt, şifre yenileme, profil, 404
+  modules/
+    schools/              il-ilçe verisi (81 il, 973 ilçe), okul seçici, okul servisi
+    plans/ documents/ staj/ exam-analysis/ seating/ community/   (sonraki aşamalar)
+scripts/                  okul yükleme, admin yetkisi, il-ilçe üretme
+firestore.rules  storage.rules  firebase.json
+```
+
+İl-ilçe listesi [turkey-neighbourhoods](https://github.com/muratgozel/turkey-neighbourhoods) (MIT) paketinden üretilmiştir.

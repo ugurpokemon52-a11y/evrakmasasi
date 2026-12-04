@@ -1,0 +1,5 @@
+[
+  { "kurumKodu": "ornek-0001", "ad": "Orhan Yücel Kız Mesleki ve Teknik Anadolu Lisesi", "il": "Artvin", "ilce": "Arhavi", "tur": "Mesleki ve Teknik Anadolu Lisesi" },
+  { "kurumKodu": "ornek-0002", "ad": "Arhavi Anadolu Lisesi", "il": "Artvin", "ilce": "Arhavi", "tur": "Anadolu Lisesi" },
+  { "kurumKodu": "ornek-0003", "ad": "Arhavi Ortaokulu", "il": "Artvin", "ilce": "Arhavi", "tur": "Ortaokul" }
+]

@@ -1,0 +1,41 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --color-marka-50: #eff4ff;
+  --color-marka-100: #dbe6fe;
+  --color-marka-200: #bfd3fe;
+  --color-marka-300: #93b4fd;
+  --color-marka-400: #6090fa;
+  --color-marka-500: #3b6cf6;
+  --color-marka-600: #2550eb;
+  --color-marka-700: #1d3fd8;
+  --color-marka-800: #1e35af;
+  --color-marka-900: #1e3a8a;
+  --color-marka-950: #172554;
+  --color-vurgu-50: #fff7ed;
+  --color-vurgu-100: #ffedd5;
+  --color-vurgu-400: #fb923c;
+  --color-vurgu-500: #f97316;
+  --color-vurgu-600: #ea580c;
+  --color-vurgu-700: #c2410c;
+}
+
+@layer base {
+  html { -webkit-tap-highlight-color: transparent; }
+  body { overflow-x: clip; @apply bg-slate-50 text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-100; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { @apply outline-2 outline-offset-2 outline-vurgu-500; }
+}
+
+@layer components {
+  .kart { @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900; }
+  .etiket { @apply mb-1 block text-sm font-medium text-slate-600 dark:text-slate-300; }
+  .girdi { @apply block w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-base text-slate-900 placeholder:text-slate-400 focus:border-marka-600 focus:ring-2 focus:ring-marka-200 focus:outline-none disabled:opacity-60 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:focus:ring-marka-900; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
