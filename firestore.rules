@@ -1,12 +1,17 @@
 rules_version = '2';
 
-// Aşama 3 kuralları. Sonraki aşamalarda modül koleksiyonları eklenecek.
+// Aşama 4 kuralları. Sonraki aşamalarda modül koleksiyonları eklenecek.
 service cloud.firestore {
   match /databases/{database}/documents {
 
     function girisli() { return request.auth != null; }
-    function admin() { return girisli() && request.auth.token.admin == true; }
-    function kendisi(uid) { return girisli() && request.auth.uid == uid; }
+    function admin() { return girisli() && request.auth.token.get('admin', false) == true; }
+    function kendisi(uid) { return girisli() && request.auth.uid == uid && request.auth.token.get('rol', '') != 'ogrenci'; }
+    // Kodla giriş yapan öğrenci: yalnızca kendi kaydına erişir (Cloud Function'ın verdiği token).
+    function ogrenciMi(ogretmen, ogrenciId) {
+      return girisli() && request.auth.token.get('rol', '') == 'ogrenci'
+        && request.auth.token.ogretmenUid == ogretmen && request.auth.token.ogrenciId == ogrenciId;
+    }
 
     // Kullanıcının değiştirebileceği profil alanları
     function profilAlanlari() {
@@ -44,7 +49,35 @@ service cloud.firestore {
 
     // Kullanıcının alt koleksiyonları (Aşama 2-3)
     match /users/{uid}/{altKoleksiyon}/{belgeId} {
-      allow read, write: if kendisi(uid) && altKoleksiyon in ['planlar', 'evraklar', 'dosyalar', 'oturmaPlanlari', 'sinavlar'];
+      allow read, write: if kendisi(uid) && altKoleksiyon in ['planlar', 'evraklar', 'dosyalar', 'oturmaPlanlari', 'sinavlar',
+        'stajIsletmeleri', 'stajOgrencileri', 'stajDevam', 'stajZiyaret', 'stajAylik', 'stajNotlar', 'stajFesih',
+        'stajDekontlar', 'stajBildirimleri', 'stajAyar'];
+    }
+
+    // Öğrenci paneli
+    match /users/{ogretmen}/stajOgrencileri/{ogrenciId} {
+      allow read: if ogrenciMi(ogretmen, ogrenciId);
+    }
+    match /users/{ogretmen}/stajDekontlar/{ogrenciId} {
+      allow read: if ogrenciMi(ogretmen, ogrenciId);
+    }
+    match /users/{ogretmen}/stajBildirimleri/{bildirimId} {
+      allow read: if ogrenciMi(ogretmen, resource.data.ogrenciId);
+      allow create: if ogrenciMi(ogretmen, request.resource.data.ogrenciId)
+        && request.resource.data.durum == 'bekliyor'
+        && request.resource.data.ogretmenNotu == ''
+        && request.resource.data.tur in ['devamsizlik', 'dekont']
+        && request.resource.data.aciklama is string && request.resource.data.aciklama.size() <= 1000
+        && request.resource.data.keys().hasOnly(['ogrenciId', 'tur', 'tarih', 'neden', 'aciklama', 'dosyaYolu', 'dosyaAdi', 'tutar', 'durum', 'ogretmenNotu', 'olusturma']);
+    }
+
+    // Öğrenci giriş kodları: öğretmen kendi kodunu oluşturur/siler; kimse okuyamaz (doğrulamayı Cloud Function yapar).
+    match /ogrenciKodlari/{kod} {
+      allow create: if girisli() && request.auth.token.get('rol', '') != 'ogrenci'
+        && kod.matches('^[0-9]{10}$')
+        && request.resource.data.ogretmenUid == request.auth.uid;
+      allow delete: if girisli() && resource.data.ogretmenUid == request.auth.uid;
+      allow read, update: if false;
     }
 
     // Müfredat: herkes okur, yalnızca admin yazar (admin paneli Aşama 5).

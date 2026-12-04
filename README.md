@@ -11,7 +11,7 @@
 | 1 | İskelet, Firebase, giriş/kayıt, profil, ana sayfa, tema, yönlendirme | ✅ |
 | 2 | Plan ve evrak üretici + Dosyalarım | ✅ |
 | 3 | Oturma planı + sınav analizi | ✅ |
-| 4 | Mesleki eğitim / staj + öğrenci paneli | ⏳ |
+| 4 | Mesleki eğitim / staj + öğrenci paneli | ✅ |
 | 5 | Hazır evrak arşivi, okul veritabanı, sınav görevleri, admin paneli | ⏳ |
 | 6 | Öğretmenler odası | ⏳ |
 | 7 | Paketler/kota, güvenlik kuralları, dağıtım | ⏳ |
@@ -77,6 +77,21 @@ Storage açılmamışsa belge yine indirilir, Dosyalarım'da “yalnızca kayıt
 - **Sınav analizi** `users/{uid}/sinavlar` altında tutulur; sınavlar sonradan açılıp düzenlenebilir.
 - Yeni koleksiyonlar için kuralları yeniden yükleyin: `firebase deploy --only firestore:rules`
 
+### Staj koordinatörlüğü ve öğrenci paneli (Aşama 4)
+
+Öğrenciler `/ogrenci` adresinden öğretmenin verdiği **10 haneli kodla** giriş yapar (hesap/şifre yok). Kodu `ogrenciGiris` Cloud Function'ı doğrular ve öğrenciye yalnızca kendi kaydını görebildiği bir oturum açar. Kodlar eğitim öğretim yılına bağlıdır; yeni yılda eski kodlar çalışmaz.
+
+Kurulum (Functions için proje **Blaze** planında olmalı):
+
+```bash
+cd functions && npm install && cd ..
+firebase deploy --only functions,firestore:rules,storage
+```
+
+Ardından Google Cloud konsolunda **IAM** sayfasında `PROJE_NO-compute@developer.gserviceaccount.com` hizmet hesabına **Service Account Token Creator** rolünü ver (öğrenci token'ı üretmek için gerekir). Bu yapılmazsa öğrenci girişi “internal” hatası verir.
+
+Güvenlik: Öğrenci yalnızca kendi `stajOgrencileri` ve `stajDekontlar` belgesini okuyabilir, yalnızca “bekliyor” durumunda bildirim oluşturabilir ve yalnızca kendi dekont klasörüne 10 MB'a kadar fotoğraf/PDF yükleyebilir. Hatalı kod denemeleri IP başına 15 dakikada 10 ile sınırlıdır.
+
 ### Okul listesini yükleme
 
 Kayıt formundaki okul seçimi `okullar` koleksiyonundan gelir. Bir ilçede okul yoksa öğretmen okulunun adını elle yazar.
@@ -129,7 +144,9 @@ src/
     documents/            belge modeli, Word/PDF/Excel çiziciler, 9 evrak şablonu, Dosyalarım
     seating/              oturma planı: düzen, eşyalar, sürükle-bırak, otomatik dağıtım, kaydırma, Excel kroki
     exam-analysis/        sınav analizi: puan dağıtımı, not matrisi, Excel şablon/içe aktarma, kazanım raporu
-    staj/ community/      (sonraki aşamalar)
+    staj/                 işletme/öğrenci, devam çizelgesi, rehberlik formları, not fişi, dekont + ZIP, fesih, öğrenci kodları, öğrenci paneli
+    community/            (Aşama 6)
+functions/                Cloud Functions (öğrenci kodu ile giriş)
 scripts/                  okul yükleme, admin yetkisi, il-ilçe üretme
 firestore.rules  storage.rules  firebase.json
 ```

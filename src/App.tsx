@@ -19,6 +19,8 @@ const SablonSayfasi = lazy(() => import('@/modules/documents/pages/SablonSayfasi
 const DosyalarimSayfasi = lazy(() => import('@/modules/documents/pages/DosyalarimSayfasi'));
 const OturmaListesi = lazy(() => import('@/modules/seating/pages/OturmaSayfalari').then(m => ({ default: m.OturmaListesi })));
 const OturmaPlaniSayfasi = lazy(() => import('@/modules/seating/pages/OturmaSayfalari').then(m => ({ default: m.OturmaPlaniSayfasi })));
+const StajSayfasi = lazy(() => import('@/modules/staj/pages/StajSayfasi'));
+const OgrenciPaneli = lazy(() => import('@/modules/staj/pages/OgrenciPaneli'));
 const SinavListesi = lazy(() => import('@/modules/exam-analysis/pages/SinavSayfalari').then(m => ({ default: m.SinavListesi })));
 const SinavSayfasi = lazy(() => import('@/modules/exam-analysis/pages/SinavSayfalari').then(m => ({ default: m.SinavSayfasi })));
 
@@ -47,8 +49,11 @@ const router = createBrowserRouter([
       { path: '/oturma-plani/:planId', element: gec(<OturmaPlaniSayfasi />) },
       { path: '/sinav-analizi', element: gec(<KorumaliRota><SinavListesi /></KorumaliRota>) },
       { path: '/sinav-analizi/:sinavId', element: gec(<KorumaliRota><SinavSayfasi /></KorumaliRota>) },
-      // Henüz yazılmamış modüller (Aşama 4+)
-      ...MODULLER.filter(m => m.asama > 3).map(m => ({
+      { path: '/staj', element: gec(<KorumaliRota><StajSayfasi /></KorumaliRota>) },
+      { path: '/staj/:sekme', element: gec(<KorumaliRota><StajSayfasi /></KorumaliRota>) },
+      { path: '/ogrenci', element: gec(<OgrenciPaneli />) },
+      // Henüz yazılmamış modüller (Aşama 5+)
+      ...MODULLER.filter(m => m.asama > 4).map(m => ({
         path: m.yol + '/*',
         element: gec(ACIK_MODULLER.includes(m.yol) ? <ModulYakinda /> : <KorumaliRota><ModulYakinda /></KorumaliRota>)
       })),
