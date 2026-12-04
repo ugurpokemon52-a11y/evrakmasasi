@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Aşama 4 kuralları. Sonraki aşamalarda modül koleksiyonları eklenecek.
+// Aşama 5 kuralları. Sonraki aşamalarda modül koleksiyonları eklenecek.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -86,11 +86,61 @@ service cloud.firestore {
       allow write: if admin();
     }
 
+    function ogretmen() { return girisli() && request.auth.token.get('rol', '') != 'ogrenci'; }
+    function metin(alan, enFazla) { return request.resource.data[alan] is string && request.resource.data[alan].size() > 0 && request.resource.data[alan].size() <= enFazla; }
+
     // Okul veritabanı: herkes okuyabilir, yalnızca admin yazar.
     match /okullar/{okulId} {
       allow read: if true;
       allow write: if admin();
+
+      // Değerlendirme: her öğretmenin okul başına bir değerlendirmesi (belge kimliği = uid)
+      match /degerlendirmeler/{uid} {
+        allow read: if true;
+        allow create, update: if ogretmen() && request.auth.uid == uid
+          && request.resource.data.puan is int && request.resource.data.puan >= 1 && request.resource.data.puan <= 5
+          && request.resource.data.yorum is string && request.resource.data.yorum.size() <= 1000
+          && request.resource.data.anonim is bool;
+        allow delete: if (girisli() && request.auth.uid == uid) || admin();
+      }
+      match /sorular/{soruId} {
+        allow read: if true;
+        allow create: if ogretmen() && request.resource.data.soranUid == request.auth.uid && metin('metin', 500);
+        allow delete: if (girisli() && resource.data.soranUid == request.auth.uid) || admin();
+        match /cevaplar/{cevapId} {
+          allow read: if true;
+          allow create: if ogretmen() && request.resource.data.uid == request.auth.uid && metin('metin', 1000);
+          allow delete: if (girisli() && resource.data.uid == request.auth.uid) || admin();
+        }
+      }
     }
+
+    // Hazır evrak arşivi: herkes okur; admin yazar; girişli kullanıcı yalnızca indirme sayacını 1 artırabilir.
+    match /arsiv/{belgeId} {
+      allow read: if true;
+      allow write: if admin();
+      allow update: if ogretmen()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['indirme'])
+        && request.resource.data.indirme == resource.data.indirme + 1;
+    }
+
+    // Sınav görevleri
+    match /sinavGorevleri/{gorevId} {
+      allow read: if true;
+      allow write: if admin();
+    }
+
+    // Şikâyetler: öğretmenler oluşturur, yalnızca admin görür ve işler.
+    match /sikayetler/{sikayetId} {
+      allow create: if ogretmen() && request.resource.data.sikayetEden == request.auth.uid
+        && request.resource.data.durum == 'bekliyor' && metin('neden', 100)
+        && request.resource.data.hedefYol is string && request.resource.data.hedefYol.size() < 300;
+      allow read, update, delete: if admin();
+    }
+
+    // Admin istatistikleri için koleksiyon grubu sayımları
+    match /{yol=**}/dosyalar/{id} { allow read: if admin(); }
+    match /{yol=**}/planlar/{id} { allow read: if admin(); }
 
     // Tanımlanmamış her şey kapalı.
     match /{document=**} {

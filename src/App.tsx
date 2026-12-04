@@ -1,6 +1,6 @@
 import { lazy, Suspense, type ReactNode } from 'react';
 import { createBrowserRouter, RouterProvider } from 'react-router-dom';
-import KorumaliRota, { MisafirRota } from '@/components/KorumaliRota';
+import KorumaliRota, { AdminRota, MisafirRota } from '@/components/KorumaliRota';
 import AppLayout from '@/components/layout/AppLayout';
 import { MODULLER } from '@/components/layout/menu';
 import { SayfaYukleniyor } from '@/components/ui';
@@ -21,6 +21,11 @@ const OturmaListesi = lazy(() => import('@/modules/seating/pages/OturmaSayfalari
 const OturmaPlaniSayfasi = lazy(() => import('@/modules/seating/pages/OturmaSayfalari').then(m => ({ default: m.OturmaPlaniSayfasi })));
 const StajSayfasi = lazy(() => import('@/modules/staj/pages/StajSayfasi'));
 const OgrenciPaneli = lazy(() => import('@/modules/staj/pages/OgrenciPaneli'));
+const ArsivSayfasi = lazy(() => import('@/modules/documents/arsiv/ArsivSayfasi'));
+const OkullarSayfasi = lazy(() => import('@/modules/schools/okulSayfalari').then(m => ({ default: m.OkullarSayfasi })));
+const OkulSayfasi = lazy(() => import('@/modules/schools/okulSayfalari').then(m => ({ default: m.OkulSayfasi })));
+const SinavGorevleriSayfasi = lazy(() => import('@/modules/schools/gorevler').then(m => ({ default: m.SinavGorevleriSayfasi })));
+const AdminSayfasi = lazy(() => import('@/modules/admin/AdminSayfasi'));
 const SinavListesi = lazy(() => import('@/modules/exam-analysis/pages/SinavSayfalari').then(m => ({ default: m.SinavListesi })));
 const SinavSayfasi = lazy(() => import('@/modules/exam-analysis/pages/SinavSayfalari').then(m => ({ default: m.SinavSayfasi })));
 
@@ -52,8 +57,14 @@ const router = createBrowserRouter([
       { path: '/staj', element: gec(<KorumaliRota><StajSayfasi /></KorumaliRota>) },
       { path: '/staj/:sekme', element: gec(<KorumaliRota><StajSayfasi /></KorumaliRota>) },
       { path: '/ogrenci', element: gec(<OgrenciPaneli />) },
-      // Henüz yazılmamış modüller (Aşama 5+)
-      ...MODULLER.filter(m => m.asama > 4).map(m => ({
+      { path: '/arsiv', element: gec(<ArsivSayfasi />) },
+      { path: '/okullar', element: gec(<OkullarSayfasi />) },
+      { path: '/okullar/:okulId', element: gec(<OkulSayfasi />) },
+      { path: '/sinav-gorevleri', element: gec(<SinavGorevleriSayfasi />) },
+      { path: '/admin', element: gec(<AdminRota><AdminSayfasi /></AdminRota>) },
+      { path: '/admin/:sekme', element: gec(<AdminRota><AdminSayfasi /></AdminRota>) },
+      // Henüz yazılmamış modüller (Aşama 6+)
+      ...MODULLER.filter(m => m.asama > 5).map(m => ({
         path: m.yol + '/*',
         element: gec(ACIK_MODULLER.includes(m.yol) ? <ModulYakinda /> : <KorumaliRota><ModulYakinda /></KorumaliRota>)
       })),

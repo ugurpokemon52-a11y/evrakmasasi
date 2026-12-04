@@ -4,6 +4,7 @@ import { ANA_SAYFA_KARTLARI, modul } from '@/components/layout/menu';
 import { LinkButon } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { egitimYili } from '@/lib/format';
+import { AcikGorevler } from '@/modules/schools/gorevler';
 
 const SSS: [string, string][] = [
   ['EvrakMasası ücretli mi?', 'Ücretsiz planla her ay sınırlı sayıda belge üretebilirsin. Daha fazlasına ihtiyacın olursa yıllık paketlerden birine geçebilirsin; paketlerin kotaları “Paketler” sayfasında karşılaştırılır.'],
@@ -91,6 +92,8 @@ export default function AnaSayfa() {
           })}
         </div>
       </section>
+
+      <AcikGorevler />
 
       <section className="grid gap-6 border-t border-slate-200 py-10 md:grid-cols-[1fr_2fr] dark:border-slate-800">
         <div>

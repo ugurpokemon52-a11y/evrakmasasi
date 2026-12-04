@@ -12,7 +12,7 @@
 | 2 | Plan ve evrak üretici + Dosyalarım | ✅ |
 | 3 | Oturma planı + sınav analizi | ✅ |
 | 4 | Mesleki eğitim / staj + öğrenci paneli | ✅ |
-| 5 | Hazır evrak arşivi, okul veritabanı, sınav görevleri, admin paneli | ⏳ |
+| 5 | Hazır evrak arşivi, okul veritabanı, sınav görevleri, admin paneli | ✅ |
 | 6 | Öğretmenler odası | ⏳ |
 | 7 | Paketler/kota, güvenlik kuralları, dağıtım | ⏳ |
 
@@ -92,6 +92,23 @@ Ardından Google Cloud konsolunda **IAM** sayfasında `PROJE_NO-compute@develope
 
 Güvenlik: Öğrenci yalnızca kendi `stajOgrencileri` ve `stajDekontlar` belgesini okuyabilir, yalnızca “bekliyor” durumunda bildirim oluşturabilir ve yalnızca kendi dekont klasörüne 10 MB'a kadar fotoğraf/PDF yükleyebilir. Hatalı kod denemeleri IP başına 15 dakikada 10 ile sınırlıdır.
 
+### Yönetim paneli (Aşama 5)
+
+`/admin` adresi yalnızca admin yetkisi olan kullanıcılara açılır (`node scripts/admin-yap.mjs eposta`, sonra çıkış yapıp yeniden gir).
+
+- **Müfredat:** Dersler düz metinle düzenlenir: `# Ünite`, `- Konu | saat`, `* Kazanım` ya da `* [KOD] Kazanım`. JSON içe/dışa aktarma var.
+- **Hazır evrak:** Kategori › alt başlık seçip PDF, Word, Excel ya da görsel yükle (en fazla 25 MB). Dosyalar `arsiv/` klasörüne gider; herkes önizleyebilir, girişli kullanıcı indirebilir.
+- **Sınav görevleri:** Tarih-saatler Türkiye saatiyle girilir; ana sayfada açık görevlerden üçü gösterilir.
+- **Okullar:** Tek tek ya da `kurumKodu;Okul adı;İl;İlçe;Tür` satırlarıyla toplu eklenir.
+- **Kullanıcılar:** Paket (ücretsiz/premium) değiştirilir.
+- **Şikâyetler:** Okul değerlendirmeleri ve soru-cevaplar için gelen şikâyetler; içerik silinebilir ya da yoksayılabilir.
+
+Okul listesindeki il/ilçe filtreleri için bileşik dizinler `firestore.indexes.json` dosyasındadır:
+
+```bash
+firebase deploy --only firestore:rules,firestore:indexes,storage
+```
+
 ### Okul listesini yükleme
 
 Kayıt formundaki okul seçimi `okullar` koleksiyonundan gelir. Bir ilçede okul yoksa öğretmen okulunun adını elle yazar.
@@ -144,6 +161,7 @@ src/
     documents/            belge modeli, Word/PDF/Excel çiziciler, 9 evrak şablonu, Dosyalarım
     seating/              oturma planı: düzen, eşyalar, sürükle-bırak, otomatik dağıtım, kaydırma, Excel kroki
     exam-analysis/        sınav analizi: puan dağıtımı, not matrisi, Excel şablon/içe aktarma, kazanım raporu
+    admin/                yönetim paneli: istatistik, müfredat, arşiv, sınav görevleri, okullar, kullanıcılar, şikâyetler
     staj/                 işletme/öğrenci, devam çizelgesi, rehberlik formları, not fişi, dekont + ZIP, fesih, öğrenci kodları, öğrenci paneli
     community/            (Aşama 6)
 functions/                Cloud Functions (öğrenci kodu ile giriş)

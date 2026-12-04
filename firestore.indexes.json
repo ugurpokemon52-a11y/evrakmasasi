@@ -1,4 +1,37 @@
 {
-  "indexes": [],
+  "indexes": [
+    {
+      "collectionGroup": "okullar",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "il",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "ilce",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "ad",
+          "order": "ASCENDING"
+        }
+      ]
+    },
+    {
+      "collectionGroup": "okullar",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "il",
+          "order": "ASCENDING"
+        },
+        {
+          "fieldPath": "ad",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ],
   "fieldOverrides": []
 }

@@ -14,6 +14,8 @@ export interface OgrenciOturumu { ogretmenUid: string; ogrenciId: string; egitim
 interface AuthDegeri {
   kullanici: User | null;
   ogrenci: OgrenciOturumu | null;
+  /** Sunucudan verilen admin yetkisi (custom claim) */
+  admin: boolean;
   ogrenciGirisi: (kod: string) => Promise<void>;
   profil: KullaniciProfili | null;
   yukleniyor: boolean;
@@ -45,6 +47,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [profil, setProfil] = useState<KullaniciProfili | null>(null);
   const [yukleniyor, setYukleniyor] = useState(firebaseHazir);
   const [ogrenci, setOgrenci] = useState<OgrenciOturumu | null>(null);
+  const [admin, setAdmin] = useState(false);
 
   useEffect(() => {
     if (!firebaseHazir) return;
@@ -52,7 +55,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const iptal = onAuthStateChanged(fbAuth(), async u => {
       profilAboneligi?.();
       setKullanici(u);
-      if (!u) { setProfil(null); setOgrenci(null); setYukleniyor(false); return; }
+      if (!u) { setProfil(null); setOgrenci(null); setAdmin(false); setYukleniyor(false); return; }
       setYukleniyor(true);
       const claims = (await getIdTokenResult(u)).claims;
       if (claims.rol === 'ogrenci') {
@@ -62,6 +65,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         return;
       }
       setOgrenci(null);
+      setAdmin(claims.admin === true);
       profilAboneligi = onSnapshot(doc(fbDb(), 'users', u.uid), snap => {
         setProfil(snap.exists() ? ({ ...(snap.data() as KullaniciProfili), uid: u.uid }) : null);
         setYukleniyor(false);
@@ -116,8 +120,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     await signInWithCustomToken(fbAuth(), data.token);
   }, []);
 
-  const deger = useMemo<AuthDegeri>(() => ({ kullanici, ogrenci, ogrenciGirisi, profil, yukleniyor, girisYap, kayitOl, googleIleGiris, sifreSifirla, profilKaydet, cikisYap }),
-    [kullanici, ogrenci, ogrenciGirisi, profil, yukleniyor, girisYap, kayitOl, googleIleGiris, sifreSifirla, profilKaydet, cikisYap]);
+  const deger = useMemo<AuthDegeri>(() => ({ kullanici, ogrenci, admin, ogrenciGirisi, profil, yukleniyor, girisYap, kayitOl, googleIleGiris, sifreSifirla, profilKaydet, cikisYap }),
+    [kullanici, ogrenci, admin, ogrenciGirisi, profil, yukleniyor, girisYap, kayitOl, googleIleGiris, sifreSifirla, profilKaydet, cikisYap]);
 
   return <AuthCtx.Provider value={deger}>{children}</AuthCtx.Provider>;
 }

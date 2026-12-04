@@ -18,7 +18,7 @@ function TemaDugmesi() {
 }
 
 function KullaniciMenusu() {
-  const { kullanici, profil, cikisYap, ogrenci } = useAuth();
+  const { kullanici, profil, cikisYap, ogrenci, admin } = useAuth();
   const [acik, setAcik] = useState(false);
   const kutu = useRef<HTMLDivElement>(null);
   const git = useNavigate();
@@ -44,7 +44,7 @@ function KullaniciMenusu() {
             <p className="truncate text-sm font-semibold">{ad}</p>
             <p className="truncate text-xs text-slate-500">{profil?.okulAdi || kullanici.email}</p>
           </div>
-          {[['/profil', 'Profilim', 'kisi'], ['/dosyalarim', 'Dosyalarım', 'dosya'], ['/paketler', 'Paketler', 'paket']].map(([yol, et, ik]) => (
+          {[['/profil', 'Profilim', 'kisi'], ['/dosyalarim', 'Dosyalarım', 'dosya'], ['/paketler', 'Paketler', 'paket'], ...(admin ? [['/admin', 'Yönetim paneli', 'analiz']] : [])].map(([yol, et, ik]) => (
             <Link key={yol} role="menuitem" to={yol} onClick={() => setAcik(false)} className="flex items-center gap-3 px-4 py-2.5 text-sm hover:bg-slate-50 dark:hover:bg-slate-800">
               <Ikon ad={ik} className="h-4 w-4" />{et}
             </Link>

@@ -33,3 +33,10 @@ export function MisafirRota({ children }: { children: ReactNode }) {
   }
   return <>{children}</>;
 }
+
+/** Yalnızca admin yetkili kullanıcılar */
+export function AdminRota({ children }: { children: ReactNode }) {
+  const { admin, yukleniyor } = useAuth();
+  if (yukleniyor) return <SayfaYukleniyor />;
+  return admin ? <KorumaliRota>{children}</KorumaliRota> : <div className="mx-auto max-w-xl"><Uyari tur="hata">Bu sayfa yalnızca yöneticiler içindir.</Uyari></div>;
+}
