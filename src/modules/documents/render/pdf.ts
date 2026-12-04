@@ -107,6 +107,23 @@ export async function pdfUret(belge: Belge): Promise<Blob> {
         doc.text('Okul Müdürü', x, y + 24, { align: 'center' });
         y += 30; break;
       }
+      case 'cubuk': {
+        const satirH = 6.5, etiketW = genislik * 0.45, cubukW = genislik * 0.45;
+        if (b.baslik) yaz(b.baslik, { kalin: true });
+        for (const o of b.ogeler) {
+          yer(satirH);
+          doc.setFont(F, 'normal').setFontSize(8.5);
+          const et = (doc.splitTextToSize(o.etiket, etiketW - 2) as string[])[0];
+          doc.text(et, kenar, y + 4.2);
+          const x0 = kenar + etiketW;
+          doc.setFillColor(235, 238, 245).rect(x0, y + 1, cubukW, satirH - 2, 'F');
+          const renk: [number, number, number] = o.deger >= (b.esik ?? 50) ? [30, 58, 138] : [234, 88, 12];
+          doc.setFillColor(...renk).rect(x0, y + 1, (cubukW * Math.max(0, Math.min(100, o.deger))) / 100, satirH - 2, 'F');
+          doc.setTextColor(0).text(`%${o.deger.toFixed(1)}`, x0 + cubukW + 2, y + 4.2);
+          y += satirH;
+        }
+        y += 3; break;
+      }
       case 'bosluk': y += 4; break;
       case 'sayfaSonu': doc.addPage(); y = kenar; break;
     }

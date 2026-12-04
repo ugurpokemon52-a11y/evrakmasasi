@@ -25,6 +25,8 @@ export type Blok =
   | { t: 'liste'; maddeler: string[]; numarali?: boolean }
   | { t: 'imza'; kisiler: Kisi[] }
   | { t: 'onay'; mudur: string; tarih?: string }
+  /** Yatay çubuk grafik; değerler yüzde (0-100) */
+  | { t: 'cubuk'; baslik?: string; ogeler: { etiket: string; deger: number }[]; esik?: number }
   | { t: 'bosluk' }
   | { t: 'sayfaSonu' };
 
@@ -63,4 +65,12 @@ export function bilgiTablosu(b: Extract<Blok, { t: 'bilgi' }>): Extract<Blok, { 
 /** Türkçe karakterleri koruyarak dosya adı üretir. */
 export function dosyaAdi(baslik: string): string {
   return baslik.replace(/[\\/:*?"<>|#%&{}$!'@+`=]/g, '').replace(/\s+/g, ' ').trim().slice(0, 120) || 'belge';
+}
+
+/** Çubuk grafiği tablo olarak gösterir (Word/Excel için). */
+export function cubukTablosu(b: Extract<Blok, { t: 'cubuk' }>): Extract<Blok, { t: 'tablo' }> {
+  return {
+    t: 'tablo', basliklar: [b.baslik ?? 'Öğe', 'Başarı', ''], genislikler: [50, 12, 38],
+    satirlar: b.ogeler.map(o => [o.etiket, { metin: `%${o.deger.toFixed(1)}`, hiza: 'orta' }, '█'.repeat(Math.max(0, Math.round(o.deger / 5)))])
+  };
 }

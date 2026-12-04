@@ -10,7 +10,7 @@
 |---|---|---|
 | 1 | İskelet, Firebase, giriş/kayıt, profil, ana sayfa, tema, yönlendirme | ✅ |
 | 2 | Plan ve evrak üretici + Dosyalarım | ✅ |
-| 3 | Oturma planı + sınav analizi | ⏳ |
+| 3 | Oturma planı + sınav analizi | ✅ |
 | 4 | Mesleki eğitim / staj + öğrenci paneli | ⏳ |
 | 5 | Hazır evrak arşivi, okul veritabanı, sınav görevleri, admin paneli | ⏳ |
 | 6 | Öğretmenler odası | ⏳ |
@@ -71,6 +71,12 @@ Biçim için `src/modules/plans/data/ornekMufredat.json` dosyasına bakın. Konu
 Yeni Firebase projelerinde Storage, **Blaze (kullandıkça öde)** planını gerektirir; küçük kullanımda ücretsiz kotalar içinde kalır.
 Storage açılmamışsa belge yine indirilir, Dosyalarım'da “yalnızca kayıt” olarak görünür ve kaynağından yeniden üretilebilir.
 
+### Oturma planı ve sınav analizi (Aşama 3)
+
+- **Oturma planı** giriş yapmadan 30 kişilik örnek sınıfla denenebilir (tarayıcıda saklanır). Giriş yapınca planlar `users/{uid}/oturmaPlanlari` altında tutulur.
+- **Sınav analizi** `users/{uid}/sinavlar` altında tutulur; sınavlar sonradan açılıp düzenlenebilir.
+- Yeni koleksiyonlar için kuralları yeniden yükleyin: `firebase deploy --only firestore:rules`
+
 ### Okul listesini yükleme
 
 Kayıt formundaki okul seçimi `okullar` koleksiyonundan gelir. Bir ilçede okul yoksa öğretmen okulunun adını elle yazar.
@@ -121,7 +127,9 @@ src/
     schools/              il-ilçe verisi (81 il, 973 ilçe), okul seçici, okul servisi
     plans/                takvim (2026-2027), müfredat dağıtımı, yıllık/günlük plan belgeleri, sayfalar
     documents/            belge modeli, Word/PDF/Excel çiziciler, 9 evrak şablonu, Dosyalarım
-    staj/ exam-analysis/ seating/ community/   (sonraki aşamalar)
+    seating/              oturma planı: düzen, eşyalar, sürükle-bırak, otomatik dağıtım, kaydırma, Excel kroki
+    exam-analysis/        sınav analizi: puan dağıtımı, not matrisi, Excel şablon/içe aktarma, kazanım raporu
+    staj/ community/      (sonraki aşamalar)
 scripts/                  okul yükleme, admin yetkisi, il-ilçe üretme
 firestore.rules  storage.rules  firebase.json
 ```

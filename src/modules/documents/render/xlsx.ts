@@ -1,5 +1,5 @@
 import ExcelJS from 'exceljs';
-import { bilgiTablosu, hucreNesnesi, type Belge, type Blok } from '../model';
+import { bilgiTablosu, cubukTablosu, hucreNesnesi, type Belge, type Blok } from '../model';
 
 const INCE = { style: 'thin' as const, color: { argb: 'FF000000' } };
 const KENAR = { top: INCE, left: INCE, bottom: INCE, right: INCE };
@@ -13,7 +13,7 @@ export async function xlsxUret(belge: Belge): Promise<Blob> {
   });
 
   // Sütun sayısı: en geniş tablo
-  const tablolar = belge.bloklar.flatMap(b => (b.t === 'tablo' ? [b] : b.t === 'bilgi' ? [bilgiTablosu(b)] : []));
+  const tablolar = belge.bloklar.flatMap(b => (b.t === 'tablo' ? [b] : b.t === 'bilgi' ? [bilgiTablosu(b)] : b.t === 'cubuk' ? [cubukTablosu(b)] : []));
   const sutun = Math.max(4, ...tablolar.map(t => t.genislikler?.length ?? t.basliklar?.length ?? 4));
   const enGenis = tablolar.find(t => (t.genislikler?.length ?? t.basliklar?.length) === sutun);
   const toplamKarakter = belge.yatay ? 190 : 120;
@@ -61,6 +61,7 @@ export async function xlsxUret(belge: Belge): Promise<Blob> {
       case 'paragraf': birlesikSatir(b.metin, { kalin: b.kalin, hiza: b.hiza === 'orta' ? 'center' : b.hiza === 'sag' ? 'right' : 'left' }); break;
       case 'tablo': tablo(b); break;
       case 'bilgi': tablo(bilgiTablosu(b)); break;
+      case 'cubuk': tablo(cubukTablosu(b)); break;
       case 'liste': b.maddeler.forEach((m, i) => birlesikSatir((b.numarali ? `${i + 1}. ` : '• ') + m)); break;
       case 'imza': {
         r++;

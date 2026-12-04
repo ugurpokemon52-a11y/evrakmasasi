@@ -15,7 +15,8 @@ const ROZET: Record<string, string> = {
 
 function kaynakYolu(d: DosyaKaydi) {
   if (!d.kaynak) return null;
-  return d.kaynak.tip === 'plan' ? `/planlar/${d.kaynak.id}` : `/evrak/${d.tur}/${d.kaynak.id}`;
+  const { tip, id } = d.kaynak;
+  return tip === 'plan' ? `/planlar/${id}` : tip === 'oturma' ? `/oturma-plani/${id}` : tip === 'sinav' ? `/sinav-analizi/${id}` : `/evrak/${d.tur}/${id}`;
 }
 
 export default function DosyalarimSayfasi() {

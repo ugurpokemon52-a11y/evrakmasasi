@@ -1,6 +1,6 @@
 import { addDoc, collection, deleteDoc, doc, onSnapshot, orderBy, query, serverTimestamp, type Timestamp } from 'firebase/firestore';
 import { deleteObject, getBlob, ref, uploadBytes } from 'firebase/storage';
-import { fbAuth, fbDb, fbStorage } from '@/lib/firebase';
+import { fbAuth, fbDb, fbStorage, firebaseHazir } from '@/lib/firebase';
 import { BICIM_BILGI, dosyaAdi, type Belge, type Bicim } from './model';
 import { belgeUret } from './render';
 
@@ -11,7 +11,7 @@ export interface DosyaKaydi {
   boyut: number;
   tur: string;
   turAdi: string;
-  kaynak: { tip: 'plan' | 'evrak'; id: string } | null;
+  kaynak: { tip: 'plan' | 'evrak' | 'oturma' | 'sinav'; id: string } | null;
   storageYolu: string | null;
   olusturma: Timestamp | null;
 }
@@ -33,9 +33,13 @@ export interface UretSonucu { kayitId: string | null; bulutta: boolean }
  */
 export async function belgeUretVeKaydet(belge: Belge, bicim: Bicim, meta: { tur: string; turAdi: string; kaynak: DosyaKaydi['kaynak'] }): Promise<UretSonucu> {
   const blob = await belgeUret(belge, bicim);
-  const ad = `${dosyaAdi(belge.baslik)}.${BICIM_BILGI[bicim].uzanti}`;
-  blobIndir(blob, ad);
+  return blobKaydetVeIndir(blob, `${dosyaAdi(belge.baslik)}.${BICIM_BILGI[bicim].uzanti}`, bicim, meta);
+}
 
+/** Hazır bir dosyayı indirir; oturum açıksa Dosyalarım'a da kaydeder. */
+export async function blobKaydetVeIndir(blob: Blob, ad: string, bicim: Bicim, meta: { tur: string; turAdi: string; kaynak: DosyaKaydi['kaynak'] }): Promise<UretSonucu> {
+  blobIndir(blob, ad);
+  if (!firebaseHazir) return { kayitId: null, bulutta: false };
   const u = fbAuth().currentUser;
   if (!u) return { kayitId: null, bulutta: false };
   let storageYolu: string | null = `kullanicilar/${u.uid}/dosyalar/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${BICIM_BILGI[bicim].uzanti}`;

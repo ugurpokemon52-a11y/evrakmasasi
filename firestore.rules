@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Aşama 2 kuralları. Sonraki aşamalarda modül koleksiyonları eklenecek.
+// Aşama 3 kuralları. Sonraki aşamalarda modül koleksiyonları eklenecek.
 service cloud.firestore {
   match /databases/{database}/documents {
 
@@ -42,9 +42,9 @@ service cloud.firestore {
       allow delete: if admin();
     }
 
-    // Kullanıcının alt koleksiyonları: planlar, evraklar, dosyalar (Aşama 2)
+    // Kullanıcının alt koleksiyonları (Aşama 2-3)
     match /users/{uid}/{altKoleksiyon}/{belgeId} {
-      allow read, write: if kendisi(uid) && altKoleksiyon in ['planlar', 'evraklar', 'dosyalar'];
+      allow read, write: if kendisi(uid) && altKoleksiyon in ['planlar', 'evraklar', 'dosyalar', 'oturmaPlanlari', 'sinavlar'];
     }
 
     // Müfredat: herkes okur, yalnızca admin yazar (admin paneli Aşama 5).

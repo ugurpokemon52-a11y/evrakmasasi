@@ -2,7 +2,7 @@ import {
   AlignmentType, BorderStyle, Document, PageBreak, PageOrientation, Packer, Paragraph, ShadingType, Table, TableCell,
   TableRow, TextRun, WidthType, type IBorderOptions
 } from 'docx';
-import { bilgiTablosu, hucreNesnesi, type Belge, type Blok, type Hiza, type Kisi } from '../model';
+import { bilgiTablosu, cubukTablosu, hucreNesnesi, type Belge, type Blok, type Hiza, type Kisi } from '../model';
 
 const FONT = 'Times New Roman';
 const HIZA: Record<Hiza, (typeof AlignmentType)[keyof typeof AlignmentType]> = {
@@ -77,6 +77,7 @@ function blok(b: Blok): (Paragraph | Table)[] {
     case 'paragraf': return [paragraf(b.metin, { kalin: b.kalin, hiza: b.hiza ?? 'iki', girinti: b.girinti, boyut: b.boyut === 'kucuk' ? 18 : 22 })];
     case 'tablo': return tablo(b);
     case 'bilgi': return tablo(bilgiTablosu(b));
+    case 'cubuk': return tablo(cubukTablosu(b));
     case 'liste': return b.maddeler.map((m, i) => new Paragraph({
       spacing: { after: 40 }, indent: { left: 400, hanging: 300 },
       children: [new TextRun({ text: (b.numarali ? `${i + 1}. ` : '• ') + m, size: 22, font: FONT })]

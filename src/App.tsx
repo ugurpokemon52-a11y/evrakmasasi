@@ -17,6 +17,10 @@ const YeniPlanSayfasi = lazy(() => import('@/modules/plans/pages/YeniPlanSayfasi
 const PlanDuzenleSayfasi = lazy(() => import('@/modules/plans/pages/PlanDuzenleSayfasi'));
 const SablonSayfasi = lazy(() => import('@/modules/documents/pages/SablonSayfasi'));
 const DosyalarimSayfasi = lazy(() => import('@/modules/documents/pages/DosyalarimSayfasi'));
+const OturmaListesi = lazy(() => import('@/modules/seating/pages/OturmaSayfalari').then(m => ({ default: m.OturmaListesi })));
+const OturmaPlaniSayfasi = lazy(() => import('@/modules/seating/pages/OturmaSayfalari').then(m => ({ default: m.OturmaPlaniSayfasi })));
+const SinavListesi = lazy(() => import('@/modules/exam-analysis/pages/SinavSayfalari').then(m => ({ default: m.SinavListesi })));
+const SinavSayfasi = lazy(() => import('@/modules/exam-analysis/pages/SinavSayfalari').then(m => ({ default: m.SinavSayfasi })));
 
 const gec = (n: ReactNode) => <Suspense fallback={<SayfaYukleniyor />}>{n}</Suspense>;
 
@@ -39,8 +43,12 @@ const router = createBrowserRouter([
       { path: '/evrak/:sablonId', element: gec(<KorumaliRota><SablonSayfasi /></KorumaliRota>) },
       { path: '/evrak/:sablonId/:kayitId', element: gec(<KorumaliRota><SablonSayfasi /></KorumaliRota>) },
       { path: '/dosyalarim', element: gec(<KorumaliRota><DosyalarimSayfasi /></KorumaliRota>) },
-      // Henüz yazılmamış modüller (Aşama 3+)
-      ...MODULLER.filter(m => m.asama > 2).map(m => ({
+      { path: '/oturma-plani', element: gec(<OturmaListesi />) },
+      { path: '/oturma-plani/:planId', element: gec(<OturmaPlaniSayfasi />) },
+      { path: '/sinav-analizi', element: gec(<KorumaliRota><SinavListesi /></KorumaliRota>) },
+      { path: '/sinav-analizi/:sinavId', element: gec(<KorumaliRota><SinavSayfasi /></KorumaliRota>) },
+      // Henüz yazılmamış modüller (Aşama 4+)
+      ...MODULLER.filter(m => m.asama > 3).map(m => ({
         path: m.yol + '/*',
         element: gec(ACIK_MODULLER.includes(m.yol) ? <ModulYakinda /> : <KorumaliRota><ModulYakinda /></KorumaliRota>)
       })),
