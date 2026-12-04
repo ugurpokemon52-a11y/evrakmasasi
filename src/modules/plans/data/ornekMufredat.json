@@ -1,0 +1,121 @@
+[
+  {
+    "id": "ornek-cocuk-ruh-sagligi-9",
+    "ad": "Çocuk Ruh Sağlığı",
+    "kademe": "mesleki",
+    "sinif": 9,
+    "alan": "Çocuk Gelişimi ve Eğitimi",
+    "haftalikSaatler": [2, 3],
+    "ornek": true,
+    "aciklama": "Örnek içerik: konu ve öğrenme çıktılarını resmi çerçeve öğretim programıyla karşılaştırıp düzenleyin.",
+    "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma",
+    "arac": "Ders kitabı, etkileşimli tahta, vaka kartları, video",
+    "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
+    "uniteler": [
+      { "ad": "Ruh Sağlığının Temelleri", "konular": [
+        { "ad": "Ruh sağlığının tanımı ve önemi", "saat": 4, "kazanimlar": [{ "metin": "Ruh sağlığı kavramını açıklar." }, { "metin": "Çocukluk döneminde ruh sağlığının önemini fark eder." }] },
+        { "ad": "Ruh sağlığını etkileyen kalıtsal ve çevresel etmenler", "saat": 4, "kazanimlar": [{ "metin": "Çocuğun ruh sağlığını etkileyen etmenleri sınıflandırır." }] },
+        { "ad": "Sağlıklı kişilik gelişimi", "saat": 4, "kazanimlar": [{ "metin": "Sağlıklı kişilik gelişiminin özelliklerini açıklar." }] },
+        { "ad": "Temel ihtiyaçlar ve güven duygusu", "saat": 4, "kazanimlar": [{ "metin": "Çocuğun temel ihtiyaçları ile güven duygusu arasındaki ilişkiyi açıklar." }] }
+      ]},
+      { "ad": "Aile ve Çevrenin Ruh Sağlığına Etkisi", "konular": [
+        { "ad": "Aile yapısı ve aile içi iletişim", "saat": 4, "kazanimlar": [{ "metin": "Aile içi iletişimin çocuğun ruh sağlığına etkisini açıklar." }] },
+        { "ad": "Anne-baba tutumları", "saat": 6, "kazanimlar": [{ "metin": "Anne-baba tutumlarını örneklerle karşılaştırır." }] },
+        { "ad": "Kardeş ilişkileri ve kardeş kıskançlığı", "saat": 4, "kazanimlar": [{ "metin": "Kardeş kıskançlığının nedenlerini ve yaklaşım yollarını açıklar." }] },
+        { "ad": "Boşanma, kayıp ve yas sürecinde çocuk", "saat": 4, "kazanimlar": [{ "metin": "Zor yaşam olaylarında çocuğa destek olma yollarını açıklar." }] },
+        { "ad": "Okul, akran ve medyanın etkisi", "saat": 4, "kazanimlar": [{ "metin": "Okul, akran ve medya ortamlarının çocuk üzerindeki etkilerini tartışır." }] }
+      ]},
+      { "ad": "Çocuklukta Görülen Uyum ve Davranış Sorunları", "konular": [
+        { "ad": "Uyum ve davranış sorunlarının tanımı", "saat": 2, "kazanimlar": [{ "metin": "Uyum ve davranış sorunu kavramlarını açıklar." }] },
+        { "ad": "Parmak emme, tırnak yeme ve alt ıslatma", "saat": 4, "kazanimlar": [{ "metin": "Alışkanlığa dönüşen davranışların nedenlerini ve yaklaşım yollarını açıklar." }] },
+        { "ad": "Korkular ve kaygılar", "saat": 4, "kazanimlar": [{ "metin": "Çocukluk dönemi korkularını yaşa göre açıklar." }] },
+        { "ad": "Öfke nöbetleri ve saldırganlık", "saat": 4, "kazanimlar": [{ "metin": "Öfke ve saldırganlık davranışlarında uygun yaklaşımları seçer." }] },
+        { "ad": "Yalan söyleme ve izinsiz alma", "saat": 2, "kazanimlar": [{ "metin": "Yaşa göre yalan ve izinsiz alma davranışlarını yorumlar." }] },
+        { "ad": "Yeme ve uyku sorunları", "saat": 4, "kazanimlar": [{ "metin": "Yeme ve uyku sorunlarında ailelere önerilebilecek yaklaşımları açıklar." }] },
+        { "ad": "Okul uyum sorunları", "saat": 4, "kazanimlar": [{ "metin": "Okula başlama döneminde yaşanan uyum sorunlarını açıklar." }] }
+      ]},
+      { "ad": "Ruh Sağlığını Koruma ve Destekleme", "konular": [
+        { "ad": "Koruyucu ruh sağlığı çalışmaları", "saat": 4, "kazanimlar": [{ "metin": "Koruyucu ruh sağlığı çalışmalarını örneklendirir." }] },
+        { "ad": "Oyunun ruh sağlığındaki yeri", "saat": 4, "kazanimlar": [{ "metin": "Oyunun duygusal gelişimdeki işlevini açıklar." }] },
+        { "ad": "Destek alınabilecek kurum ve uzmanlar", "saat": 2, "kazanimlar": [{ "metin": "Çocuk ruh sağlığı alanında destek alınabilecek kurumları sıralar." }] }
+      ]}
+    ]
+  },
+  {
+    "id": "ornek-yetersizlik-kaynastirma-11",
+    "ad": "Yetersizlik Türleri ve Kaynaştırma Eğitimi",
+    "kademe": "mesleki",
+    "sinif": 11,
+    "alan": "Çocuk Gelişimi ve Eğitimi",
+    "haftalikSaatler": [2, 4],
+    "ornek": true,
+    "aciklama": "Örnek içerik: konu ve öğrenme çıktılarını resmi çerçeve öğretim programıyla karşılaştırıp düzenleyin.",
+    "yontem": "Anlatım, soru-cevap, örnek olay, drama, grup çalışması",
+    "arac": "Ders kitabı, etkileşimli tahta, video, BEP örnek formları",
+    "degerlendirme": "Gözlem, kontrol listesi, açık uçlu yazılı sorular, performans görevi",
+    "uniteler": [
+      { "ad": "Özel Eğitime Giriş", "konular": [
+        { "ad": "Özel eğitimin tanımı, amaçları ve ilkeleri", "saat": 4, "kazanimlar": [{ "metin": "Özel eğitimin amaçlarını ve ilkelerini açıklar." }] },
+        { "ad": "Özel gereksinimli bireylerin tanılanma süreci", "saat": 4, "kazanimlar": [{ "metin": "Tarama, yönlendirme ve tanılama aşamalarını sıralar." }] },
+        { "ad": "Özel eğitimle ilgili yasal düzenlemeler", "saat": 2, "kazanimlar": [{ "metin": "Özel eğitim hizmetlerine ilişkin temel mevzuatı açıklar." }] }
+      ]},
+      { "ad": "Yetersizlik Türleri", "konular": [
+        { "ad": "Zihinsel yetersizlik", "saat": 4, "kazanimlar": [{ "metin": "Zihinsel yetersizliği olan çocukların özelliklerini açıklar." }] },
+        { "ad": "Görme yetersizliği", "saat": 4, "kazanimlar": [{ "metin": "Görme yetersizliği olan çocuklarla çalışırken dikkat edilecekleri açıklar." }] },
+        { "ad": "İşitme yetersizliği", "saat": 4, "kazanimlar": [{ "metin": "İşitme yetersizliği olan çocukların iletişim yöntemlerini açıklar." }] },
+        { "ad": "Ortopedik yetersizlik ve süreğen hastalıklar", "saat": 4, "kazanimlar": [{ "metin": "Ortopedik yetersizliği olan çocuklar için ortam düzenlemelerini örneklendirir." }] },
+        { "ad": "Otizm spektrum bozukluğu", "saat": 4, "kazanimlar": [{ "metin": "Otizm spektrum bozukluğunun belirtilerini açıklar." }] },
+        { "ad": "Dil ve konuşma güçlüğü", "saat": 2, "kazanimlar": [{ "metin": "Dil ve konuşma güçlüklerini türlerine göre açıklar." }] },
+        { "ad": "Öğrenme güçlüğü ve dikkat eksikliği", "saat": 4, "kazanimlar": [{ "metin": "Öğrenme güçlüğü ve dikkat eksikliği olan çocukların özelliklerini açıklar." }] },
+        { "ad": "Üstün yetenekli çocuklar", "saat": 2, "kazanimlar": [{ "metin": "Üstün yetenekli çocukların özelliklerini ve eğitim gereksinimlerini açıklar." }] }
+      ]},
+      { "ad": "Kaynaştırma / Bütünleştirme Eğitimi", "konular": [
+        { "ad": "Kaynaştırmanın tanımı ve önemi", "saat": 4, "kazanimlar": [{ "metin": "Kaynaştırma eğitiminin yararlarını açıklar." }] },
+        { "ad": "Kaynaştırma sınıfında ortam düzenleme", "saat": 4, "kazanimlar": [{ "metin": "Fiziksel ve sosyal ortamı kaynaştırmaya uygun düzenler." }] },
+        { "ad": "Bireyselleştirilmiş eğitim programı (BEP)", "saat": 6, "kazanimlar": [{ "metin": "BEP'in bölümlerini açıklar." }, { "metin": "Örnek bir öğrenci için BEP hedefi yazar." }] },
+        { "ad": "Öğretimi uyarlama ve değerlendirme", "saat": 4, "kazanimlar": [{ "metin": "Etkinlikleri çocuğun gereksinimine göre uyarlar." }] },
+        { "ad": "Aile katılımı ve iş birliği", "saat": 4, "kazanimlar": [{ "metin": "Kaynaştırma sürecinde aileyle iş birliği yollarını açıklar." }] },
+        { "ad": "Akranların hazırlanması", "saat": 2, "kazanimlar": [{ "metin": "Sınıf arkadaşlarını kaynaştırmaya hazırlama etkinlikleri planlar." }] }
+      ]}
+    ]
+  },
+  {
+    "id": "ornek-cocuklara-ilk-yardim-11",
+    "ad": "Çocuklara İlk Yardım",
+    "kademe": "mesleki",
+    "sinif": 11,
+    "alan": "Çocuk Gelişimi ve Eğitimi",
+    "haftalikSaatler": [2],
+    "ornek": true,
+    "aciklama": "Örnek içerik: konu ve öğrenme çıktılarını resmi çerçeve öğretim programıyla ve güncel ilk yardım yönergeleriyle karşılaştırıp düzenleyin.",
+    "yontem": "Anlatım, gösterip yaptırma, uygulama, drama",
+    "arac": "Ders kitabı, eğitim mankeni, ilk yardım çantası, sargı bezleri",
+    "degerlendirme": "Gözlem, uygulama kontrol listesi, açık uçlu yazılı sorular",
+    "uniteler": [
+      { "ad": "İlk Yardımın Temelleri", "konular": [
+        { "ad": "İlk yardımın tanımı, amaçları ve öncelikleri", "saat": 4, "kazanimlar": [{ "metin": "İlk yardımın amaçlarını ve önceliklerini açıklar." }] },
+        { "ad": "Olay yeri değerlendirmesi ve güvenlik", "saat": 2, "kazanimlar": [{ "metin": "Olay yerinde güvenliği sağlama adımlarını sıralar." }] },
+        { "ad": "Acil yardım çağırma", "saat": 2, "kazanimlar": [{ "metin": "112'ye doğru bilgi verme kurallarını uygular." }] },
+        { "ad": "Vücut sistemlerinin temel işleyişi", "saat": 4, "kazanimlar": [{ "metin": "Solunum ve dolaşım sistemlerinin temel işleyişini açıklar." }] },
+        { "ad": "Hasta/yaralının değerlendirilmesi", "saat": 4, "kazanimlar": [{ "metin": "Bilinç, solunum ve dolaşım değerlendirmesini sırasıyla yapar." }] }
+      ]},
+      { "ad": "Temel Yaşam Desteği", "konular": [
+        { "ad": "Bebeklerde temel yaşam desteği", "saat": 6, "kazanimlar": [{ "metin": "Bebeklerde temel yaşam desteği uygulamasını model üzerinde yapar." }] },
+        { "ad": "Çocuklarda temel yaşam desteği", "saat": 6, "kazanimlar": [{ "metin": "Çocuklarda temel yaşam desteği uygulamasını model üzerinde yapar." }] },
+        { "ad": "Hava yolu tıkanıklığında ilk yardım", "saat": 6, "kazanimlar": [{ "metin": "Bebek ve çocuklarda hava yolu tıkanıklığına müdahale basamaklarını uygular." }] },
+        { "ad": "Derin bilinç kaybında koma pozisyonu", "saat": 2, "kazanimlar": [{ "metin": "Bilinci kapalı ve solunumu olan çocuğa koma pozisyonu verir." }] }
+      ]},
+      { "ad": "Yaralanma ve Acil Durumlarda İlk Yardım", "konular": [
+        { "ad": "Kanamalarda ilk yardım", "saat": 4, "kazanimlar": [{ "metin": "Dış kanamalarda kanama kontrol yöntemlerini uygular." }] },
+        { "ad": "Yaralanmalar ve bandaj uygulamaları", "saat": 4, "kazanimlar": [{ "metin": "Yara türüne uygun bandaj uygular." }] },
+        { "ad": "Kırık, çıkık ve burkulmalar", "saat": 4, "kazanimlar": [{ "metin": "Kırık şüphesinde tespit uygulaması yapar." }] },
+        { "ad": "Yanık, donma ve sıcak çarpması", "saat": 4, "kazanimlar": [{ "metin": "Isı kaynaklı yaralanmalarda ilk yardım basamaklarını açıklar." }] },
+        { "ad": "Zehirlenmeler", "saat": 4, "kazanimlar": [{ "metin": "Ev kazası kaynaklı zehirlenmelerde yapılacakları açıklar." }] },
+        { "ad": "Böcek ve hayvan ısırıkları", "saat": 2, "kazanimlar": [{ "metin": "Isırık ve sokmalarda ilk yardımı açıklar." }] },
+        { "ad": "Havale ve ateşli durumlar", "saat": 2, "kazanimlar": [{ "metin": "Havale geçiren çocukta yapılması ve yapılmaması gerekenleri ayırt eder." }] },
+        { "ad": "Göze, kulağa ve buruna yabancı cisim kaçması", "saat": 2, "kazanimlar": [{ "metin": "Yabancı cisim durumlarında güvenli ilk yardım uygulamasını açıklar." }] },
+        { "ad": "Çocuklarda kazaları önleme", "saat": 4, "kazanimlar": [{ "metin": "Ev ve okul ortamında kaza risklerini belirleyip önlem önerir." }] }
+      ]}
+    ]
+  }
+]

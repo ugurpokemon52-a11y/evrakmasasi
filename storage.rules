@@ -1,6 +1,6 @@
 rules_version = '2';
 
-// Aşama 1: her kullanıcı yalnızca kendi klasörüne erişir (Dosyalarım, Aşama 2).
+// Her kullanıcı yalnızca kendi klasörüne erişir (Dosyalarım).
 service firebase.storage {
   match /b/{bucket}/o {
     match /kullanicilar/{uid}/{allPaths=**} {

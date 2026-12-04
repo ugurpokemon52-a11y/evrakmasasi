@@ -12,6 +12,11 @@ const KayitSayfasi = lazy(() => import('@/pages/KayitSayfasi'));
 const SifremiUnuttum = lazy(() => import('@/pages/SifremiUnuttum'));
 const ProfilSayfasi = lazy(() => import('@/pages/ProfilSayfasi'));
 const ModulYakinda = lazy(() => import('@/pages/ModulYakinda'));
+const PlanlarSayfasi = lazy(() => import('@/modules/plans/pages/PlanlarSayfasi'));
+const YeniPlanSayfasi = lazy(() => import('@/modules/plans/pages/YeniPlanSayfasi'));
+const PlanDuzenleSayfasi = lazy(() => import('@/modules/plans/pages/PlanDuzenleSayfasi'));
+const SablonSayfasi = lazy(() => import('@/modules/documents/pages/SablonSayfasi'));
+const DosyalarimSayfasi = lazy(() => import('@/modules/documents/pages/DosyalarimSayfasi'));
 
 const gec = (n: ReactNode) => <Suspense fallback={<SayfaYukleniyor />}>{n}</Suspense>;
 
@@ -28,7 +33,14 @@ const router = createBrowserRouter([
       { path: '/sifremi-unuttum', element: gec(<SifremiUnuttum />) },
       { path: '/profil', element: gec(<KorumaliRota><ProfilSayfasi /></KorumaliRota>) },
       { path: '/profil/tamamla', element: gec(<KorumaliRota><ProfilSayfasi tamamla /></KorumaliRota>) },
-      ...MODULLER.map(m => ({
+      { path: '/planlar', element: gec(<KorumaliRota><PlanlarSayfasi /></KorumaliRota>) },
+      { path: '/planlar/yeni', element: gec(<KorumaliRota><YeniPlanSayfasi /></KorumaliRota>) },
+      { path: '/planlar/:planId', element: gec(<KorumaliRota><PlanDuzenleSayfasi /></KorumaliRota>) },
+      { path: '/evrak/:sablonId', element: gec(<KorumaliRota><SablonSayfasi /></KorumaliRota>) },
+      { path: '/evrak/:sablonId/:kayitId', element: gec(<KorumaliRota><SablonSayfasi /></KorumaliRota>) },
+      { path: '/dosyalarim', element: gec(<KorumaliRota><DosyalarimSayfasi /></KorumaliRota>) },
+      // Henüz yazılmamış modüller (Aşama 3+)
+      ...MODULLER.filter(m => m.asama > 2).map(m => ({
         path: m.yol + '/*',
         element: gec(ACIK_MODULLER.includes(m.yol) ? <ModulYakinda /> : <KorumaliRota><ModulYakinda /></KorumaliRota>)
       })),

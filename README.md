@@ -9,7 +9,7 @@
 | Aşama | İçerik | Durum |
 |---|---|---|
 | 1 | İskelet, Firebase, giriş/kayıt, profil, ana sayfa, tema, yönlendirme | ✅ |
-| 2 | Plan ve evrak üretici + Dosyalarım | ⏳ |
+| 2 | Plan ve evrak üretici + Dosyalarım | ✅ |
 | 3 | Oturma planı + sınav analizi | ⏳ |
 | 4 | Mesleki eğitim / staj + öğrenci paneli | ⏳ |
 | 5 | Hazır evrak arşivi, okul veritabanı, sınav görevleri, admin paneli | ⏳ |
@@ -53,6 +53,23 @@ firebase login
 firebase use --add            # projeyi seç, takma ad: default
 firebase deploy --only firestore:rules,storage
 ```
+
+### Müfredatı yükleme (Aşama 2)
+
+Yıllık plan sihirbazındaki dersler `mufredat` koleksiyonundan gelir. Koleksiyon boşken uygulama içindeki **örnek** dersleri gösterir (9. sınıf Çocuk Ruh Sağlığı, 11. sınıf Yetersizlik Türleri ve Kaynaştırma Eğitimi, 11. sınıf Çocuklara İlk Yardım). Örnek içerik resmi programla karşılaştırılıp düzenlenmelidir.
+
+```bash
+node scripts/mufredat-yukle.mjs                       # örnek müfredat
+node scripts/mufredat-yukle.mjs benim-derslerim.json  # kendi listen
+```
+
+Biçim için `src/modules/plans/data/ornekMufredat.json` dosyasına bakın. Konu `saat` değeri, dersin ilk haftalık saat varyantına göre toplam ders saatidir; başka varyantta orantılı ölçeklenir.
+
+### Dosyalarım ve Storage
+
+Üretilen her belge tarayıcıya indirilir ve `users/{uid}/dosyalar` altına kaydedilir. Dosyanın kendisi Storage'a (`kullanicilar/{uid}/dosyalar/`) yüklenir.
+Yeni Firebase projelerinde Storage, **Blaze (kullandıkça öde)** planını gerektirir; küçük kullanımda ücretsiz kotalar içinde kalır.
+Storage açılmamışsa belge yine indirilir, Dosyalarım'da “yalnızca kayıt” olarak görünür ve kaynağından yeniden üretilebilir.
 
 ### Okul listesini yükleme
 
@@ -102,9 +119,13 @@ src/
   pages/                  ana sayfa, giriş, kayıt, şifre yenileme, profil, 404
   modules/
     schools/              il-ilçe verisi (81 il, 973 ilçe), okul seçici, okul servisi
-    plans/ documents/ staj/ exam-analysis/ seating/ community/   (sonraki aşamalar)
+    plans/                takvim (2026-2027), müfredat dağıtımı, yıllık/günlük plan belgeleri, sayfalar
+    documents/            belge modeli, Word/PDF/Excel çiziciler, 9 evrak şablonu, Dosyalarım
+    staj/ exam-analysis/ seating/ community/   (sonraki aşamalar)
 scripts/                  okul yükleme, admin yetkisi, il-ilçe üretme
 firestore.rules  storage.rules  firebase.json
 ```
+
+PDF çıktılarında Türkçe karakterler için Liberation Serif (SIL OFL) yazı tipi gömülür (`public/fonts`).
 
 İl-ilçe listesi [turkey-neighbourhoods](https://github.com/muratgozel/turkey-neighbourhoods) (MIT) paketinden üretilmiştir.

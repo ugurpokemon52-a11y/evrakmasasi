@@ -1,0 +1,3 @@
+Liberation Serif yazı tipi — SIL Open Font License 1.1.
+PDF çıktılarında Türkçe karakterler için kullanılır. Times New Roman ile aynı ölçülerdedir.
+Kaynak: https://github.com/liberationfonts/liberation-fonts
