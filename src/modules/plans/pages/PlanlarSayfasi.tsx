@@ -8,7 +8,7 @@ import { SABLONLAR, sablon } from '@/modules/documents/sablonlar';
 import { planKopyala, planlariDinle, planSil } from '../planServisi';
 import type { Plan } from '../types';
 
-const KATEGORILER = ['Toplantı', 'Planlama', 'Özel eğitim', 'Kulüp ve etkinlik', 'Rehberlik'] as const;
+const KATEGORILER = ['Toplantı', 'Dilekçe', 'Tutanak', 'Planlama', 'Rehberlik', 'Özel eğitim', 'Kulüp ve etkinlik'] as const;
 
 export default function PlanlarSayfasi() {
   const [planlar, setPlanlar] = useState<Plan[] | null>(null);

@@ -1,121 +1,2003 @@
 [
-  {
-    "id": "ornek-cocuk-ruh-sagligi-9",
-    "ad": "Çocuk Ruh Sağlığı",
-    "kademe": "mesleki",
-    "sinif": 9,
-    "alan": "Çocuk Gelişimi ve Eğitimi",
-    "haftalikSaatler": [2, 3],
-    "ornek": true,
-    "aciklama": "Örnek içerik: konu ve öğrenme çıktılarını resmi çerçeve öğretim programıyla karşılaştırıp düzenleyin.",
-    "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma",
-    "arac": "Ders kitabı, etkileşimli tahta, vaka kartları, video",
-    "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
-    "uniteler": [
-      { "ad": "Ruh Sağlığının Temelleri", "konular": [
-        { "ad": "Ruh sağlığının tanımı ve önemi", "saat": 4, "kazanimlar": [{ "metin": "Ruh sağlığı kavramını açıklar." }, { "metin": "Çocukluk döneminde ruh sağlığının önemini fark eder." }] },
-        { "ad": "Ruh sağlığını etkileyen kalıtsal ve çevresel etmenler", "saat": 4, "kazanimlar": [{ "metin": "Çocuğun ruh sağlığını etkileyen etmenleri sınıflandırır." }] },
-        { "ad": "Sağlıklı kişilik gelişimi", "saat": 4, "kazanimlar": [{ "metin": "Sağlıklı kişilik gelişiminin özelliklerini açıklar." }] },
-        { "ad": "Temel ihtiyaçlar ve güven duygusu", "saat": 4, "kazanimlar": [{ "metin": "Çocuğun temel ihtiyaçları ile güven duygusu arasındaki ilişkiyi açıklar." }] }
-      ]},
-      { "ad": "Aile ve Çevrenin Ruh Sağlığına Etkisi", "konular": [
-        { "ad": "Aile yapısı ve aile içi iletişim", "saat": 4, "kazanimlar": [{ "metin": "Aile içi iletişimin çocuğun ruh sağlığına etkisini açıklar." }] },
-        { "ad": "Anne-baba tutumları", "saat": 6, "kazanimlar": [{ "metin": "Anne-baba tutumlarını örneklerle karşılaştırır." }] },
-        { "ad": "Kardeş ilişkileri ve kardeş kıskançlığı", "saat": 4, "kazanimlar": [{ "metin": "Kardeş kıskançlığının nedenlerini ve yaklaşım yollarını açıklar." }] },
-        { "ad": "Boşanma, kayıp ve yas sürecinde çocuk", "saat": 4, "kazanimlar": [{ "metin": "Zor yaşam olaylarında çocuğa destek olma yollarını açıklar." }] },
-        { "ad": "Okul, akran ve medyanın etkisi", "saat": 4, "kazanimlar": [{ "metin": "Okul, akran ve medya ortamlarının çocuk üzerindeki etkilerini tartışır." }] }
-      ]},
-      { "ad": "Çocuklukta Görülen Uyum ve Davranış Sorunları", "konular": [
-        { "ad": "Uyum ve davranış sorunlarının tanımı", "saat": 2, "kazanimlar": [{ "metin": "Uyum ve davranış sorunu kavramlarını açıklar." }] },
-        { "ad": "Parmak emme, tırnak yeme ve alt ıslatma", "saat": 4, "kazanimlar": [{ "metin": "Alışkanlığa dönüşen davranışların nedenlerini ve yaklaşım yollarını açıklar." }] },
-        { "ad": "Korkular ve kaygılar", "saat": 4, "kazanimlar": [{ "metin": "Çocukluk dönemi korkularını yaşa göre açıklar." }] },
-        { "ad": "Öfke nöbetleri ve saldırganlık", "saat": 4, "kazanimlar": [{ "metin": "Öfke ve saldırganlık davranışlarında uygun yaklaşımları seçer." }] },
-        { "ad": "Yalan söyleme ve izinsiz alma", "saat": 2, "kazanimlar": [{ "metin": "Yaşa göre yalan ve izinsiz alma davranışlarını yorumlar." }] },
-        { "ad": "Yeme ve uyku sorunları", "saat": 4, "kazanimlar": [{ "metin": "Yeme ve uyku sorunlarında ailelere önerilebilecek yaklaşımları açıklar." }] },
-        { "ad": "Okul uyum sorunları", "saat": 4, "kazanimlar": [{ "metin": "Okula başlama döneminde yaşanan uyum sorunlarını açıklar." }] }
-      ]},
-      { "ad": "Ruh Sağlığını Koruma ve Destekleme", "konular": [
-        { "ad": "Koruyucu ruh sağlığı çalışmaları", "saat": 4, "kazanimlar": [{ "metin": "Koruyucu ruh sağlığı çalışmalarını örneklendirir." }] },
-        { "ad": "Oyunun ruh sağlığındaki yeri", "saat": 4, "kazanimlar": [{ "metin": "Oyunun duygusal gelişimdeki işlevini açıklar." }] },
-        { "ad": "Destek alınabilecek kurum ve uzmanlar", "saat": 2, "kazanimlar": [{ "metin": "Çocuk ruh sağlığı alanında destek alınabilecek kurumları sıralar." }] }
-      ]}
+ {
+  "id": "cge-cocuk-ruh-sagligi-9",
+  "ad": "Çocuk Ruh Sağlığı",
+  "kademe": "mesleki",
+  "sinif": 9,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   3
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma, gösterip yaptırma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, video, vaka kartları",
+  "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "Çocuk Ruh Sağlığı ve Etkili İletişim",
+    "konular": [
+     {
+      "ad": "Çocuk Ruh Sağlığı ve Etkileyen Faktörler",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "kod": "CRS.1",
+        "metin": "Ruh sağlığı ile ilgili temel konuları açıklayabilme."
+       },
+       {
+        "metin": "Çocuk ruh sağlığı ve ruh sağlığını etkileyen etmenleri açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "0-72 Ay Çocuklarında Etkili İletişimin Temel Unsurları",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "metin": "0-72 ay çocuklarında etkili iletişimin temel unsurlarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "İletişim Engelleri ve Çözüm Yolları",
+      "saat": 8,
+      "kazanimlar": [
+       {
+        "metin": "Çocukla iletişimde karşılaşılan iletişim engellerini ve çözüm yollarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Aile Tutumları ve Çocuk Ruh Sağlığına Etkileri",
+      "saat": 8,
+      "kazanimlar": [
+       {
+        "metin": "Anne-baba tutumlarının çocuğun ruh sağlığı üzerindeki etkilerini değerlendirir."
+       }
+      ]
+     },
+     {
+      "ad": "Çocuklarda Uyum ve Davranış Sorunları",
+      "saat": 8,
+      "kazanimlar": [
+       {
+        "metin": "0-72 ay çocuklarında görülen uyum ve davranış sorunlarını ayırt eder."
+       }
+      ]
+     },
+     {
+      "ad": "Kriz ve Zorlayıcı Yaşam Olaylarında Çocuğu Destekleme",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Zorlayıcı yaşam olaylarında çocuğun ruh sağlığını destekleyici yaklaşımları açıklar."
+       }
+      ]
+     }
     ]
-  },
-  {
-    "id": "ornek-yetersizlik-kaynastirma-11",
-    "ad": "Yetersizlik Türleri ve Kaynaştırma Eğitimi",
-    "kademe": "mesleki",
-    "sinif": 11,
-    "alan": "Çocuk Gelişimi ve Eğitimi",
-    "haftalikSaatler": [2, 4],
-    "ornek": true,
-    "aciklama": "Örnek içerik: konu ve öğrenme çıktılarını resmi çerçeve öğretim programıyla karşılaştırıp düzenleyin.",
-    "yontem": "Anlatım, soru-cevap, örnek olay, drama, grup çalışması",
-    "arac": "Ders kitabı, etkileşimli tahta, video, BEP örnek formları",
-    "degerlendirme": "Gözlem, kontrol listesi, açık uçlu yazılı sorular, performans görevi",
-    "uniteler": [
-      { "ad": "Özel Eğitime Giriş", "konular": [
-        { "ad": "Özel eğitimin tanımı, amaçları ve ilkeleri", "saat": 4, "kazanimlar": [{ "metin": "Özel eğitimin amaçlarını ve ilkelerini açıklar." }] },
-        { "ad": "Özel gereksinimli bireylerin tanılanma süreci", "saat": 4, "kazanimlar": [{ "metin": "Tarama, yönlendirme ve tanılama aşamalarını sıralar." }] },
-        { "ad": "Özel eğitimle ilgili yasal düzenlemeler", "saat": 2, "kazanimlar": [{ "metin": "Özel eğitim hizmetlerine ilişkin temel mevzuatı açıklar." }] }
-      ]},
-      { "ad": "Yetersizlik Türleri", "konular": [
-        { "ad": "Zihinsel yetersizlik", "saat": 4, "kazanimlar": [{ "metin": "Zihinsel yetersizliği olan çocukların özelliklerini açıklar." }] },
-        { "ad": "Görme yetersizliği", "saat": 4, "kazanimlar": [{ "metin": "Görme yetersizliği olan çocuklarla çalışırken dikkat edilecekleri açıklar." }] },
-        { "ad": "İşitme yetersizliği", "saat": 4, "kazanimlar": [{ "metin": "İşitme yetersizliği olan çocukların iletişim yöntemlerini açıklar." }] },
-        { "ad": "Ortopedik yetersizlik ve süreğen hastalıklar", "saat": 4, "kazanimlar": [{ "metin": "Ortopedik yetersizliği olan çocuklar için ortam düzenlemelerini örneklendirir." }] },
-        { "ad": "Otizm spektrum bozukluğu", "saat": 4, "kazanimlar": [{ "metin": "Otizm spektrum bozukluğunun belirtilerini açıklar." }] },
-        { "ad": "Dil ve konuşma güçlüğü", "saat": 2, "kazanimlar": [{ "metin": "Dil ve konuşma güçlüklerini türlerine göre açıklar." }] },
-        { "ad": "Öğrenme güçlüğü ve dikkat eksikliği", "saat": 4, "kazanimlar": [{ "metin": "Öğrenme güçlüğü ve dikkat eksikliği olan çocukların özelliklerini açıklar." }] },
-        { "ad": "Üstün yetenekli çocuklar", "saat": 2, "kazanimlar": [{ "metin": "Üstün yetenekli çocukların özelliklerini ve eğitim gereksinimlerini açıklar." }] }
-      ]},
-      { "ad": "Kaynaştırma / Bütünleştirme Eğitimi", "konular": [
-        { "ad": "Kaynaştırmanın tanımı ve önemi", "saat": 4, "kazanimlar": [{ "metin": "Kaynaştırma eğitiminin yararlarını açıklar." }] },
-        { "ad": "Kaynaştırma sınıfında ortam düzenleme", "saat": 4, "kazanimlar": [{ "metin": "Fiziksel ve sosyal ortamı kaynaştırmaya uygun düzenler." }] },
-        { "ad": "Bireyselleştirilmiş eğitim programı (BEP)", "saat": 6, "kazanimlar": [{ "metin": "BEP'in bölümlerini açıklar." }, { "metin": "Örnek bir öğrenci için BEP hedefi yazar." }] },
-        { "ad": "Öğretimi uyarlama ve değerlendirme", "saat": 4, "kazanimlar": [{ "metin": "Etkinlikleri çocuğun gereksinimine göre uyarlar." }] },
-        { "ad": "Aile katılımı ve iş birliği", "saat": 4, "kazanimlar": [{ "metin": "Kaynaştırma sürecinde aileyle iş birliği yollarını açıklar." }] },
-        { "ad": "Akranların hazırlanması", "saat": 2, "kazanimlar": [{ "metin": "Sınıf arkadaşlarını kaynaştırmaya hazırlama etkinlikleri planlar." }] }
-      ]}
+   },
+   {
+    "ad": "Çocukları Tanıma ve Değerlendirme Teknikleri",
+    "konular": [
+     {
+      "ad": "Çocukları Tanıma ve Değerlendirmede Gözlem Teknikleri",
+      "saat": 18,
+      "kazanimlar": [
+       {
+        "kod": "CRS.2",
+        "metin": "Çocukları tanıma ve değerlendirme tekniklerini uygulayabilme."
+       },
+       {
+        "metin": "Çocukları tanıma ve değerlendirmede kullanılan gözlem formunu uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Gelişim Dosyası (Portfolyo) ve Değerlendirme Araçları",
+      "saat": 18,
+      "kazanimlar": [
+       {
+        "metin": "Portfolyo dosyasında yer alması gereken dokümanları ve değerlendirme araçlarını düzenler."
+       }
+      ]
+     }
     ]
-  },
-  {
-    "id": "ornek-cocuklara-ilk-yardim-11",
-    "ad": "Çocuklara İlk Yardım",
-    "kademe": "mesleki",
-    "sinif": 11,
-    "alan": "Çocuk Gelişimi ve Eğitimi",
-    "haftalikSaatler": [2],
-    "ornek": true,
-    "aciklama": "Örnek içerik: konu ve öğrenme çıktılarını resmi çerçeve öğretim programıyla ve güncel ilk yardım yönergeleriyle karşılaştırıp düzenleyin.",
-    "yontem": "Anlatım, gösterip yaptırma, uygulama, drama",
-    "arac": "Ders kitabı, eğitim mankeni, ilk yardım çantası, sargı bezleri",
-    "degerlendirme": "Gözlem, uygulama kontrol listesi, açık uçlu yazılı sorular",
-    "uniteler": [
-      { "ad": "İlk Yardımın Temelleri", "konular": [
-        { "ad": "İlk yardımın tanımı, amaçları ve öncelikleri", "saat": 4, "kazanimlar": [{ "metin": "İlk yardımın amaçlarını ve önceliklerini açıklar." }] },
-        { "ad": "Olay yeri değerlendirmesi ve güvenlik", "saat": 2, "kazanimlar": [{ "metin": "Olay yerinde güvenliği sağlama adımlarını sıralar." }] },
-        { "ad": "Acil yardım çağırma", "saat": 2, "kazanimlar": [{ "metin": "112'ye doğru bilgi verme kurallarını uygular." }] },
-        { "ad": "Vücut sistemlerinin temel işleyişi", "saat": 4, "kazanimlar": [{ "metin": "Solunum ve dolaşım sistemlerinin temel işleyişini açıklar." }] },
-        { "ad": "Hasta/yaralının değerlendirilmesi", "saat": 4, "kazanimlar": [{ "metin": "Bilinç, solunum ve dolaşım değerlendirmesini sırasıyla yapar." }] }
-      ]},
-      { "ad": "Temel Yaşam Desteği", "konular": [
-        { "ad": "Bebeklerde temel yaşam desteği", "saat": 6, "kazanimlar": [{ "metin": "Bebeklerde temel yaşam desteği uygulamasını model üzerinde yapar." }] },
-        { "ad": "Çocuklarda temel yaşam desteği", "saat": 6, "kazanimlar": [{ "metin": "Çocuklarda temel yaşam desteği uygulamasını model üzerinde yapar." }] },
-        { "ad": "Hava yolu tıkanıklığında ilk yardım", "saat": 6, "kazanimlar": [{ "metin": "Bebek ve çocuklarda hava yolu tıkanıklığına müdahale basamaklarını uygular." }] },
-        { "ad": "Derin bilinç kaybında koma pozisyonu", "saat": 2, "kazanimlar": [{ "metin": "Bilinci kapalı ve solunumu olan çocuğa koma pozisyonu verir." }] }
-      ]},
-      { "ad": "Yaralanma ve Acil Durumlarda İlk Yardım", "konular": [
-        { "ad": "Kanamalarda ilk yardım", "saat": 4, "kazanimlar": [{ "metin": "Dış kanamalarda kanama kontrol yöntemlerini uygular." }] },
-        { "ad": "Yaralanmalar ve bandaj uygulamaları", "saat": 4, "kazanimlar": [{ "metin": "Yara türüne uygun bandaj uygular." }] },
-        { "ad": "Kırık, çıkık ve burkulmalar", "saat": 4, "kazanimlar": [{ "metin": "Kırık şüphesinde tespit uygulaması yapar." }] },
-        { "ad": "Yanık, donma ve sıcak çarpması", "saat": 4, "kazanimlar": [{ "metin": "Isı kaynaklı yaralanmalarda ilk yardım basamaklarını açıklar." }] },
-        { "ad": "Zehirlenmeler", "saat": 4, "kazanimlar": [{ "metin": "Ev kazası kaynaklı zehirlenmelerde yapılacakları açıklar." }] },
-        { "ad": "Böcek ve hayvan ısırıkları", "saat": 2, "kazanimlar": [{ "metin": "Isırık ve sokmalarda ilk yardımı açıklar." }] },
-        { "ad": "Havale ve ateşli durumlar", "saat": 2, "kazanimlar": [{ "metin": "Havale geçiren çocukta yapılması ve yapılmaması gerekenleri ayırt eder." }] },
-        { "ad": "Göze, kulağa ve buruna yabancı cisim kaçması", "saat": 2, "kazanimlar": [{ "metin": "Yabancı cisim durumlarında güvenli ilk yardım uygulamasını açıklar." }] },
-        { "ad": "Çocuklarda kazaları önleme", "saat": 4, "kazanimlar": [{ "metin": "Ev ve okul ortamında kaza risklerini belirleyip önlem önerir." }] }
-      ]}
+   },
+   {
+    "ad": "Çocuk Hakları",
+    "konular": [
+     {
+      "ad": "Çocuk Hakları ve Ulusal/Uluslararası Düzenlemeler",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "kod": "CRS.3",
+        "metin": "Çocuk haklarını ve çocuk haklarının korunmasına yönelik temel ilkeleri açıklayabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Çocuk İhmal ve İstismarı",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Çocuk ihmal ve istismarı türlerini ayırt ederek bildirim ve korunma süreçlerini açıklar."
+       }
+      ]
+     }
     ]
-  }
+   }
+  ]
+ },
+ {
+  "id": "cge-mesleki-gelisim-atolyesi-9",
+  "ad": "Mesleki Gelişim Atölyesi",
+  "kademe": "mesleki",
+  "sinif": 9,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   2
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Uygulama, gösterip yaptırma, proje, grup çalışması, tartışma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, atölye araç gereçleri",
+  "degerlendirme": "Gözlem, kontrol listesi, ürün/proje değerlendirme, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "İletişimin Gücü",
+    "konular": [
+     {
+      "ad": "İletişim Tarzları ve Mesleki Başarıya Etkisi",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.1.1",
+        "metin": "Farklı iletişim tarzlarının mesleki başarı ve iş ilişkileri üzerindeki etkilerini karşılaştırabilme."
+       }
+      ]
+     },
+     {
+      "ad": "İletişim Engelleri",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.1.2",
+        "metin": "İletişim engellerini aşmaya yönelik çıkarım yapabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Paydaşlarla Etkili İletişim Stratejileri",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.1.3",
+        "metin": "İletişim stratejilerini, paydaşların beklenti ve duygusal durumlarını dikkate alarak tartışabilme."
+       }
+      ]
+     },
+     {
+      "ad": "İletişim Süreçlerini Etkileyen Faktörler",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.1.4",
+        "metin": "İletişim süreçlerini etkileyen faktörleri yansıtabilme."
+       }
+      ]
+     },
+     {
+      "ad": "İletişimde Çatışma Yönetimi",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.1.5",
+        "metin": "İletişim süreçlerinde ortaya çıkabilecek çatışmaları doğru yapılandırabilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Meslek Etiği ve Ahilik Kültürü",
+    "konular": [
+     {
+      "ad": "Toplumsal ve Mesleki Kuralların İşlevi",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.2.1",
+        "metin": "Kuralların gerekliliğini ve işlevini değerlendirebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Ahilik Teşkilatının Yapısı ve İşleyişi",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.2.2",
+        "metin": "Ahilik teşkilatının yapısını ve işleyişini çözümleyebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Ahilik Kültürünün İş Yaşamına Katkıları",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.2.3",
+        "metin": "Ahilik kültürünün toplum düzenine ve iş yaşamına katkılarını yorumlayabilme."
+       }
+      ]
+     },
+     {
+      "ad": "İş Hayatında Mesleki Ahlak ve Etik İlkeler",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.2.4",
+        "metin": "İş hayatındaki ahlaki ve etik sorumlulukları değerlendirebilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "İş Sağlığı ve Güvenliği",
+    "konular": [
+     {
+      "ad": "İş Sağlığı ve Güvenliğinde Tehlike ve Riskler",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.3.1",
+        "metin": "İş sağlığı ve güvenliğini (İSG) tehdit eden riskleri ve uygulanan önlemleri çözümleyebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Meslek Hastalıkları ve Önleyici Tedbirler",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.3.2",
+        "metin": "Meslek hastalıklarının nedenlerini ve bu hastalıkların ortaya çıkmasını önlemeye yönelik tedbirleri çözümleyebilme."
+       }
+      ]
+     },
+     {
+      "ad": "İş Kazalarının Nedenleri ve Kişisel Koruyucu Donanımlar",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.3.3",
+        "metin": "İş kazalarını önlemeye yönelik kişisel koruyucu donanım ve güvenlik kurallarını uygulayabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Acil Durumlar ve Ergonomi",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.3.4",
+        "metin": "Çalışma ortamındaki elektrik, yangın ve ergonomi kaynaklı acil durumlara yönelik tedbirleri değerlendirebilme."
+       }
+      ]
+     },
+     {
+      "ad": "İş Yerinde Güvenlik Kültürü",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.3.5",
+        "metin": "Çalışma ortamında iş sağlığı ve güvenliği kültürünü geliştirmeye yönelik öneriler sunabilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Çevre Koruma",
+    "konular": [
+     {
+      "ad": "Atık Oluşumu ve Atık Yönetimi",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.4.1",
+        "metin": "Atık oluşumunu ve atık yönetimi uygulamalarını gözlemleyebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Çevre Kirliliği ve Mesleki Sorumluluk",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.4.2",
+        "metin": "İnsan faaliyetlerinin çevre üzerindeki etkilerini çözümleyebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Küresel Çevre Sorunları",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.4.3",
+        "metin": "Küresel çevre sorunlarının nedenlerini ve sonuçlarını değerlendirebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Doğal Kaynakların Verimli Kullanımı",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.4.4",
+        "metin": "Su ve enerji tasarrufu ile sürdürülebilir kaynak kullanımına yönelik uygulamalar geliştirebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Sürdürülebilir Üretim ve Tüketim",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.4.5",
+        "metin": "Sürdürülebilir üretim ve tüketim yaklaşımlarına yönelik çözüm önerileri sunabilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Girişimcilik: Fikirler, İş Kurma ve Yürütme",
+    "konular": [
+     {
+      "ad": "Girişimcilik ve Ekonomi İlişkisi",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.5.1",
+        "metin": "Girişimcilik süreçleri ile ekonomi arasındaki ilişkiyi yorumlayabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Başarılı İş Fikirleri",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.5.2",
+        "metin": "Başarılı iş fikirlerinin özelliklerini çözümleyebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Tasarım Odaklı Düşünme",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.5.3",
+        "metin": "Tasarım odaklı düşünme yaklaşımının girişimcilikteki işlevini değerlendirebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Özgün İş Modeli Geliştirme",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.5.4",
+        "metin": "Özgün bir iş modeli yapılandırabilme."
+       }
+      ]
+     },
+     {
+      "ad": "İşletme Kurma ve Yürütme Süreci",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.5.5",
+        "metin": "İşletme kurma ve yürütme aşamalarını planlayabilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Fikrî ve Sınai Mülkiyet Hakları",
+    "konular": [
+     {
+      "ad": "Fikrî ve Sınai Mülkiyet Kavramı",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.6.1",
+        "metin": "Fikrî ve sınai mülkiyet haklarını ürün ve hizmet örnekleri ile açıklayabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Patent, Faydalı Model, Marka ve Tasarım Hakları",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.6.2",
+        "metin": "Sınai mülkiyet haklarının (patent, faydalı model, marka, tasarım) kapsamını ayırt edebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Telif Hakları ve Emeğe Saygı",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.6.3",
+        "metin": "Telif haklarının korunması ve fikrî emeğe saygının önemini değerlendirebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Tescil ve Başvuru Süreçleri",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.6.4",
+        "metin": "Fikrî ve sınai mülkiyet tescil süreçlerini ve ihlal durumlarını analiz edebilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Teknolojik Gelişmeler ve Endüstriyel Dönüşüm",
+    "konular": [
+     {
+      "ad": "Endüstriyel Dönüşüm ve İş Gücü Piyasası",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.7.1",
+        "metin": "Endüstriyel dönüşümün ve teknolojik gelişmelerin, iş gücü piyasasındaki etkileri üzerine çıkarım yapabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Otomasyon, Yapay Zekâ ve Akıllı Üretim",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.7.2",
+        "metin": "Yeni nesil teknolojilerin üretim ve hizmet süreçlerindeki avantaj ve sınırlılıklarını değerlendirebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Yenilikçi Ürün/Hizmet ve Mesleki Uyum",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.7.3",
+        "metin": "Yenilikçi bir ürün veya hizmet tasarımında teknolojik gelişmelerden yararlanabilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "İnovasyonla Öğrenme Alışkanlıklarını Dönüştürme",
+    "konular": [
+     {
+      "ad": "Yenilikçilik ve Yaratıcı Problem Çözme",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.8.1",
+        "metin": "Mesleki problemlerin çözümünde yenilikçi ve yaratıcı düşünme yöntemlerini kullanabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Araştırma, Bilgi Doğrulama ve Prototipleme",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.8.2",
+        "metin": "Deneme, geri bildirim ve iyileştirme süreçleriyle basit prototip veya çözüm modeli oluşturabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Öz Değerlendirme ve Yaşam Boyu Öğrenme",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.8.3",
+        "metin": "Öz değerlendirme yoluyla kendi öğrenme alışkanlıklarını geliştirmeye yönelik plan yapabilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Yeşil Dönüşüm, Dijital Dönüşüm ve İkiz Dönüşüm",
+    "konular": [
+     {
+      "ad": "İkiz Dönüşüm ve Çalışma Hayatına Etkileri",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.9.1",
+        "metin": "Yeşil, dijital ve ikiz dönüşümün iş gücü piyasasına ve çalışma hayatına olası etkilerini yorumlayabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Yeşil ve Dijital Dönüşüm Uygulamaları",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.9.2",
+        "metin": "Yeşil, dijital ve ikiz dönüşümün iş süreçlerine entegrasyonunu çözümleyebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Sürdürülebilir Kalkınma ve Mesleklerin Dönüşümü",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.9.3",
+        "metin": "Sürdürülebilir kalkınma hedefleri doğrultusunda mesleklerin yeşil dönüşümdeki rolünü değerlendirebilme."
+       }
+      ]
+     },
+     {
+      "ad": "İkiz Dönüşüm Odaklı Proje Tasarımı",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.9.4",
+        "metin": "Çevre bilinci ve dijital becerileri birleştiren uygulama önerileri geliştirebilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Finansal Okuryazarlık",
+    "konular": [
+     {
+      "ad": "Gelir, Gider, Birikim ve Kişisel Bütçe",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "kod": "MG.10.1",
+        "metin": "İhtiyaç ve istek ayrımı yaparak kişisel bütçe planlaması oluşturabilme."
+       }
+      ]
+     },
+     {
+      "ad": "Üretim Maliyetleri ve Fiyatlandırma",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.10.2",
+        "metin": "Bir ürün veya hizmetin üretim maliyetleri ile gelir-gider dengesini analiz edebilme."
+       }
+      ]
+     },
+     {
+      "ad": "Finansal Riskler ve Veriye Dayalı Karar Verme",
+      "saat": 1,
+      "kazanimlar": [
+       {
+        "kod": "MG.10.3",
+        "metin": "Bir iş fikrinin ekonomik uygulanabilirliğini ve finansal risklerini değerlendirebilme."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Okul Temelli Planlama",
+    "konular": [
+     {
+      "ad": "Okul ve Alan Odaklı Mesleki Gelişim Etkinlikleri",
+      "saat": 2,
+      "kazanimlar": [
+       {
+        "metin": "Okul ve çevre imkânlarına göre alanla ilgili uygulamalı mesleki gelişim etkinliklerine katılır."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cge-erken-cocukluk-ve-ozel-egitimde-oz-bakim-10",
+  "ad": "Erken Çocukluk ve Özel Eğitimde Öz Bakım",
+  "kademe": "mesleki",
+  "sinif": 10,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   2
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma, gösterip yaptırma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, video, vaka kartları",
+  "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "0-1 Yaş Çocuklarında Öz Bakım",
+    "konular": [
+     {
+      "ad": "1.1. 0-1 Yaş Çocuklarında Temizlik, Bakım ve Tuvalet",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "0-1 yaş çocuklarının temizlik, bakım ve tuvalet gereksinimlerinin karşılanmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "1.2. 0-1 Yaş Çocuklarında Giyinme",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "0-1 yaş çocuklarının giyinme gereksinimlerinin karşılanmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "1.3. 0-1 Yaş Çocuklarında Uyku ve Dinlenme",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "0-1 yaş çocuklarının uyku ve dinlenme gereksinimlerinin karşılanmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "1.4. 0-1 Yaş Çocuklarında Beslenme",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "0-1 yaş çocuklarının beslenme gereksinimlerinin karşılanmasına yardımcı olur."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "1-6 Yaş Çocuklarında Öz Bakım",
+    "konular": [
+     {
+      "ad": "2.1. 1-6 Yaş Çocuklarında Kişisel Temizlik, Bakım ve Tuvalet İhtiyacı",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "1-6 yaş çocuklarına kişisel temizlik, bakım ve tuvalet ihtiyacı ile ilgili becerilerinin hijyen kurallarına uygun olarak kazandırılmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "2.2. 1-6 Yaş Çocuklarında Giyinme",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "1-6 yaş çocuklarına giyinme ile ilgili becerilerinin kazandırılmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "2.3. 1-6 Yaş Çocuklarında Uyku ve Dinlenme",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "1-6 yaş çocuklarının dinlenme gereksinimlerinin karşılanmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "2.4. 1-6 Yaş Çocuklarında Beslenme",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "1-6 yaş çocuklarının beslenme gereksinimlerinin karşılanmasına yardımcı olur."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Bağımsız Yaşam Becerileri",
+    "konular": [
+     {
+      "ad": "3.1. Özel Gereksinimli Bireylerde Kişisel Temizlik",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Özel gereksinimli bireylere hijyen kurallarına uygun olarak kişisel temizlik becerilerinin kazandırılmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "3.2. Özel Gereksinimli Bireylerde Beslenme",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Özel gereksinimli bireylerin beslenmelerine uygun becerilerinin kazandırılmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "3.3. Özel Gereksinimli Bireylerde Tuvalet Becerisi",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Özel gereksinimli bireylere tuvalet becerisinin aşamalarına uygun olarak kazandırılmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "3.4. Özel Gereksinimli Bireylerde Giyinme",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Özel gereksinimli bireylere giyinme ile ilgili becerilerinin aşamalarına uygun olarak kazandırılmasına yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "3.5. Ev İçinde Bağımsız Yaşam",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Özel gereksinimli bireylere ev içi yaşam ile ilgili becerilerinin geliştirilmesine yardımcı olur."
+       }
+      ]
+     },
+     {
+      "ad": "3.6. Ev Dışında Bağımsız Yaşam Becerileri",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Özel gereksinimli bireylerin ev dışı bağımsız yaşam becerilerinin kazandırılmasına yardımcı olur."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Toplumsal Uyum Becerileri",
+    "konular": [
+     {
+      "ad": "4.1. Özel Gereksinimli Bireylerin Toplumsal Hayatta Sık Karşılaştığı Sorunlar",
+      "saat": 5,
+      "kazanimlar": [
+       {
+        "metin": "Özel gereksinimli bireylerin toplumsal hayatta sık karşılaştığı sorunların nedenlerini ve çözüm yollarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "4.2. Özel Gereksinimli Bireylere Sosyal Becerilerin Kazandırılması",
+      "saat": 5,
+      "kazanimlar": [
+       {
+        "metin": "Özel gereksinimli bireylerde sosyal becerilerinin kazandırılmasına yardımcı olur."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cge-oyun-ve-oyuncak-atolyesi-10",
+  "ad": "Oyun ve Oyuncak Atölyesi",
+  "kademe": "mesleki",
+  "sinif": 10,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   6
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Uygulama, gösterip yaptırma, proje, grup çalışması, tartışma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, atölye araç gereçleri",
+  "degerlendirme": "Gözlem, kontrol listesi, ürün/proje değerlendirme, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "0-36 Ay Oyun ve Oyuncak",
+    "konular": [
+     {
+      "ad": "1. Oyun Yoluyla Çocuğun Gelişim Alanlarını Destekleme",
+      "saat": 18,
+      "kazanimlar": [
+       {
+        "metin": "0-36 ay çocuğunun gelişim alanlarını (motor / sosyal duygusal / dil / bilişsel / öz bakım becerileri) destekleyen örnek oyun uygulamaları yapar."
+       },
+       {
+        "metin": "0-36 ay çocuğunun gelişim alanlarını destekleyen oyunları seçer, oluşturur ve uygular."
+       }
+      ]
+     },
+     {
+      "ad": "2. Etkinliklerde Oyunu Kullanma",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Okul öncesi eğitim etkinliklerinde oyunu nasıl kullanacağını açıklar ve uygular."
+       },
+       {
+        "metin": "Etkinliklerde (müzik, drama, ront vb.) oyunu kullanır."
+       }
+      ]
+     },
+     {
+      "ad": "3. 0-36 Ay Çocuğunun Oyun Gelişimini Destekleyen Oyuncaklar",
+      "saat": 42,
+      "kazanimlar": [
+       {
+        "metin": "0-36 ay çocukları için oyuncak yapımında kullanılacak malzemeleri, özelliklerini ve dikkat edilmesi gereken noktaları açıklar."
+       },
+       {
+        "metin": "Dekoratif amaçlı ve oyun amaçlı dolgu oyuncak yapar ve uygular."
+       },
+       {
+        "metin": "Oyun amaçlı örgü oyuncak yapar ve uygular."
+       },
+       {
+        "metin": "Keçe, eva ve artık malzemeleri kullanarak eğitici oyuncak yapar ve uygular."
+       },
+       {
+        "metin": "Uygun boya ve ahşap malzeme kullanarak eğitici oyuncak yapar ve uygular."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "37-72 Ay Oyun ve Oyuncak",
+    "konular": [
+     {
+      "ad": "1. 37-72 Ay Çocuğunun Gelişim Alanlarını Destekleyen Oyun Örnekleri",
+      "saat": 18,
+      "kazanimlar": [
+       {
+        "metin": "37-72 ay çocuğunun gelişim alanlarını (motor / sosyal duygusal / dil / bilişsel / öz bakım becerileri) destekleyen örnek oyun uygulamaları yapar."
+       },
+       {
+        "metin": "37-72 ay çocuğunun gelişim alanlarını destekleyen oyunları seçer, oluşturur ve uygular."
+       }
+      ]
+     },
+     {
+      "ad": "2. 37-72 Ay Etkinliklerinde Oyunu Kullanma",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "37-72 ay eğitim etkinliklerinde (Türkçe, müzik, drama, hareket vb.) oyunu planlar ve uygular."
+       }
+      ]
+     },
+     {
+      "ad": "3. 37-72 Ay Çocuğunun Gelişimini Destekleyen Oyuncaklar",
+      "saat": 42,
+      "kazanimlar": [
+       {
+        "metin": "37-72 ay çocuğunun gelişim alanlarına göre oyuncak çeşitlerini, yapım malzemelerini ve dikkat edilmesi gereken noktaları açıklar."
+       },
+       {
+        "metin": "37-72 ay çocukları için keçe, çeşitli artık materyaller ve ahşap malzemeleri kullanarak eğitici oyuncak yapar."
+       },
+       {
+        "metin": "Uygun malzemeleri kullanarak el, eldiven, ip kuklası, çomak, kaşık, utangaç, çorap, yürüyen, parmak, yüzük vb. kukla çeşitlerini yapar."
+       },
+       {
+        "metin": "Etkinliklerde (Türkçe, oyun, drama vb.) yaptığı oyuncakları kullanır."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Animasyon Çalışmaları",
+    "konular": [
+     {
+      "ad": "1. 0-72 Aylık Çocuklara Yönelik Özgün Yüz ve Vücut Boyama",
+      "saat": 24,
+      "kazanimlar": [
+       {
+        "metin": "Yüz ve vücut boyamada kullanılan araç gereç ve malzemeleri tanıtır."
+       },
+       {
+        "metin": "Yüz ve vücut boyama örneklerini kâğıt, maske ve insan üzerinde uygular."
+       }
+      ]
+     },
+     {
+      "ad": "2. Özgün Kostümler ve Aksesuarlar",
+      "saat": 24,
+      "kazanimlar": [
+       {
+        "metin": "Çocuk etkinliklerine yönelik özgün kostüm ve aksesuar yapar."
+       },
+       {
+        "metin": "Hazırladığı kostüm ve aksesuar örneklerini uygun etkinliklerde kullanır."
+       }
+      ]
+     },
+     {
+      "ad": "3. Animasyon Etkinlikleri Planlama ve Uygulama",
+      "saat": 24,
+      "kazanimlar": [
+       {
+        "metin": "0-72 ay çocuklarına yönelik animasyon ve gösteri etkinliklerini planlar ve uygular."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cge-yetersizlik-turleri-ve-kaynastirma-egitimi-11",
+  "ad": "Yetersizlik Türleri ve Kaynaştırma Eğitimi",
+  "kademe": "mesleki",
+  "sinif": 11,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   6
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma, gösterip yaptırma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, video, vaka kartları",
+  "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "Özel Eğitime Giriş",
+    "konular": [
+     {
+      "ad": "Özel Eğitimde Temel Kavramlar ve İlkeler",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "metin": "Özel eğitimle ilgili temel kavramları, yasal düzenlemeleri ve ilkeleri açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Tanılama, Değerlendirme ve Yönlendirme Süreci",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "metin": "Özel gereksinimli bireylerin tıbbi ve eğitsel tanılama süreçlerini açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Zihinsel Yetersizlik",
+    "konular": [
+     {
+      "ad": "Zihinsel Yetersizliğin Tanımı, Nedenleri ve Sınıflandırılması",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Zihinsel yetersizliği olan bireylerin gelişimsel özelliklerini ve nedenlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Zihinsel Yetersizliği Olan Bireylerin Eğitimi",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Zihinsel yetersizliği olan bireylerin eğitiminde kullanılan yöntem ve düzenlemeleri açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "İşitme Yetersizliği",
+    "konular": [
+     {
+      "ad": "İşitme Yetersizliğinin Tanımı, Nedenleri ve Özellikleri",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "İşitme yetersizliği olan bireylerin tanılanması, sınıflandırılması ve gelişim özelliklerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "İşitme Yetersizliği Olan Bireylerin Eğitimi ve İletişim",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "İşitme yetersizliği olan bireylerde kullanılan iletişim yöntemlerini ve eğitsel uyarlamaları açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Görme Yetersizliği",
+    "konular": [
+     {
+      "ad": "Görme Yetersizliğinin Tanımı, Nedenleri ve Özellikleri",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Görme yetersizliği olan bireylerin özelliklerini ve erken müdahale ilkelerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Görme Yetersizliği Olan Bireylerin Eğitimi ve Bağımsız Hareket",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Görme yetersizliği olan bireyler için ortam düzenlemelerini ve destek materyallerini açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Dil ve Konuşma Güçlüğü",
+    "konular": [
+     {
+      "ad": "Dil ve Konuşma Bozukluklarının Türleri ve Nedenleri",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Dil ve konuşma güçlüğü türlerini ve gelişimsel belirtilerini ayırt eder."
+       }
+      ]
+     },
+     {
+      "ad": "Dil ve Konuşma Güçlüğü Olan Çocukları Destekleme",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Dil ve konuşma güçlüğü olan çocuklarla iletişimde ve sınıf içi destekte izlenecek yolları uygular."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Özel Öğrenme Güçlüğü ve Dikkat Eksikliği Hiperaktivite Bozukluğu",
+    "konular": [
+     {
+      "ad": "Özel Öğrenme Güçlüğü (Disleksi, Disgrafi, Diskalkuli)",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Özel öğrenme güçlüğü olan bireylerin özelliklerini ve eğitsel destek stratejilerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Dikkat Eksikliği ve Hiperaktivite Bozukluğu (DEHB)",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "DEHB belirtilerini ayırt ederek sınıf içi davranış ve öğrenme düzenlemelerini açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Ortopedik Yetersizlik ve Süreğen Hastalıklar",
+    "konular": [
+     {
+      "ad": "Ortopedik Yetersizliklerin Türleri ve Eğitsel Düzenlemeler",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Ortopedik yetersizliği olan bireylerin özelliklerini ve fiziksel erişilebilirlik düzenlemelerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Süreğen Hastalıklar ve Eğitim Ortamında Destek",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Süreğen hastalığı olan çocukların bakım, güvenlik ve eğitim süreçlerindeki destek ilkelerini açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Otizm Spektrum Bozukluğu",
+    "konular": [
+     {
+      "ad": "Otizm Spektrum Bozukluğunun Özellikleri ve Tanı Ölçütleri",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Otizm spektrum bozukluğu olan bireylerin sosyal etkileşim, iletişim ve davranış özelliklerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Otizm Spektrum Bozukluğunda Eğitsel Müdahale Yöntemleri",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Otizm spektrum bozukluğu olan bireylerin eğitiminde kullanılan bilimsel dayanaklı uygulamaları açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Kaynaştırma / Bütünleştirme Eğitimi",
+    "konular": [
+     {
+      "ad": "Kaynaştırma/Bütünleştirme Eğitiminin İlkeleri ve Paydaş Rolleri",
+      "saat": 15,
+      "kazanimlar": [
+       {
+        "metin": "Kaynaştırma/bütünleştirme yoluyla eğitim ilkelerini ve öğretmen/aile/akran rollerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Bireyselleştirilmiş Eğitim Programı (BEP) ve Öğretimsel Uyarlamalar",
+      "saat": 15,
+      "kazanimlar": [
+       {
+        "metin": "BEP geliştirme sürecini ve kaynaştırma sınıfı için öğretimsel uyarlama örneklerini açıklar."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cge-cocuklara-ilk-yardim-11",
+  "ad": "Çocuklara İlk Yardım",
+  "kademe": "mesleki",
+  "sinif": 11,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   2
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma, gösterip yaptırma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, video, vaka kartları",
+  "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "İlk Yardımın Temel Uygulamaları",
+    "konular": [
+     {
+      "ad": "İlk Yardımın Temel Kavramları ve Uygulamaları",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "İlk yardımın temel ilkelerini, ilk yardımcının sorumluluklarını ve acil yardım (112) bildirim kurallarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Birinci ve İkinci Değerlendirme ile Olay Yeri Değerlendirmesi",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Olay yerini değerlendirerek çocuk ve bebekte birinci ve ikinci değerlendirme basamaklarını uygular."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Temel Yaşam Desteği ve Solunum Yolu Tıkanıklıkları",
+    "konular": [
+     {
+      "ad": "Bebek ve Çocuklarda Temel Yaşam Desteği (TYD)",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Bebek ve çocuklarda temel yaşam desteği (kalp masajı ve suni solunum) basamaklarını maket üzerinde uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Hava Yolu Tıkanıklıklarında İlk Yardım",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Bebek ve çocuklarda kısmi ve tam hava yolu tıkanıklıklarında (Heimlich / sırt vuruşu-göğüs basısı) ilk yardım uygular."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Kanamalar, Yaralanmalar, Yanıklar ve Kırık-Çıkık-Burkulmalarda İlk Yardım",
+    "konular": [
+     {
+      "ad": "Kanamalar ve Şokta İlk Yardım",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Çocuklarda dış ve iç kanamalar ile şok durumunda ilk yardım uygulamalarını yapar."
+       }
+      ]
+     },
+     {
+      "ad": "Yaralanmalarda İlk Yardım",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Kesik, ezik, delici ve baş/omurga yaralanmalarında çocuklara uygun ilk yardım uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Yanık, Donma ve Sıcak Çarpmasında İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Yanık, donma ve sıcak çarpması durumlarında çocuklara yönelik ilk yardım basamaklarını uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Kırık, Çıkık ve Burkulmalarda İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Çocuklarda kırık, çıkık ve burkulmalarda tespit (sabitleme) ve ilk yardım uygulamalarını yapar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Bilinç Bozuklukları, Zehirlenmeler, Isırık-Sokmalar ve Yabancı Cisimlerde İlk Yardım",
+    "konular": [
+     {
+      "ad": "Bilinç Bozuklukları, Havale ve Kan Şekeri Düşüklüğünde İlk Yardım",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Çocuklarda bayılma, koma, ateşli havale ve epilepsi nöbetinde ilk yardım basamaklarını uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Zehirlenmelerde İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Sindirim, solunum ve cilt yoluyla zehirlenmelerde ilk yardım uygulamalarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Hayvan Isırmaları ve Böcek Sokmalarında İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Hayvan ısırmaları ile arı, akrep, yılan ve kene sokmalarında ilk yardım uygulamalarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Göz, Kulak ve Buruna Yabancı Cisim Kaçmasında İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Çocuklarda göz, kulak ve buruna yabancı cisim kaçması durumunda doğru ilk yardım uygulamalarını yapar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Hasta ve Yaralı Taşıma Teknikleri",
+    "konular": [
+     {
+      "ad": "Acil Taşıma Teknikleri",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Tehlikeli durumlarda çocuk ve bebeklere yönelik acil taşıma tekniklerini uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Kısa Mesafede Süratli ve Sedye ile Taşıma Teknikleri",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Kısa mesafede taşıma ve sedye oluşturma/taşıma kurallarını uygular."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cge-cocuklara-ilk-yardim-12",
+  "ad": "Çocuklara İlk Yardım",
+  "kademe": "mesleki",
+  "sinif": 12,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   2
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma, gösterip yaptırma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, video, vaka kartları",
+  "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "İlk Yardımın Temel Uygulamaları",
+    "konular": [
+     {
+      "ad": "İlk Yardımın Temel Kavramları ve Uygulamaları",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "İlk yardımın temel ilkelerini, ilk yardımcının sorumluluklarını ve acil yardım (112) bildirim kurallarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Birinci ve İkinci Değerlendirme ile Olay Yeri Değerlendirmesi",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Olay yerini değerlendirerek çocuk ve bebekte birinci ve ikinci değerlendirme basamaklarını uygular."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Temel Yaşam Desteği ve Solunum Yolu Tıkanıklıkları",
+    "konular": [
+     {
+      "ad": "Bebek ve Çocuklarda Temel Yaşam Desteği (TYD)",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Bebek ve çocuklarda temel yaşam desteği (kalp masajı ve suni solunum) basamaklarını maket üzerinde uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Hava Yolu Tıkanıklıklarında İlk Yardım",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Bebek ve çocuklarda kısmi ve tam hava yolu tıkanıklıklarında (Heimlich / sırt vuruşu-göğüs basısı) ilk yardım uygular."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Kanamalar, Yaralanmalar, Yanıklar ve Kırık-Çıkık-Burkulmalarda İlk Yardım",
+    "konular": [
+     {
+      "ad": "Kanamalar ve Şokta İlk Yardım",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Çocuklarda dış ve iç kanamalar ile şok durumunda ilk yardım uygulamalarını yapar."
+       }
+      ]
+     },
+     {
+      "ad": "Yaralanmalarda İlk Yardım",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Kesik, ezik, delici ve baş/omurga yaralanmalarında çocuklara uygun ilk yardım uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Yanık, Donma ve Sıcak Çarpmasında İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Yanık, donma ve sıcak çarpması durumlarında çocuklara yönelik ilk yardım basamaklarını uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Kırık, Çıkık ve Burkulmalarda İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Çocuklarda kırık, çıkık ve burkulmalarda tespit (sabitleme) ve ilk yardım uygulamalarını yapar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Bilinç Bozuklukları, Zehirlenmeler, Isırık-Sokmalar ve Yabancı Cisimlerde İlk Yardım",
+    "konular": [
+     {
+      "ad": "Bilinç Bozuklukları, Havale ve Kan Şekeri Düşüklüğünde İlk Yardım",
+      "saat": 6,
+      "kazanimlar": [
+       {
+        "metin": "Çocuklarda bayılma, koma, ateşli havale ve epilepsi nöbetinde ilk yardım basamaklarını uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Zehirlenmelerde İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Sindirim, solunum ve cilt yoluyla zehirlenmelerde ilk yardım uygulamalarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Hayvan Isırmaları ve Böcek Sokmalarında İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Hayvan ısırmaları ile arı, akrep, yılan ve kene sokmalarında ilk yardım uygulamalarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Göz, Kulak ve Buruna Yabancı Cisim Kaçmasında İlk Yardım",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Çocuklarda göz, kulak ve buruna yabancı cisim kaçması durumunda doğru ilk yardım uygulamalarını yapar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Hasta ve Yaralı Taşıma Teknikleri",
+    "konular": [
+     {
+      "ad": "Acil Taşıma Teknikleri",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Tehlikeli durumlarda çocuk ve bebeklere yönelik acil taşıma tekniklerini uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Kısa Mesafede Süratli ve Sedye ile Taşıma Teknikleri",
+      "saat": 4,
+      "kazanimlar": [
+       {
+        "metin": "Kısa mesafede taşıma ve sedye oluşturma/taşıma kurallarını uygular."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cge-sosyal-destek-hizmetleri-10",
+  "ad": "Sosyal Destek Hizmetleri",
+  "kademe": "mesleki",
+  "sinif": 10,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   4
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma, gösterip yaptırma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, video, vaka kartları",
+  "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "Sosyal Destek Hizmeti Verilen Alanlar",
+    "konular": [
+     {
+      "ad": "Sosyal Destek Hizmetlerinin Kapsamı ve Kurumlar",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal destek hizmeti verilen temel alanları ve ilgili kamu/sivil toplum kuruluşlarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Risk Altındaki Çocuklar ve Dezavantajlı Gruplar",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Çocuk, aile, engelli ve yaşlı gruplarına yönelik sosyal destek hizmet türlerini ayırt eder."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Sosyal Dayanışmaya Yönelik Hizmetler",
+    "konular": [
+     {
+      "ad": "Sosyal Yardım ve Dayanışma Mekanizmaları",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal dayanışmaya yönelik nakdi, ayni ve psiko-sosyal destek hizmetlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Gönüllülük, Sivil Toplum ve Toplumsal Katılım",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal dayanışmayı güçlendiren proje ve gönüllülük çalışmalarını planlar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Sosyal Hizmet Kanunu ve İşlemleri",
+    "konular": [
+     {
+      "ad": "Sosyal Hizmet Mevzuatı ve Haklar",
+      "saat": 13,
+      "kazanimlar": [
+       {
+        "metin": "2828 sayılı Sosyal Hizmetler Kanunu ile çocuk koruma mevzuatının temel hükümlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Başvuru, İnceleme ve Yönlendirme İşlemleri",
+      "saat": 13,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal destek hizmetlerinden yararlanma, başvuru ve kurum içi yönlendirme süreçlerini açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Olağan Dışı Durumlarda Sosyal Destek Hizmetleri",
+    "konular": [
+     {
+      "ad": "Afet ve Olağan Dışı Durum Kavramı",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Afet, savaş, göç ve salgın gibi olağan dışı durumların çocuk ve aileler üzerindeki etkilerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Olağan Dışı Durumlarda Risk ve Kriz Yönetimi",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Olağan dışı durumlarda sosyal destek koordinasyonunu ve acil müdahale aşamalarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Psikolojik İlk Yardım İlkeleri",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Afet ve kriz ortamında çocuklara yönelik psikolojik ilk yardımın temel basamaklarını uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Geçici Barınma Alanlarında Çocuk Dostu Alanlar",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Çadır/konteyner kent ve geçici barınma merkezlerinde çocuk dostu oyun ve etkinlik alanlarını planlar."
+       }
+      ]
+     },
+     {
+      "ad": "Refakatsiz ve Ailesinden Ayrı Düşmüş Çocukların Korunması",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "metin": "Olağan dışı durumlarda refakatsiz çocukların kayıt, güvenlik ve koruma süreçlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Özel Gereksinimli Çocuklara Yönelik Afet Desteği",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "metin": "Olağan dışı durumlarda özel gereksinimli çocukların erişilebilirlik ve bakım ihtiyaçlarını planlar."
+       }
+      ]
+     },
+     {
+      "ad": "Ailelere Yönelik Psiko-Sosyal Destek ve Yönlendirme",
+      "saat": 8,
+      "kazanimlar": [
+       {
+        "metin": "Kriz sonrası ailelerin güçlendirilmesi ve ilgili destek birimlerine yönlendirilmesi süreçlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Olağan Dışı Durum Sonrası Toplumsal İyileşme ve Uyum",
+      "saat": 8,
+      "kazanimlar": [
+       {
+        "metin": "Kriz sonrası okula dönüş, rutin oluşturma ve toplumsal uyum etkinliklerini tasarlar."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cge-sosyal-destek-hizmetleri-11",
+  "ad": "Sosyal Destek Hizmetleri",
+  "kademe": "mesleki",
+  "sinif": 11,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   4
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma, gösterip yaptırma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, video, vaka kartları",
+  "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "Sosyal Destek Hizmeti Verilen Alanlar",
+    "konular": [
+     {
+      "ad": "Sosyal Destek Hizmetlerinin Kapsamı ve Kurumlar",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal destek hizmeti verilen temel alanları ve ilgili kamu/sivil toplum kuruluşlarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Risk Altındaki Çocuklar ve Dezavantajlı Gruplar",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Çocuk, aile, engelli ve yaşlı gruplarına yönelik sosyal destek hizmet türlerini ayırt eder."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Sosyal Dayanışmaya Yönelik Hizmetler",
+    "konular": [
+     {
+      "ad": "Sosyal Yardım ve Dayanışma Mekanizmaları",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal dayanışmaya yönelik nakdi, ayni ve psiko-sosyal destek hizmetlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Gönüllülük, Sivil Toplum ve Toplumsal Katılım",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal dayanışmayı güçlendiren proje ve gönüllülük çalışmalarını planlar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Sosyal Hizmet Kanunu ve İşlemleri",
+    "konular": [
+     {
+      "ad": "Sosyal Hizmet Mevzuatı ve Haklar",
+      "saat": 13,
+      "kazanimlar": [
+       {
+        "metin": "2828 sayılı Sosyal Hizmetler Kanunu ile çocuk koruma mevzuatının temel hükümlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Başvuru, İnceleme ve Yönlendirme İşlemleri",
+      "saat": 13,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal destek hizmetlerinden yararlanma, başvuru ve kurum içi yönlendirme süreçlerini açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Olağan Dışı Durumlarda Sosyal Destek Hizmetleri",
+    "konular": [
+     {
+      "ad": "Afet ve Olağan Dışı Durum Kavramı",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Afet, savaş, göç ve salgın gibi olağan dışı durumların çocuk ve aileler üzerindeki etkilerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Olağan Dışı Durumlarda Risk ve Kriz Yönetimi",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Olağan dışı durumlarda sosyal destek koordinasyonunu ve acil müdahale aşamalarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Psikolojik İlk Yardım İlkeleri",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Afet ve kriz ortamında çocuklara yönelik psikolojik ilk yardımın temel basamaklarını uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Geçici Barınma Alanlarında Çocuk Dostu Alanlar",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Çadır/konteyner kent ve geçici barınma merkezlerinde çocuk dostu oyun ve etkinlik alanlarını planlar."
+       }
+      ]
+     },
+     {
+      "ad": "Refakatsiz ve Ailesinden Ayrı Düşmüş Çocukların Korunması",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "metin": "Olağan dışı durumlarda refakatsiz çocukların kayıt, güvenlik ve koruma süreçlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Özel Gereksinimli Çocuklara Yönelik Afet Desteği",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "metin": "Olağan dışı durumlarda özel gereksinimli çocukların erişilebilirlik ve bakım ihtiyaçlarını planlar."
+       }
+      ]
+     },
+     {
+      "ad": "Ailelere Yönelik Psiko-Sosyal Destek ve Yönlendirme",
+      "saat": 8,
+      "kazanimlar": [
+       {
+        "metin": "Kriz sonrası ailelerin güçlendirilmesi ve ilgili destek birimlerine yönlendirilmesi süreçlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Olağan Dışı Durum Sonrası Toplumsal İyileşme ve Uyum",
+      "saat": 8,
+      "kazanimlar": [
+       {
+        "metin": "Kriz sonrası okula dönüş, rutin oluşturma ve toplumsal uyum etkinliklerini tasarlar."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "id": "cge-sosyal-destek-hizmetleri-12",
+  "ad": "Sosyal Destek Hizmetleri",
+  "kademe": "mesleki",
+  "sinif": 12,
+  "alan": "Çocuk Gelişimi ve Eğitimi",
+  "haftalikSaatler": [
+   4
+  ],
+  "ornek": true,
+  "aciklama": "Taslak müfredat: MEB çerçeve öğretim programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı. Konu, saat ve kazanımları resmi programla karşılaştırıp gerekirse Yönetim › Müfredat bölümünden düzeltin.",
+  "yontem": "Anlatım, soru-cevap, örnek olay incelemesi, tartışma, gösterip yaptırma",
+  "arac": "Ders kitabı/bireysel öğrenme materyali, etkileşimli tahta, video, vaka kartları",
+  "degerlendirme": "Gözlem, soru-cevap, açık uçlu yazılı sorular",
+  "uniteler": [
+   {
+    "ad": "Sosyal Destek Hizmeti Verilen Alanlar",
+    "konular": [
+     {
+      "ad": "Sosyal Destek Hizmetlerinin Kapsamı ve Kurumlar",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal destek hizmeti verilen temel alanları ve ilgili kamu/sivil toplum kuruluşlarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Risk Altındaki Çocuklar ve Dezavantajlı Gruplar",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Çocuk, aile, engelli ve yaşlı gruplarına yönelik sosyal destek hizmet türlerini ayırt eder."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Sosyal Dayanışmaya Yönelik Hizmetler",
+    "konular": [
+     {
+      "ad": "Sosyal Yardım ve Dayanışma Mekanizmaları",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal dayanışmaya yönelik nakdi, ayni ve psiko-sosyal destek hizmetlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Gönüllülük, Sivil Toplum ve Toplumsal Katılım",
+      "saat": 12,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal dayanışmayı güçlendiren proje ve gönüllülük çalışmalarını planlar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Sosyal Hizmet Kanunu ve İşlemleri",
+    "konular": [
+     {
+      "ad": "Sosyal Hizmet Mevzuatı ve Haklar",
+      "saat": 13,
+      "kazanimlar": [
+       {
+        "metin": "2828 sayılı Sosyal Hizmetler Kanunu ile çocuk koruma mevzuatının temel hükümlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Başvuru, İnceleme ve Yönlendirme İşlemleri",
+      "saat": 13,
+      "kazanimlar": [
+       {
+        "metin": "Sosyal destek hizmetlerinden yararlanma, başvuru ve kurum içi yönlendirme süreçlerini açıklar."
+       }
+      ]
+     }
+    ]
+   },
+   {
+    "ad": "Olağan Dışı Durumlarda Sosyal Destek Hizmetleri",
+    "konular": [
+     {
+      "ad": "Afet ve Olağan Dışı Durum Kavramı",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Afet, savaş, göç ve salgın gibi olağan dışı durumların çocuk ve aileler üzerindeki etkilerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Olağan Dışı Durumlarda Risk ve Kriz Yönetimi",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Olağan dışı durumlarda sosyal destek koordinasyonunu ve acil müdahale aşamalarını açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Psikolojik İlk Yardım İlkeleri",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Afet ve kriz ortamında çocuklara yönelik psikolojik ilk yardımın temel basamaklarını uygular."
+       }
+      ]
+     },
+     {
+      "ad": "Geçici Barınma Alanlarında Çocuk Dostu Alanlar",
+      "saat": 10,
+      "kazanimlar": [
+       {
+        "metin": "Çadır/konteyner kent ve geçici barınma merkezlerinde çocuk dostu oyun ve etkinlik alanlarını planlar."
+       }
+      ]
+     },
+     {
+      "ad": "Refakatsiz ve Ailesinden Ayrı Düşmüş Çocukların Korunması",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "metin": "Olağan dışı durumlarda refakatsiz çocukların kayıt, güvenlik ve koruma süreçlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Özel Gereksinimli Çocuklara Yönelik Afet Desteği",
+      "saat": 9,
+      "kazanimlar": [
+       {
+        "metin": "Olağan dışı durumlarda özel gereksinimli çocukların erişilebilirlik ve bakım ihtiyaçlarını planlar."
+       }
+      ]
+     },
+     {
+      "ad": "Ailelere Yönelik Psiko-Sosyal Destek ve Yönlendirme",
+      "saat": 8,
+      "kazanimlar": [
+       {
+        "metin": "Kriz sonrası ailelerin güçlendirilmesi ve ilgili destek birimlerine yönlendirilmesi süreçlerini açıklar."
+       }
+      ]
+     },
+     {
+      "ad": "Olağan Dışı Durum Sonrası Toplumsal İyileşme ve Uyum",
+      "saat": 8,
+      "kazanimlar": [
+       {
+        "metin": "Kriz sonrası okula dönüş, rutin oluşturma ve toplumsal uyum etkinliklerini tasarlar."
+       }
+      ]
+     }
+    ]
+   }
+  ]
+ }
 ]

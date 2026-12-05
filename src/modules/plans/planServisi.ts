@@ -10,13 +10,20 @@ const uid = () => { const u = fbAuth().currentUser; if (!u) throw new Error('Otu
 /* ---------- Müfredat ---------- */
 export const ORNEK_MUFREDAT = ornek as MufredatDersi[];
 
-/** Seçilen kademe ve sınıftaki dersler. Firestore'da kayıt yoksa örnek müfredat gösterilir. */
+/**
+ * Seçilen kademe ve sınıftaki dersler: yöneticinin Firestore'a yüklediği müfredat ile uygulamayla gelen taslak müfredat birleştirilir.
+ * Aynı adlı derste Firestore kaydı geçerlidir. Eski sürümün 'ornek-' kayıtları gösterilmez.
+ */
 export async function dersleriGetir(kademe: string, sinif: number): Promise<{ dersler: MufredatDersi[]; ornekMi: boolean }> {
+  let bulut: MufredatDersi[] = [];
   try {
     const s = await getDocs(query(collection(fbDb(), 'mufredat'), where('kademe', '==', kademe), where('sinif', '==', sinif)));
-    if (!s.empty) return { dersler: s.docs.map(d => ({ ...(d.data() as Omit<MufredatDersi, 'id'>), id: d.id })).sort((a, b) => a.ad.localeCompare(b.ad, 'tr')), ornekMi: false };
-  } catch { /* çevrimdışı ya da kural hatası: örnekle devam */ }
-  return { dersler: ORNEK_MUFREDAT.filter(d => d.kademe === kademe && d.sinif === sinif), ornekMi: true };
+    bulut = s.docs.map(d => ({ ...(d.data() as Omit<MufredatDersi, 'id'>), id: d.id })).filter(d => !d.id.startsWith('ornek-'));
+  } catch { /* çevrimdışı ya da kural hatası: yalnızca uygulamadaki taslaklarla devam */ }
+  const adlar = new Set(bulut.map(d => d.ad.toLocaleLowerCase('tr')));
+  const yerel = ORNEK_MUFREDAT.filter(d => d.kademe === kademe && d.sinif === sinif && !adlar.has(d.ad.toLocaleLowerCase('tr')));
+  const dersler = [...bulut, ...yerel].sort((a, b) => a.ad.localeCompare(b.ad, 'tr'));
+  return { dersler, ornekMi: bulut.length === 0 };
 }
 
 export async function dersGetir(id: string): Promise<MufredatDersi | null> {

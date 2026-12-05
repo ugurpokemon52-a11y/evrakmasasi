@@ -18,7 +18,7 @@ export interface Sablon {
   id: string;
   ad: string;
   aciklama: string;
-  kategori: 'Toplantı' | 'Özel eğitim' | 'Kulüp ve etkinlik' | 'Rehberlik' | 'Planlama';
+  kategori: 'Toplantı' | 'Dilekçe' | 'Tutanak' | 'Özel eğitim' | 'Kulüp ve etkinlik' | 'Rehberlik' | 'Planlama';
   bicimler: Bicim[];
   alanlar: Alan[];
   varsayilan: (p: KullaniciProfili) => Veri;

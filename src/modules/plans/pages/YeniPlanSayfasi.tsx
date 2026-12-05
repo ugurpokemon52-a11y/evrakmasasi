@@ -104,7 +104,7 @@ export default function YeniPlanSayfasi() {
       <Adim no={2} baslik="Ders" aktif={sinif !== null}>
         {sinif === null ? <p className="text-sm text-slate-500">Önce sınıf seç.</p> : dersler === null ? <p className="text-sm text-slate-500">Dersler yükleniyor…</p> : (
           <div className="grid gap-2">
-            {ornekMi && dersler.length > 0 && <Uyari tur="dikkat">Bu sınıf için yüklenmiş müfredat yok; aşağıdakiler örnek içeriktir. Konuları resmi programla karşılaştırıp düzenle.</Uyari>}
+            {ornekMi && dersler.length > 0 && <Uyari tur="dikkat">Bu sınıftaki dersler uygulamayla gelen taslak müfredattır (MEB programı ve 2026-2027 plan kaynakları araştırılarak hazırlandı). Konu ve kazanımları resmi programla karşılaştır; gerekirse planı oluşturduktan sonra düzenle.</Uyari>}
             {dersler.map(d => (
               <label key={d.id} className={`flex cursor-pointer items-start gap-3 rounded-xl border p-3 ${ders !== 'ozel' && ders?.id === d.id ? 'border-marka-600 bg-marka-50 dark:bg-slate-800' : 'border-slate-200 dark:border-slate-800'}`}>
                 <input type="radio" name="ders" className="mt-1" checked={ders !== 'ozel' && ders?.id === d.id} onChange={() => setDers(d)} />

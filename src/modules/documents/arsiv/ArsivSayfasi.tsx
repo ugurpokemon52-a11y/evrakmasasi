@@ -5,6 +5,7 @@ import { useAuth } from '@/contexts/AuthContext';
 import { firebaseHazir } from '@/lib/firebase';
 import { aramaAnahtari, tarihTR } from '@/lib/format';
 import { hataMesaji } from '@/lib/hatalar';
+import { HAZIR_SABLONLAR } from '../sablonlar/hazir';
 import { arsiviGetir, indirmeSay, indirmeUrl, KATEGORILER, onizlemeUrl, type ArsivBelgesi } from './servis';
 
 const uzanti = (b: ArsivBelgesi) => (b.bicim === 'PowerPoint' ? 'PPT' : b.bicim).toUpperCase();
@@ -59,6 +60,13 @@ export default function ArsivSayfasi() {
   return (
     <div>
       <SayfaBasligi baslik="Hazır evraklar" aciklama="İş takvimi, dilekçe örnekleri, mevzuat ve dönem sonu evrakları. Önizle, beğendiğini indir." />
+      <section className="kart mb-5" aria-label="Doldurulabilir hazır evraklar">
+        <h2 className="font-semibold">Doldur ve indir</h2>
+        <p className="mb-3 text-sm text-slate-500">Mevzuat ve gerçek okul örnekleri araştırılarak hazırlanmış evraklar. Okul ve ad bilgilerin otomatik dolar; Word ya da PDF indir.</p>
+        <div className="flex flex-wrap gap-2">
+          {HAZIR_SABLONLAR.map(s => <Link key={s.id} to={`/evrak/${s.id}`} className="rounded-full border border-slate-300 px-3 py-1.5 text-sm hover:border-marka-500 hover:bg-marka-50 dark:border-slate-700 dark:hover:bg-slate-800">{s.ad}</Link>)}
+        </div>
+      </section>
       {!firebaseHazir && <Uyari tur="dikkat">Arşiv için Firebase bağlantısı gerekli.</Uyari>}
       {hata && <Uyari tur="hata">{hata}</Uyari>}
       <input type="search" className="girdi mb-5" aria-label="Arşivde ara" placeholder="Tüm arşivde ara (en az 2 harf), ör. izin dilekçesi" value={ara}

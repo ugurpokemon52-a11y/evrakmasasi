@@ -63,7 +63,7 @@ function Mufredat() {
     <div className="grid gap-4">
       <div className="flex flex-wrap gap-2">
         <Buton type="button" tur="vurgu" onClick={() => setF(bosDers())}>+ Ders ekle</Buton>
-        <Buton type="button" tur="ikincil" onClick={async () => { const b = writeBatch(fbDb()); ORNEK_MUFREDAT.forEach(({ id, ...d }) => b.set(doc(fbDb(), 'mufredat', id), d)); await b.commit(); setDurum({ tur: 'basari', m: `${ORNEK_MUFREDAT.length} örnek ders yüklendi.` }); }}>Örnek müfredatı yükle</Buton>
+        <Buton type="button" tur="ikincil" onClick={async () => { const b = writeBatch(fbDb()); ORNEK_MUFREDAT.forEach(({ id, ...d }) => b.set(doc(fbDb(), 'mufredat', id), d)); await b.commit(); setDurum({ tur: 'basari', m: `${ORNEK_MUFREDAT.length} taslak ders yüklendi; artık buradan düzenleyebilirsin.` }); }}>Taslak müfredatı düzenlemek için yükle</Buton>
         <label className="inline-flex min-h-11 cursor-pointer items-center rounded-xl border border-slate-300 px-4 font-semibold dark:border-slate-700">JSON içe aktar<input type="file" accept=".json" className="sr-only" onChange={async e => {
           const fl = e.target.files?.[0]; e.target.value = ''; if (!fl) return;
           try { const d = JSON.parse(await fl.text()) as MufredatDersi[]; const b = writeBatch(fbDb()); for (const { id, ...x } of d) b.set(doc(fbDb(), 'mufredat', id), x); await b.commit(); setDurum({ tur: 'basari', m: `${d.length} ders içe aktarıldı.` }); }
