@@ -1,10 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-  createUserWithEmailAndPassword, getIdTokenResult, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword,
-  signInWithPopup, signOut, updateProfile, type User
+  createUserWithEmailAndPassword, getIdTokenResult, GoogleAuthProvider, onAuthStateChanged, sendPasswordResetEmail, signInWithCredential,
+  signInWithEmailAndPassword, signInWithPopup, signOut, updateProfile, type User
 } from 'firebase/auth';
 import { doc, getDoc, onSnapshot, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
 import { fbAuth, fbDb, firebaseHazir, googleSaglayici } from '@/lib/firebase';
+import { androidGoogleJetonu, uygulamaIcinde } from '@/lib/platform';
 import { profilEksikleri, type KullaniciProfili, type ProfilAlanlari } from '@/types/kullanici';
 
 interface AuthDegeri {
@@ -75,7 +76,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const googleIleGiris = useCallback(async () => {
-    const { user } = await signInWithPopup(fbAuth(), googleSaglayici);
+    // APK'da Google penceresi WebView içinde açılamaz; Android'in kendi hesap seçicisi kullanılır.
+    const { user } = uygulamaIcinde
+      ? await signInWithCredential(fbAuth(), GoogleAuthProvider.credential(await androidGoogleJetonu()))
+      : await signInWithPopup(fbAuth(), googleSaglayici);
     const ref = doc(fbDb(), 'users', user.uid);
     if (!(await getDoc(ref)).exists()) {
       await setDoc(ref, {

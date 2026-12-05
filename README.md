@@ -119,7 +119,7 @@ Kurallar iş akışıyla yayınlanmaz; değiştirdiğinde `firebase deploy --onl
 2. **Actions › APK derle › Run workflow** (her `main` gönderiminde de kendiliğinden çalışır).
 3. Birkaç dakika sonra APK, deponun **Releases** bölümünde `EvrakMasasi-vN.apk` adıyla iner. Telefonda açıp kur (“bilinmeyen kaynaklara izin ver” istenir).
 
-Uygulamada farklar: Google ile giriş yoktur (e-posta/şifre kullanılır); indirilen dosyalar **İndirilenler/EvrakMasasi** klasörüne kaydedilir ve paylaşım menüsü açılır; Drive bağlantıları telefonun tarayıcısında açılır. Güncellemeler aynı imza anahtarıyla (`android/app/evrakmasasi.jks`) derlendiği için eski sürümün üstüne kurulur.
+Uygulamada farklar: Google ile giriş Android'in kendi hesap seçicisiyle yapılır (Firebase'de Android uygulaması ve imza anahtarının SHA-1 parmak izi kayıtlı olmalı; web istemci kimliği `.env.production` içinde `VITE_GOOGLE_WEB_CLIENT_ID`); indirilen dosyalar **İndirilenler/EvrakMasasi** klasörüne kaydedilir ve paylaşım menüsü açılır; Drive bağlantıları telefonun tarayıcısında açılır. Güncellemeler aynı imza anahtarıyla (`android/app/evrakmasasi.jks`) derlendiği için eski sürümün üstüne kurulur.
 
 ## 5. Güvenlik
 

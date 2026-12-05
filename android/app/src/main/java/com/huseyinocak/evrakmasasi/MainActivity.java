@@ -6,6 +6,7 @@ import android.content.ContentValues;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.CancellationSignal;
 import android.os.Environment;
 import android.provider.MediaStore;
 import android.util.Base64;
@@ -18,6 +19,21 @@ import android.webkit.WebSettings;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
 import android.widget.Toast;
+
+import androidx.credentials.Credential;
+import androidx.credentials.CredentialManager;
+import androidx.credentials.CredentialManagerCallback;
+import androidx.credentials.CustomCredential;
+import androidx.credentials.GetCredentialRequest;
+import androidx.credentials.GetCredentialResponse;
+import androidx.credentials.exceptions.GetCredentialCancellationException;
+import androidx.credentials.exceptions.GetCredentialException;
+import androidx.credentials.exceptions.NoCredentialException;
+
+import com.google.android.libraries.identity.googleid.GetSignInWithGoogleOption;
+import com.google.android.libraries.identity.googleid.GoogleIdTokenCredential;
+
+import org.json.JSONObject;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -165,7 +181,52 @@ public class MainActivity extends Activity {
         else super.onBackPressed();
     }
 
+    /** Google giriş sonucunu web tarafına iletir: window.__googleSonuc(jeton, hata) */
+    private void googleSonucu(String jeton, String hata) {
+        String js = "window.__googleSonuc && window.__googleSonuc("
+                + (jeton == null ? "null" : JSONObject.quote(jeton)) + ","
+                + (hata == null ? "null" : JSONObject.quote(hata)) + ")";
+        runOnUiThread(() -> web.evaluateJavascript(js, null));
+    }
+
     private class Kopru {
+        @JavascriptInterface
+        public void googleGiris(String webClientId) {
+            runOnUiThread(() -> {
+                try {
+                    GetSignInWithGoogleOption secenek = new GetSignInWithGoogleOption.Builder(webClientId).build();
+                    GetCredentialRequest istek = new GetCredentialRequest.Builder().addCredentialOption(secenek).build();
+                    CredentialManager yonetici = CredentialManager.create(MainActivity.this);
+                    yonetici.getCredentialAsync(MainActivity.this, istek, new CancellationSignal(), getMainExecutor(),
+                            new CredentialManagerCallback<GetCredentialResponse, GetCredentialException>() {
+                                @Override
+                                public void onResult(GetCredentialResponse sonuc) {
+                                    Credential k = sonuc.getCredential();
+                                    if (k instanceof CustomCredential
+                                            && GoogleIdTokenCredential.TYPE_GOOGLE_ID_TOKEN_CREDENTIAL.equals(k.getType())) {
+                                        try {
+                                            googleSonucu(GoogleIdTokenCredential.createFrom(k.getData()).getIdToken(), null);
+                                        } catch (Exception e) {
+                                            googleSonucu(null, "Google yanıtı okunamadı.");
+                                        }
+                                    } else {
+                                        googleSonucu(null, "Beklenmeyen giriş türü.");
+                                    }
+                                }
+
+                                @Override
+                                public void onError(GetCredentialException e) {
+                                    if (e instanceof GetCredentialCancellationException) googleSonucu(null, "Google girişi iptal edildi.");
+                                    else if (e instanceof NoCredentialException) googleSonucu(null, "Telefonda Google hesabı bulunamadı. Ayarlar › Hesaplar'dan bir Google hesabı ekle.");
+                                    else googleSonucu(null, "Google girişi başarısız: " + e.getMessage());
+                                }
+                            });
+                } catch (Exception e) {
+                    googleSonucu(null, "Google girişi başlatılamadı: " + e.getMessage());
+                }
+            });
+        }
+
         @JavascriptInterface
         public void saveFile(String ad, String b64, String mime) {
             try {

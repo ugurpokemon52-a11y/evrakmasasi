@@ -3,14 +3,13 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { Alan, Buton, Logo, Uyari } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { hataMesaji } from '@/lib/hatalar';
-import { uygulamaIcinde } from '@/lib/platform';
+import { googleDestekli } from '@/lib/platform';
 
 export function GoogleDugmesi({ metin }: { metin: string }) {
   const { googleIleGiris } = useAuth();
   const [yuk, setYuk] = useState(false);
   const [hata, setHata] = useState('');
-  // Google penceresi Android uygulamasının içinde açılamaz; orada e-posta ile giriş kullanılır.
-  if (uygulamaIcinde) return null;
+  if (!googleDestekli) return null;
   return (
     <div className="grid gap-2">
       <Buton type="button" tur="ikincil" yukleniyor={yuk} onClick={async () => {
@@ -43,7 +42,7 @@ export function AuthKabugu({ baslik, alt, children }: { baslik: string; alt?: Re
   );
 }
 
-export const Ayrac = () => uygulamaIcinde ? null : (
+export const Ayrac = () => !googleDestekli ? null : (
   <div className="flex items-center gap-3 text-xs text-slate-400"><span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" />ya da<span className="h-px flex-1 bg-slate-200 dark:bg-slate-700" /></div>
 );
 
