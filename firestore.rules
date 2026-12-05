@@ -7,7 +7,12 @@ service cloud.firestore {
 
     /* ---------------- Yardımcılar ---------------- */
     function girisli() { return request.auth != null; }
-    function admin() { return girisli() && request.auth.token.get('admin', false) == true; }
+    // Yönetici: admin custom claim'i ya da doğrulanmış yönetici e-postası (.env.production › VITE_YONETICI_EPOSTALARI ile aynı tutulmalı)
+    function admin() {
+      return girisli() && (request.auth.token.get('admin', false) == true
+        || (request.auth.token.get('email_verified', false) == true
+            && request.auth.token.get('email', '') in ['ugurpokemon52@gmail.com']));
+    }
     /** Giriş yapmış öğretmen hesabı */
     function ogretmen() { return girisli(); }
     function kendisi(uid) { return ogretmen() && request.auth.uid == uid; }

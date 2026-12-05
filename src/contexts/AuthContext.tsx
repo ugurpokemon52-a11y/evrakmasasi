@@ -22,6 +22,8 @@ interface AuthDegeri {
   cikisYap: () => Promise<void>;
 }
 
+const YONETICILER = (import.meta.env.VITE_YONETICI_EPOSTALARI ?? '').split(',').map(e => e.trim().toLowerCase()).filter(Boolean);
+
 const AuthCtx = createContext<AuthDegeri | null>(null);
 
 function temizle(a: ProfilAlanlari): ProfilAlanlari {
@@ -52,7 +54,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       if (!u) { setProfil(null); setAdmin(false); setYukleniyor(false); return; }
       setYukleniyor(true);
       const claims = (await getIdTokenResult(u)).claims;
-      setAdmin(claims.admin === true);
+      // Yönetici: sunucudan verilen admin yetkisi ya da .env'deki doğrulanmış yönetici e-postası (firestore.rules ile aynı liste)
+      setAdmin(claims.admin === true || (claims.email_verified === true && YONETICILER.includes(String(claims.email ?? '').toLowerCase())));
       profilAboneligi = onSnapshot(doc(fbDb(), 'users', u.uid), snap => {
         setProfil(snap.exists() ? ({ ...(snap.data() as KullaniciProfili), uid: u.uid }) : null);
         setYukleniyor(false);

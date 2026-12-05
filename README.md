@@ -61,7 +61,7 @@ firebase deploy --only firestore:rules,firestore:indexes
 
 ```bash
 # Proje ayarları › Hizmet hesapları › Yeni özel anahtar → proje köküne service-account.json (git'e eklenmez)
-node scripts/admin-yap.mjs senin@epostan.com          # kendine yönetici yetkisi ver, sonra çıkış yapıp yeniden gir
+# Yönetici: e-postanı .env.production › VITE_YONETICI_EPOSTALARI ve firestore.rules › admin() listesine ekle (ya da: node scripts/admin-yap.mjs senin@epostan.com)
 node scripts/mufredat-yukle.mjs                        # örnek müfredat (ya da /admin › Müfredat › Örnek müfredatı yükle)
 node scripts/okul-yukle.mjs scripts/okullar.ornek.json # örnek okullar (ya da /admin › Okullar › Toplu içe aktar)
 ```
