@@ -7,16 +7,10 @@ service cloud.firestore {
 
     /* ---------------- Yardımcılar ---------------- */
     function girisli() { return request.auth != null; }
-    function rol() { return request.auth.token.get('rol', ''); }
     function admin() { return girisli() && request.auth.token.get('admin', false) == true; }
-    /** Öğretmen hesabı (kodla giren öğrenci değil) */
-    function ogretmen() { return girisli() && rol() != 'ogrenci'; }
+    /** Giriş yapmış öğretmen hesabı */
+    function ogretmen() { return girisli(); }
     function kendisi(uid) { return ogretmen() && request.auth.uid == uid; }
-    /** Kodla giriş yapan öğrenci: Cloud Function'ın verdiği token yalnızca kendi kaydını açar. */
-    function ogrenciMi(ogretmenUid, ogrenciId) {
-      return girisli() && rol() == 'ogrenci'
-        && request.auth.token.ogretmenUid == ogretmenUid && request.auth.token.ogrenciId == ogrenciId;
-    }
     function veri() { return request.resource.data; }
     function yazi(alan, enAz, enFazla) { return veri()[alan] is string && veri()[alan].size() >= enAz && veri()[alan].size() <= enFazla; }
     function sunucuZamani(alan) { return veri()[alan] == request.time; }
@@ -53,39 +47,8 @@ service cloud.firestore {
       allow read, write: if kendisi(uid) && altKoleksiyon in [
         'planlar', 'evraklar', 'dosyalar', 'oturmaPlanlari', 'sinavlar',
         'stajIsletmeleri', 'stajOgrencileri', 'stajDevam', 'stajZiyaret', 'stajAylik', 'stajNotlar', 'stajFesih',
-        'stajDekontlar', 'stajBildirimleri', 'stajAyar'
+        'stajDekontlar', 'stajAyar'
       ];
-    }
-
-    /* ---------------- Öğrenci paneli ---------------- */
-    match /users/{ogretmenUid}/stajOgrencileri/{ogrenciId} {
-      allow read: if ogrenciMi(ogretmenUid, ogrenciId);
-    }
-    match /users/{ogretmenUid}/stajDekontlar/{ogrenciId} {
-      allow read: if ogrenciMi(ogretmenUid, ogrenciId);
-    }
-    match /users/{ogretmenUid}/stajBildirimleri/{bildirimId} {
-      allow read: if ogrenciMi(ogretmenUid, resource.data.ogrenciId);
-      allow create: if ogrenciMi(ogretmenUid, veri().ogrenciId)
-        && veri().keys().hasOnly(['ogrenciId', 'tur', 'tarih', 'neden', 'aciklama', 'dosyaYolu', 'dosyaAdi', 'tutar', 'durum', 'ogretmenNotu', 'olusturma'])
-        && veri().durum == 'bekliyor' && veri().ogretmenNotu == ''
-        && veri().tur in ['devamsizlik', 'dekont']
-        && (veri().neden == null || veri().neden in ['raporlu', 'izinli', 'mazeret'])
-        && yazi('tarih', 7, 10) && yazi('aciklama', 0, 1000) && yazi('tutar', 0, 20)
-        // Ek dosya yalnızca öğrencinin kendi dekont klasöründen olabilir.
-        && (veri().dosyaYolu == null || veri().dosyaYolu.matches('^kullanicilar/' + ogretmenUid + '/dekontlar/' + veri().ogrenciId + '/.+'))
-        && sunucuZamani('olusturma');
-    }
-
-    // Öğrenci giriş kodları: öğretmen kendi kodunu oluşturur/siler; kimse okuyamaz (doğrulamayı Cloud Function yapar).
-    match /ogrenciKodlari/{kod} {
-      allow create: if ogretmen()
-        && kod.matches('^[0-9]{10}$')
-        && veri().ogretmenUid == request.auth.uid
-        && veri().ogrenciId is string && veri().egitimYili is string
-        && veri().keys().hasOnly(['ogretmenUid', 'ogrenciId', 'egitimYili', 'olusturma']);
-      allow delete: if girisli() && resource.data.ogretmenUid == request.auth.uid;
-      allow read, update: if false;
     }
 
     /* ---------------- Ortak içerik ---------------- */
@@ -154,7 +117,7 @@ service cloud.firestore {
     match /{yol=**}/dosyalar/{id} { allow read: if admin(); }
     match /{yol=**}/planlar/{id} { allow read: if admin(); }
 
-    // Tanımlanmamış her şey kapalı. (girisDenemeleri yalnızca Cloud Function tarafından kullanılır.)
+    // Tanımlanmamış her şey kapalı.
     match /{document=**} {
       allow read, write: if false;
     }

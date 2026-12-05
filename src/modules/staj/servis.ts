@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react';
 import {
-  addDoc, collection, deleteDoc, doc, getDoc, onSnapshot, orderBy, query, serverTimestamp, setDoc, updateDoc, where, writeBatch
+  addDoc, collection, deleteDoc, doc, getDoc, onSnapshot, setDoc, updateDoc, writeBatch
 } from 'firebase/firestore';
-import { getBlob, ref, uploadBytes } from 'firebase/storage';
-import { fbAuth, fbDb, fbStorage } from '@/lib/firebase';
+import { fbAuth, fbDb } from '@/lib/firebase';
 import { egitimYili, isoGun } from '@/lib/format';
 import { tatilAdi, takvim } from '@/modules/plans/takvim';
-import type { Bildirim, DekontBelgesi, DevamAyi, DevamDurumu, StajAyari, StajOgrencisi } from './types';
+import type { DekontBelgesi, DevamAyi, DevamDurumu, StajAyari, StajOgrencisi } from './types';
 import { VARSAYILAN_KRITERLER } from './types';
 
 export const uid = () => { const u = fbAuth().currentUser; if (!u) throw new Error('Oturum bulunamadı.'); return u.uid; };
@@ -84,73 +83,16 @@ export async function devamTopluYaz(ay: string, degisiklik: { ogrId: string; tar
 }
 
 /* ---------- Dekont ---------- */
-export async function dekontYukle(ogrId: string, ay: string, dosya: File, sahip = uid()) {
-  const uzanti = (dosya.name.split('.').pop() || 'pdf').toLowerCase().replace(/[^a-z0-9]/g, '');
-  const yol = `kullanicilar/${sahip}/dekontlar/${ogrId}/${ay}-${Date.now()}.${uzanti}`;
-  await uploadBytes(ref(fbStorage(), yol), dosya, { contentType: dosya.type || 'application/octet-stream' });
-  return { yol, ad: dosya.name };
-}
 export async function dekontKaydet(ogrId: string, ay: string, k: DekontBelgesi['aylar'][string] | null) {
   const r = belge('stajDekontlar', ogrId);
   const { deleteField } = await import('firebase/firestore');
   await setDoc(r, { aylar: { [ay]: k ?? deleteField() } }, { merge: true });
 }
-export const dekontDosyasi = (yol: string) => getBlob(ref(fbStorage(), yol));
 
-/* ---------- Bildirimler ---------- */
-export function useBildirimler() {
-  const [l, setL] = useState<Bildirim[] | null>(null);
-  useEffect(() => onSnapshot(query(kol('stajBildirimleri'), orderBy('olusturma', 'desc')), s => setL(s.docs.map(d => ({ ...(d.data() as Omit<Bildirim, 'id'>), id: d.id })))), []);
-  return l;
-}
-
-/** Onaylanan bildirimi çizelgeye ya da dekont tablosuna işler. */
-export async function bildirimOnayla(b: Bildirim, durum: DevamDurumu | null, not: string) {
-  if (b.tur === 'devamsizlik' && durum) await devamYaz(b.tarih.slice(0, 7), b.ogrenciId, b.tarih, durum);
-  if (b.tur === 'dekont') await dekontKaydet(b.ogrenciId, b.tarih, { durum: 'teslim', tarih: isoGun(), tutar: b.tutar, dosyaYolu: b.dosyaYolu, dosyaAdi: b.dosyaAdi, kaynak: 'ogrenci' });
-  await updateDoc(belge('stajBildirimleri', b.id), { durum: 'onaylandi', ogretmenNotu: not });
-}
-export const bildirimReddet = (b: Bildirim, not: string) => updateDoc(belge('stajBildirimleri', b.id), { durum: 'reddedildi', ogretmenNotu: not });
-
-/* ---------- Öğrenci giriş kodları ---------- */
-function rastgeleKod() {
-  const a = new Uint32Array(2); crypto.getRandomValues(a);
-  return String((a[0] % 900000) + 100000) + String(a[1] % 10000).padStart(4, '0');
-}
-
-/** Öğrenciye yeni 10 haneli kod verir; eski kodu geçersiz kılar. */
-export async function kodUret(o: StajOgrencisi): Promise<string> {
-  const yil = egitimYili();
-  for (let deneme = 0; deneme < 5; deneme++) {
-    const kod = rastgeleKod();
-    try {
-      await setDoc(doc(fbDb(), 'ogrenciKodlari', kod), { ogretmenUid: uid(), ogrenciId: o.id, egitimYili: yil, olusturma: serverTimestamp() });
-    } catch { continue; } // aynı kod başka birine aitse kural yazmayı reddeder; yenisini dene
-    if (o.kod) await deleteDoc(doc(fbDb(), 'ogrenciKodlari', o.kod)).catch(() => undefined);
-    await updateDoc(belge('stajOgrencileri', o.id), { kod, kodYili: yil });
-    return kod;
-  }
-  throw new Error('Kod üretilemedi, tekrar deneyin.');
-}
-export async function kodSil(o: StajOgrencisi) {
-  if (o.kod) await deleteDoc(doc(fbDb(), 'ogrenciKodlari', o.kod)).catch(() => undefined);
-  await updateDoc(belge('stajOgrencileri', o.id), { kod: null, kodYili: null });
-}
-
-/** Öğrenci silinince kodu ve dekont belgesi de silinir. */
+/** Öğrenci silinince dekont kaydı da silinir. */
 export async function ogrenciSil(o: StajOgrencisi) {
-  if (o.kod) await deleteDoc(doc(fbDb(), 'ogrenciKodlari', o.kod)).catch(() => undefined);
   const b = writeBatch(fbDb());
   b.delete(belge('stajOgrencileri', o.id));
   b.delete(belge('stajDekontlar', o.id));
   await b.commit();
-}
-
-/* ---------- Öğrenci paneli (öğrenci oturumu) ---------- */
-export async function ogrenciBildirimGonder(ogretmenUid: string, ogrenciId: string, v: Omit<Bildirim, 'id' | 'ogrenciId' | 'durum' | 'ogretmenNotu' | 'olusturma'>) {
-  await addDoc(kol('stajBildirimleri', ogretmenUid), { ...v, ogrenciId, durum: 'bekliyor', ogretmenNotu: '', olusturma: serverTimestamp() });
-}
-export function ogrenciBildirimleri(ogretmenUid: string, ogrenciId: string, cb: (l: Bildirim[]) => void) {
-  return onSnapshot(query(kol('stajBildirimleri', ogretmenUid), where('ogrenciId', '==', ogrenciId)), s =>
-    cb(s.docs.map(d => ({ ...(d.data() as Omit<Bildirim, 'id'>), id: d.id })).sort((a, b) => (b.olusturma?.toMillis?.() ?? 0) - (a.olusturma?.toMillis?.() ?? 0))));
 }

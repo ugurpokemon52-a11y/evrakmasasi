@@ -5,17 +5,13 @@ import { useAuth } from '@/contexts/AuthContext';
 import { firebaseHazir } from '@/lib/firebase';
 import { aramaAnahtari, tarihTR } from '@/lib/format';
 import { hataMesaji } from '@/lib/hatalar';
-import { boyutYaz } from '../dosyaServisi';
-import { arsiviGetir, arsivUrl, indirmeSay, KATEGORILER, type ArsivBelgesi } from './servis';
+import { arsiviGetir, indirmeSay, indirmeUrl, KATEGORILER, onizlemeUrl, type ArsivBelgesi } from './servis';
 
-const uzanti = (b: ArsivBelgesi) => (b.dosyaAdi.split('.').pop() ?? '').toUpperCase();
+const uzanti = (b: ArsivBelgesi) => (b.bicim === 'PowerPoint' ? 'PPT' : b.bicim).toUpperCase();
 
 function Onizleme({ b, kapat }: { b: ArsivBelgesi; kapat: () => void }) {
   const { kullanici } = useAuth();
-  const [url, setUrl] = useState<string | null>(null);
-  const [hata, setHata] = useState('');
-  useEffect(() => { arsivUrl(b).then(setUrl).catch(e => setHata(hataMesaji(e))); }, [b]);
-  const resim = b.tur.startsWith('image/'), pdf = b.tur === 'application/pdf';
+  const url = onizlemeUrl(b);
   return (
     <div className="kart grid gap-3" role="region" aria-label="Belge önizleme">
       <div className="flex flex-wrap items-start gap-3">
@@ -23,19 +19,18 @@ function Onizleme({ b, kapat }: { b: ArsivBelgesi; kapat: () => void }) {
           <p className="text-sm text-slate-500">{b.kategori} › {b.altBaslik}</p>
           <h2 className="text-lg font-semibold">{b.ad}</h2>
           {b.aciklama && <p className="text-sm text-slate-600 dark:text-slate-400">{b.aciklama}</p>}
-          <p className="text-xs text-slate-500">{uzanti(b)} · {boyutYaz(b.boyut)} · {tarihTR(b.olusturma)} · {b.indirme ?? 0} indirme</p>
+          <p className="text-xs text-slate-500">{b.bicim} · {tarihTR(b.olusturma)} · {b.indirme ?? 0} indirme</p>
         </div>
         <div className="flex gap-2">
-          {url && (kullanici
-            ? <a href={url} target="_blank" rel="noreferrer" download={b.dosyaAdi} onClick={() => indirmeSay(b)} className="inline-flex min-h-11 items-center rounded-xl bg-vurgu-500 px-4 font-semibold text-white hover:bg-vurgu-600">İndir</a>
+          {(kullanici
+            ? <a href={indirmeUrl(b)} target="_blank" rel="noreferrer" onClick={() => indirmeSay(b)} className="inline-flex min-h-11 items-center rounded-xl bg-vurgu-500 px-4 font-semibold text-white hover:bg-vurgu-600">İndir</a>
             : <Link to="/giris?donus=/arsiv" className="inline-flex min-h-11 items-center rounded-xl bg-marka-900 px-4 font-semibold text-white">İndirmek için giriş yap</Link>)}
           <Buton type="button" tur="ikincil" onClick={kapat}>Kapat</Buton>
         </div>
       </div>
-      {hata ? <Uyari tur="hata">{hata}</Uyari> : !url ? <p className="text-sm text-slate-500">Önizleme yükleniyor…</p>
-        : resim ? <img src={url} alt={b.ad} className="max-h-[70vh] w-full rounded-xl border border-slate-200 object-contain dark:border-slate-800" />
-        : pdf ? <iframe src={url} title={b.ad} className="h-[70vh] w-full rounded-xl border border-slate-200 dark:border-slate-800" />
-        : <div className="rounded-xl bg-slate-50 p-6 text-center text-sm text-slate-600 dark:bg-slate-800 dark:text-slate-300">{uzanti(b)} dosyaları tarayıcıda önizlenemez; indirip Word ya da Excel ile açabilirsin.</div>}
+      {url
+        ? <iframe src={url} title={b.ad} allow="autoplay" className="h-[70vh] w-full rounded-xl border border-slate-200 dark:border-slate-800" />
+        : <Uyari tur="dikkat">Bu belgenin önizlemesi açılamıyor; “İndir” ile açabilirsin.</Uyari>}
     </div>
   );
 }

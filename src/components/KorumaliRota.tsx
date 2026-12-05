@@ -6,10 +6,9 @@ import { firebaseHazir } from '@/lib/firebase';
 
 /** Giriş ister; profil eksikse önce profil tamamlama sayfasına yönlendirir. */
 export default function KorumaliRota({ children }: { children: ReactNode }) {
-  const { kullanici, profil, yukleniyor, ogrenci } = useAuth();
+  const { kullanici, profil, yukleniyor } = useAuth();
   const konum = useLocation();
 
-  if (ogrenci) return <Navigate to="/ogrenci" replace />;
   if (!firebaseHazir) {
     return <div className="mx-auto max-w-xl"><Uyari tur="dikkat">Bu sayfa giriş gerektiriyor. Önce Firebase bağlantısını kurun (README › Kurulum).</Uyari></div>;
   }
@@ -23,10 +22,9 @@ export default function KorumaliRota({ children }: { children: ReactNode }) {
 
 /** Giriş yapmış kullanıcıyı giriş/kayıt sayfalarından uzaklaştırır. */
 export function MisafirRota({ children }: { children: ReactNode }) {
-  const { kullanici, yukleniyor, ogrenci } = useAuth();
+  const { kullanici, yukleniyor } = useAuth();
   const konum = useLocation();
   if (yukleniyor) return <SayfaYukleniyor />;
-  if (ogrenci) return <Navigate to="/ogrenci" replace />;
   if (kullanici) {
     const donus = new URLSearchParams(konum.search).get('donus');
     return <Navigate to={donus && donus.startsWith('/') ? donus : '/'} replace />;

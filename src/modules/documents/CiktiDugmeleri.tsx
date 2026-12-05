@@ -24,10 +24,8 @@ export default function CiktiDugmeleri({ belge, bicimler, tur, turAdi, kaynak, e
     setCalisan(b); setDurum(null);
     try {
       const bel = await belge();
-      const s = await belgeUretVeKaydet(bel, b, { tur, turAdi, kaynak: typeof kaynak === 'function' ? kaynak() : kaynak });
-      setDurum(s.bulutta
-        ? { tur: 'basari', m: `${BICIM_BILGI[b].ad} dosyası indirildi ve Dosyalarım'a kaydedildi.` }
-        : { tur: 'dikkat', m: `${BICIM_BILGI[b].ad} dosyası indirildi. Bulut depolama kullanılamadığı için Dosyalarım'da yalnızca kaydı tutuldu.` });
+      await belgeUretVeKaydet(bel, b, { tur, turAdi, kaynak: typeof kaynak === 'function' ? kaynak() : kaynak });
+      setDurum({ tur: 'basari', m: `${BICIM_BILGI[b].ad} dosyası indirildi.` });
     } catch (e) {
       setDurum({ tur: 'hata', m: hataMesaji(e) });
     } finally { setCalisan(null); }

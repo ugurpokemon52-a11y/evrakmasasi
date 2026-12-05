@@ -1,5 +1,3 @@
-import type { Timestamp } from 'firebase/firestore';
-
 /** Devam durumları: Geldi, Devamsız, İzinli, Raporlu, Sabah yarım gün (öğleden sonra yok), Öğleden sonra yarım gün (sabah yok) */
 export type DevamDurumu = 'G' | 'D' | 'İ' | 'R' | 'S' | 'Ö';
 export const DEVAM: Record<DevamDurumu, { ad: string; renk: string; devamsizlik: number; ozurlu: boolean }> = {
@@ -23,8 +21,6 @@ export interface Isletme {
 
 export interface StajOgrencisi {
   id: string; ad: string; no: string; sinif: string; alan: string; dal: string; isletmeId: string; veliAd: string; veliTel: string;
-  /** Öğrenci paneli giriş kodu (10 hane) ve geçerli olduğu eğitim yılı */
-  kod: string | null; kodYili: string | null;
   /** Öğrenci panelinde gösterilen, öğrencinin kendi kaydına yazılmış bilgiler */
   isletmeAdi: string; okulAdi: string; ogretmenAdi: string;
 }
@@ -43,18 +39,9 @@ export interface NotDonemi { puanlar: Record<string, (number | null)[]> }
 
 export interface Fesih { id: string; ogrenciId: string; tarih: string; gerekce: string; aciklama: string }
 
-export interface DekontKaydi { durum: 'teslim' | 'reddedildi'; tarih: string; tutar: string; dosyaYolu: string | null; dosyaAdi: string | null; kaynak: 'ogretmen' | 'ogrenci' }
+export interface DekontKaydi { durum: 'teslim' | 'reddedildi'; tarih: string; tutar: string }
 /** stajDekontlar/{ogrenciId} */
 export interface DekontBelgesi { aylar: Record<string, DekontKaydi> }
-
-/** stajBildirimleri/{id} — öğrencinin gönderdiği, öğretmen onayı bekleyen kayıt */
-export interface Bildirim {
-  id: string; ogrenciId: string; tur: 'devamsizlik' | 'dekont';
-  /** devamsızlık: yyyy-MM-dd; dekont: yyyy-MM */
-  tarih: string; neden: 'raporlu' | 'izinli' | 'mazeret' | null; aciklama: string;
-  dosyaYolu: string | null; dosyaAdi: string | null; tutar: string;
-  durum: 'bekliyor' | 'onaylandi' | 'reddedildi'; ogretmenNotu: string; olusturma: Timestamp | null;
-}
 
 /** stajAyar/genel */
 export interface StajAyari { kriterler: { ad: string; puan: number }[]; koordinatorMudurYrd: string }

@@ -18,7 +18,7 @@ function TemaDugmesi() {
 }
 
 function KullaniciMenusu() {
-  const { kullanici, profil, cikisYap, ogrenci, admin } = useAuth();
+  const { kullanici, profil, cikisYap, admin } = useAuth();
   const [acik, setAcik] = useState(false);
   const kutu = useRef<HTMLDivElement>(null);
   const git = useNavigate();
@@ -28,7 +28,6 @@ function KullaniciMenusu() {
     return () => document.removeEventListener('mousedown', kapat);
   }, []);
   if (!kullanici) return <Link to="/giris" className={butonSinifi('birincil', 'px-3 sm:px-4')}>Giriş yap</Link>;
-  if (ogrenci) return <button type="button" onClick={async () => { await cikisYap(); git('/ogrenci'); }} className={butonSinifi('ikincil', 'px-3')}>Öğrenci çıkışı</button>;
   const ad = profil?.adSoyad || kullanici.displayName || kullanici.email || 'Hesabım';
   const bas = ad.split(' ').map(s => s[0]).slice(0, 2).join('').toLocaleUpperCase('tr-TR');
   return (

@@ -9,7 +9,7 @@ import { AcikGorevler } from '@/modules/schools/gorevler';
 const SSS: [string, string][] = [
   ['EvrakMasası ücretli mi?', 'Hayır. Bütün modüller herkese açık ve ücretsiz; belge üretme sınırı yok.'],
   ['Belgelerimde okul ve müdür bilgileri nasıl yer alıyor?', 'Kayıt olurken girdiğin okul, il-ilçe ve müdür bilgileri her belgenin başlığına ve “Uygundur” imza alanına kendiliğinden yazılır. Bilgiler değişirse profilinden güncellemen yeterli.'],
-  ['Hangi dosya biçimlerinde çıktı alabilirim?', 'Planlar ve tutanaklar Word (.docx), tablolar Excel (.xlsx), raporlar PDF olarak üretilir. Ürettiğin her belge “Dosyalarım” sayfasında saklanır.'],
+  ['Hangi dosya biçimlerinde çıktı alabilirim?', 'Planlar ve tutanaklar Word (.docx), tablolar Excel (.xlsx), raporlar PDF olarak üretilir. Ürettiğin belgelerin kaydı “Dosyalarım” sayfasında tutulur; oradan kaynağına dönüp yeniden üretebilirsin.'],
   ['Yıllık planlardaki haftalar nasıl belirleniyor?', 'Haftalar o yılın çalışma takvimine göre oluşur; ara tatil, yarıyıl tatili, resmi tatiller ve sınav haftaları kendiliğinden işaretlenir.'],
   ['Öğrencilerimin bilgileri güvende mi?', 'Her öğretmen yalnızca kendi kayıtlarını görebilir. Staj modülündeki öğrenciler yalnızca öğretmenin verdiği kodla, sadece kendi kaydına erişir.'],
   ['Telefonda kullanabilir miyim?', 'Evet. Arayüz önce telefon için tasarlandı; tarayıcıdan açıp ana ekrana ekleyebilirsin.']

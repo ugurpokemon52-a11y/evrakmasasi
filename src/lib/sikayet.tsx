@@ -14,12 +14,12 @@ export async function sikayetEt(hedefYol: string, ozet: string, neden: string, a
 
 /** İçeriğin yanında küçük "Şikâyet et" bağlantısı ve açılır form. */
 export function SikayetDugmesi({ hedefYol, ozet }: { hedefYol: string; ozet: string }) {
-  const { kullanici, ogrenci } = useAuth();
+  const { kullanici } = useAuth();
   const [acik, setAcik] = useState(false);
   const [neden, setNeden] = useState(SIKAYET_NEDENLERI[0]);
   const [aciklama, setAciklama] = useState('');
   const [durum, setDurum] = useState('');
-  if (!kullanici || ogrenci) return <Link to="/giris" className="text-xs text-slate-400 hover:underline">Şikâyet et</Link>;
+  if (!kullanici) return <Link to="/giris" className="text-xs text-slate-400 hover:underline">Şikâyet et</Link>;
   if (durum === 'ok') return <span className="text-xs text-emerald-700">Şikâyetin iletildi, teşekkürler.</span>;
   return (
     <span className="inline-block">

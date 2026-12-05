@@ -8,8 +8,7 @@ import { Alan, Buton, SayfaBasligi, SecimAlani, Uyari } from '@/components/ui';
 import { fbDb } from '@/lib/firebase';
 import { aramaAnahtari, tarihTR } from '@/lib/format';
 import { hataMesaji } from '@/lib/hatalar';
-import { arsiviGetir, arsivSil, arsivYukle, KATEGORILER, type ArsivBelgesi } from '@/modules/documents/arsiv/servis';
-import { boyutYaz } from '@/modules/documents/dosyaServisi';
+import { arsivEkle, arsiviGetir, arsivSil, BICIMLER, KATEGORILER, type ArsivBelgesi, type ArsivBicimi } from '@/modules/documents/arsiv/servis';
 import { ORNEK_MUFREDAT } from '@/modules/plans/planServisi';
 import type { MufredatDersi } from '@/modules/plans/types';
 import { ILLER } from '@/modules/schools/data/ilIlce';
@@ -108,9 +107,8 @@ function Mufredat() {
 /* ---------------- Hazır evrak ---------------- */
 function Arsiv() {
   const [l, setL] = useState<ArsivBelgesi[]>([]);
-  const [v, setV] = useState({ kategori: KATEGORILER[0].ad, altBaslik: KATEGORILER[0].altlar[0], ad: '', aciklama: '' });
-  const [dosya, setDosya] = useState<File | null>(null);
-  const [girdiAnahtari, setGirdiAnahtari] = useState(0);
+  const bos = { kategori: KATEGORILER[0].ad, altBaslik: KATEGORILER[0].altlar[0], ad: '', aciklama: '', link: '', bicim: 'PDF' as ArsivBicimi };
+  const [v, setV] = useState(bos);
   const [durum, setDurum] = useState<Durum>(null);
   const [yuk, setYuk] = useState(false);
   const yenile = () => arsiviGetir(true).then(setL).catch(e => setDurum({ tur: 'hata', m: hataMesaji(e) }));
@@ -119,25 +117,26 @@ function Arsiv() {
   return (
     <div className="grid gap-4">
       <div className="kart grid gap-3 sm:grid-cols-2">
-        <h2 className="font-semibold sm:col-span-2">Belge yükle</h2>
+        <h2 className="font-semibold sm:col-span-2">Belge ekle</h2>
+        <p className="text-sm text-slate-600 sm:col-span-2 dark:text-slate-400">Dosyayı Google Drive'ına yükle, sağ tık › Paylaş › Genel erişim: <b>Bağlantıya sahip olan herkes</b> yap, “Bağlantıyı kopyala” ile aldığın adresi aşağıya yapıştır.</p>
         <SecimAlani id="a-k" etiket="Kategori" value={v.kategori} onChange={e => setV({ ...v, kategori: e.target.value, altBaslik: KATEGORILER.find(k => k.ad === e.target.value)?.altlar[0] ?? '' })}>{KATEGORILER.map(k => <option key={k.ad}>{k.ad}</option>)}</SecimAlani>
         <div><Alan id="a-a" etiket="Alt başlık" list="altlar" value={v.altBaslik} onChange={e => setV({ ...v, altBaslik: e.target.value })} /><datalist id="altlar">{altlar.map(a => <option key={a} value={a} />)}</datalist></div>
         <Alan id="a-ad" etiket="Belge adı" value={v.ad} onChange={e => setV({ ...v, ad: e.target.value })} />
-        <Alan id="a-ac" etiket="Kısa açıklama" value={v.aciklama} onChange={e => setV({ ...v, aciklama: e.target.value })} />
-        <label className="text-sm sm:col-span-2"><span className="etiket">Dosya (PDF, Word, Excel, görsel; en fazla 25 MB)</span><input key={girdiAnahtari} type="file" accept=".pdf,.doc,.docx,.xls,.xlsx,.ppt,.pptx,image/*" onChange={e => { const f = e.target.files?.[0] ?? null; setDosya(f); if (f && !v.ad) setV({ ...v, ad: f.name.replace(/\.[^.]+$/, '') }); }} /></label>
+        <SecimAlani id="a-b" etiket="Dosya türü" value={v.bicim} onChange={e => setV({ ...v, bicim: e.target.value as ArsivBicimi })}>{BICIMLER.map(b => <option key={b}>{b}</option>)}</SecimAlani>
+        <div className="sm:col-span-2"><Alan id="a-l" etiket="Google Drive paylaşım bağlantısı" inputMode="url" placeholder="https://drive.google.com/file/d/…/view?usp=sharing" value={v.link} onChange={e => setV({ ...v, link: e.target.value })} /></div>
+        <div className="sm:col-span-2"><Alan id="a-ac" etiket="Kısa açıklama" value={v.aciklama} onChange={e => setV({ ...v, aciklama: e.target.value })} /></div>
         {durum && <div className="sm:col-span-2"><Uyari tur={durum.tur}>{durum.m}</Uyari></div>}
-        <Buton type="button" className="justify-self-start" yukleniyor={yuk} disabled={!dosya || !v.ad.trim() || !v.altBaslik.trim()} onClick={async () => {
-          if (!dosya) return; if (dosya.size > 25 * 1048576) return setDurum({ tur: 'hata', m: 'Dosya 25 MB\'tan büyük.' });
+        <Buton type="button" className="justify-self-start" yukleniyor={yuk} disabled={!v.link.trim() || !v.ad.trim() || !v.altBaslik.trim()} onClick={async () => {
           setYuk(true);
-          try { await arsivYukle({ ...v, ad: v.ad.trim(), altBaslik: v.altBaslik.trim() }, dosya); setDosya(null); setGirdiAnahtari(k => k + 1); setV({ ...v, ad: '', aciklama: '' }); setDurum({ tur: 'basari', m: 'Belge yüklendi.' }); await yenile(); }
+          try { await arsivEkle({ ...v, ad: v.ad.trim(), altBaslik: v.altBaslik.trim(), aciklama: v.aciklama.trim() }); setV({ ...v, ad: '', aciklama: '', link: '' }); setDurum({ tur: 'basari', m: 'Belge eklendi.' }); await yenile(); }
           catch (e) { setDurum({ tur: 'hata', m: hataMesaji(e) }); } finally { setYuk(false); }
-        }}>Yükle</Buton>
+        }}>Ekle</Buton>
       </div>
       <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200 bg-white dark:divide-slate-800 dark:border-slate-800 dark:bg-slate-900">
         {l.length === 0 && <li className="p-4 text-sm text-slate-500">Arşivde belge yok.</li>}
         {l.map(b => (
           <li key={b.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-            <span className="min-w-0 flex-1"><b>{b.ad}</b><span className="block text-sm text-slate-500">{b.kategori} › {b.altBaslik} · {boyutYaz(b.boyut)} · {b.indirme ?? 0} indirme</span></span>
+            <span className="min-w-0 flex-1"><a href={b.link} target="_blank" rel="noreferrer" className="font-bold hover:underline">{b.ad}</a><span className="block text-sm text-slate-500">{b.kategori} › {b.altBaslik} · {b.bicim} · {b.indirme ?? 0} indirme</span></span>
             <button type="button" className="text-sm text-red-700 hover:underline" onClick={() => window.confirm(`“${b.ad}” silinsin mi?`) && arsivSil(b).then(yenile)}>Sil</button>
           </li>
         ))}

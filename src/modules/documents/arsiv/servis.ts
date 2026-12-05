@@ -1,6 +1,5 @@
 import { addDoc, collection, deleteDoc, doc, getDocs, increment, orderBy, query, serverTimestamp, updateDoc, type Timestamp } from 'firebase/firestore';
-import { deleteObject, getDownloadURL, ref, uploadBytes } from 'firebase/storage';
-import { fbDb, fbStorage } from '@/lib/firebase';
+import { fbDb } from '@/lib/firebase';
 import { aramaAnahtari } from '@/lib/format';
 
 /** Hazır evrak kategorileri ve önerilen alt başlıklar. Alt başlık yüklerken serbestçe yazılabilir. */
@@ -18,10 +17,22 @@ export const KATEGORILER: { ad: string; altlar: string[] }[] = [
   { ad: 'Yıl sonu / dönem sonu evrakları', altlar: ['Dönem sonu', 'Yıl sonu', 'Rapor örnekleri'] }
 ];
 
+export const BICIMLER = ['PDF', 'Word', 'Excel', 'PowerPoint', 'Görsel', 'Diğer'] as const;
+export type ArsivBicimi = (typeof BICIMLER)[number];
+
+/** Dosyalar yöneticinin Google Drive'ında durur; burada yalnızca paylaşım bağlantısı tutulur. */
 export interface ArsivBelgesi {
   id: string; kategori: string; altBaslik: string; ad: string; aciklama: string;
-  dosyaYolu: string; dosyaAdi: string; boyut: number; tur: string; arama: string; indirme: number; olusturma: Timestamp | null;
+  link: string; bicim: ArsivBicimi; arama: string; indirme: number; olusturma: Timestamp | null;
 }
+
+/** Drive paylaşım bağlantısından dosya kimliğini çıkarır (…/file/d/ID/…, ?id=ID, docs.google.com/…/d/ID). */
+export function driveKimligi(link: string): string | null {
+  const m = link.match(/\/d\/([\w-]{20,})/) ?? link.match(/[?&]id=([\w-]{20,})/);
+  return m ? m[1] : null;
+}
+export const onizlemeUrl = (b: ArsivBelgesi) => { const id = driveKimligi(b.link); return id ? `https://drive.google.com/file/d/${id}/preview` : null; };
+export const indirmeUrl = (b: ArsivBelgesi) => { const id = driveKimligi(b.link); return id ? `https://drive.google.com/uc?export=download&id=${id}` : b.link; };
 
 let onbellek: Promise<ArsivBelgesi[]> | null = null;
 export function arsiviGetir(yenile = false): Promise<ArsivBelgesi[]> {
@@ -33,24 +44,19 @@ export function arsiviGetir(yenile = false): Promise<ArsivBelgesi[]> {
   return onbellek;
 }
 
-export async function arsivUrl(b: ArsivBelgesi) { return getDownloadURL(ref(fbStorage(), b.dosyaYolu)); }
-
 /** İndirme sayacını artırır (kural yalnızca +1 artışa izin verir). */
 export async function indirmeSay(b: ArsivBelgesi) { await updateDoc(doc(fbDb(), 'arsiv', b.id), { indirme: increment(1) }).catch(() => undefined); }
 
 /* ---------- Admin ---------- */
-export async function arsivYukle(v: { kategori: string; altBaslik: string; ad: string; aciklama: string }, dosya: File) {
-  const temiz = dosya.name.replace(/[^\w.\-çğıöşüÇĞİÖŞÜ ]/g, '').slice(-80);
-  const yol = `arsiv/${Date.now()}-${temiz}`;
-  await uploadBytes(ref(fbStorage(), yol), dosya, { contentType: dosya.type || 'application/octet-stream' });
+export async function arsivEkle(v: { kategori: string; altBaslik: string; ad: string; aciklama: string; link: string; bicim: ArsivBicimi }) {
+  if (!driveKimligi(v.link)) throw new Error('Geçerli bir Google Drive paylaşım bağlantısı yapıştır (drive.google.com/file/d/… biçiminde).');
   await addDoc(collection(fbDb(), 'arsiv'), {
-    ...v, dosyaYolu: yol, dosyaAdi: dosya.name, boyut: dosya.size, tur: dosya.type, indirme: 0,
-    arama: aramaAnahtari(`${v.ad} ${v.aciklama} ${v.kategori} ${v.altBaslik} ${dosya.name}`), olusturma: serverTimestamp()
+    ...v, link: v.link.trim(), indirme: 0,
+    arama: aramaAnahtari(`${v.ad} ${v.aciklama} ${v.kategori} ${v.altBaslik}`), olusturma: serverTimestamp()
   });
   onbellek = null;
 }
 export async function arsivSil(b: ArsivBelgesi) {
-  await deleteObject(ref(fbStorage(), b.dosyaYolu)).catch(() => undefined);
   await deleteDoc(doc(fbDb(), 'arsiv', b.id));
   onbellek = null;
 }

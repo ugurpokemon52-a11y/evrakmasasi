@@ -1,4 +1,4 @@
-import { buyukHarfTR, egitimYili, GUNLER, isoGun, tarihTR } from '@/lib/format';
+import { buyukHarfTR, egitimYili, GUNLER, tarihTR } from '@/lib/format';
 import type { Belge, Blok, Hucre } from '@/modules/documents/model';
 import type { KullaniciProfili } from '@/types/kullanici';
 import { ayAdi, ayGunleri } from './servis';
@@ -81,20 +81,6 @@ export function fesihBelgesi(f: Fesih, o: StajOgrencisi, i: Isletme | undefined,
       { t: 'paragraf', girinti: true, metin: 'Gereğini bilgilerinize arz ederim.' },
       { t: 'imza', kisiler: [{ ad: '' }, { ust: tarihTR(f.tarih), ad: p.adSoyad, gorev: 'Koordinatör Öğretmen' }] },
       { t: 'imza', kisiler: [{ ust: 'İşletme Yetkilisi', ad: i?.yetkili ?? '' }, { ust: 'Öğrenci', ad: o.ad }, { ust: 'Veli', ad: o.veliAd }] }
-    ]
-  };
-}
-
-/* ---------- Giriş kodu listesi ---------- */
-export function kodListesiBelgesi(ogr: StajOgrencisi[], p: KullaniciProfili, adres: string): Belge {
-  return {
-    baslik: `${egitimYili()} Öğrenci Paneli Giriş Kodları`,
-    bloklar: [
-      { t: 'baslik', metin: okul(p) },
-      { t: 'baslik', metin: `${egitimYili()} İŞLETMELERDE MESLEKİ EĞİTİM ÖĞRENCİ PANELİ GİRİŞ KODLARI`, seviye: 2 },
-      { t: 'paragraf', metin: `Öğrenciler ${adres} adresine girip kendilerine verilen 10 haneli kodla dekont yükleyebilir ve devamsızlık bildirebilir. Kodlar yalnızca bu eğitim öğretim yılı için geçerlidir; kimseyle paylaşılmamalıdır.` },
-      { t: 'tablo', basliklar: ['No', 'Adı Soyadı', 'Sınıf', 'Giriş kodu'], genislikler: [12, 45, 15, 28], satirlar: ogr.filter(o => o.kod).map(o => [{ metin: o.no, hiza: 'orta' }, o.ad, { metin: o.sinif, hiza: 'orta' }, { metin: `${o.kod!.slice(0, 5)} ${o.kod!.slice(5)}`, kalin: true, hiza: 'orta' }]) },
-      { t: 'paragraf', metin: `Düzenleme tarihi: ${tarihTR(isoGun())}`, boyut: 'kucuk', hiza: 'sag' }
     ]
   };
 }

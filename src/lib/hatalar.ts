@@ -18,18 +18,11 @@ const MESAJLAR: Record<string, string> = {
   'auth/account-exists-with-different-credential': 'Bu e-posta başka bir giriş yöntemiyle kayıtlı.',
   'auth/requires-recent-login': 'Bu işlem için yeniden giriş yapmanız gerekiyor.',
   'permission-denied': 'Bu işlem için yetkiniz yok.',
-  'functions/not-found': 'Kod geçersiz. Öğretmeninden aldığın kodu kontrol et.',
-  'functions/failed-precondition': 'Bu kodun süresi dolmuş. Öğretmeninden yeni kod iste.',
-  'functions/resource-exhausted': 'Çok fazla hatalı deneme yapıldı. 15 dakika sonra tekrar dene.',
-  'functions/invalid-argument': 'Kod 10 haneli olmalı.',
-  'functions/internal': 'Sunucuda bir hata oluştu. Biraz sonra tekrar dene.',
-  'storage/unauthorized': 'Dosya yükleme izni yok.',
-  'storage/unknown': 'Dosya yüklenemedi.',
   'unavailable': 'Sunucuya ulaşılamadı. Bağlantınızı kontrol edin.'
 };
 
 export function hataMesaji(e: unknown): string {
-  if (e instanceof FirebaseError) return MESAJLAR[e.code] ?? (e.code.startsWith('functions/') && e.message ? e.message : `Bir hata oluştu (${e.code}).`);
+  if (e instanceof FirebaseError) return MESAJLAR[e.code] ?? `Bir hata oluştu (${e.code}).`;
   if (e instanceof Error) return e.message;
   return 'Beklenmeyen bir hata oluştu.';
 }

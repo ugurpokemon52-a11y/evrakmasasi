@@ -1,10 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Buton, SayfaBasligi, Uyari } from '@/components/ui';
+import { SayfaBasligi, Uyari } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { aramaAnahtari, tarihTR } from '@/lib/format';
 import { hataMesaji } from '@/lib/hatalar';
-import { boyutYaz, dosyaIndir, dosyalariDinle, dosyaSil, type DosyaKaydi } from '../dosyaServisi';
+import { boyutYaz, dosyalariDinle, dosyaSil, type DosyaKaydi } from '../dosyaServisi';
 import { BICIM_BILGI } from '../model';
 
 const ROZET: Record<string, string> = {
@@ -25,7 +25,7 @@ export default function DosyalarimSayfasi() {
   const [ara, setAra] = useState('');
   const [tur, setTur] = useState('');
   const [hata, setHata] = useState('');
-  const [isleniyor, setIsleniyor] = useState<string | null>(null);
+  const [, setIsleniyor] = useState<string | null>(null);
 
   useEffect(() => { if (kullanici) return dosyalariDinle(kullanici.uid, setDosyalar, e => setHata(hataMesaji(e))); }, [kullanici]);
 
@@ -39,7 +39,7 @@ export default function DosyalarimSayfasi() {
 
   return (
     <div>
-      <SayfaBasligi baslik="Dosyalarım" aciklama="Ürettiğin bütün belgeler burada. Bulutta saklananları istediğin zaman yeniden indirebilirsin." />
+      <SayfaBasligi baslik="Dosyalarım" aciklama="Ürettiğin belgelerin kaydı burada. Gerektiğinde “Yeniden üret” ile kaynağından tekrar indirebilirsin." />
       <div className="mb-4 grid gap-3 sm:grid-cols-[1fr_auto]">
         <input className="girdi" type="search" aria-label="Dosya ara" placeholder="Dosya adında ara (en az 2 harf)" value={ara} onChange={e => setAra(e.target.value)} />
         <select className="girdi" aria-label="Belge türü" value={tur} onChange={e => setTur(e.target.value)}>
@@ -62,13 +62,10 @@ export default function DosyalarimSayfasi() {
                 <span className={`rounded-lg px-2 py-1 text-xs font-bold uppercase ${ROZET[d.bicim]}`}>{BICIM_BILGI[d.bicim].uzanti}</span>
                 <div className="min-w-0 flex-1 basis-48">
                   <p className="truncate font-medium text-slate-900 dark:text-white" title={d.ad}>{d.ad}</p>
-                  <p className="text-sm text-slate-500">{d.turAdi} · {tarihTR(d.olusturma)} · {boyutYaz(d.boyut)}{!d.storageYolu && ' · yalnızca kayıt'}</p>
+                  <p className="text-sm text-slate-500">{d.turAdi} · {tarihTR(d.olusturma)} · {boyutYaz(d.boyut)}</p>
                 </div>
                 <div className="flex items-center gap-2">
-                  {d.storageYolu
-                    ? <Buton type="button" tur="ikincil" className="min-h-10 px-3 text-sm" yukleniyor={isleniyor === d.id} onClick={() => calistir(d.id, () => dosyaIndir(d))}>İndir</Buton>
-                    : kaynak && <Link to={kaynak} className="text-sm font-semibold text-marka-800 hover:underline dark:text-marka-300">Yeniden üret</Link>}
-                  {d.storageYolu && kaynak && <Link to={kaynak} className="text-sm text-slate-600 hover:underline dark:text-slate-300">Kaynağı aç</Link>}
+                  {kaynak && <Link to={kaynak} className="text-sm font-semibold text-marka-800 hover:underline dark:text-marka-300">Yeniden üret</Link>}
                   <button type="button" className="text-sm text-red-700 hover:underline dark:text-red-400" onClick={() => kullanici && window.confirm(`“${d.ad}” silinsin mi?`) && calistir(d.id, () => dosyaSil(kullanici.uid, d))}>Sil</button>
                 </div>
               </li>

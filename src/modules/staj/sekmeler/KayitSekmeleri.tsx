@@ -60,7 +60,7 @@ export function IsletmelerSekmesi() {
   );
 }
 
-const BOS_OGRENCI = (okulAdi: string, ogretmenAdi: string, alan: string): Omit<StajOgrencisi, 'id'> => ({ ad: '', no: '', sinif: '12/A', alan, dal: '', isletmeId: '', veliAd: '', veliTel: '', kod: null, kodYili: null, isletmeAdi: '', okulAdi, ogretmenAdi });
+const BOS_OGRENCI = (okulAdi: string, ogretmenAdi: string, alan: string): Omit<StajOgrencisi, 'id'> => ({ ad: '', no: '', sinif: '12/A', alan, dal: '', isletmeId: '', veliAd: '', veliTel: '', isletmeAdi: '', okulAdi, ogretmenAdi });
 
 export function OgrencilerSekmesi() {
   const { isletmeler, ogrenciler, profil, isletme } = useStaj();
@@ -126,7 +126,7 @@ export function OgrencilerSekmesi() {
       {ogrenciler.length === 0 ? <Bos>Henüz öğrenci yok.</Bos> : (
         <Liste>
           {ogrenciler.map(o => (
-            <Satir key={o.id} sag={<><KucukBtn onClick={() => setForm(o)}>Düzenle</KucukBtn><KucukBtn tehlike onClick={() => window.confirm(`${o.ad} silinsin mi? Giriş kodu da geçersiz olur.`) && ogrenciSil(o).catch(e => setDurum({ tur: 'hata', m: hataMesaji(e) }))}>Sil</KucukBtn></>}>
+            <Satir key={o.id} sag={<><KucukBtn onClick={() => setForm(o)}>Düzenle</KucukBtn><KucukBtn tehlike onClick={() => window.confirm(`${o.ad} silinsin mi?`) && ogrenciSil(o).catch(e => setDurum({ tur: 'hata', m: hataMesaji(e) }))}>Sil</KucukBtn></>}>
               <p className="font-semibold">{o.no} {o.ad}</p>
               <p className="text-sm text-slate-500">{o.sinif} · {isletme(o.isletmeId)?.ad ?? <span className="text-vurgu-700">işletme seçilmedi</span>}{o.veliTel ? ` · veli ${o.veliTel}` : ''}</p>
             </Satir>

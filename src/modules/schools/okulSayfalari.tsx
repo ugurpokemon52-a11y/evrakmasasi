@@ -92,7 +92,7 @@ function Yildizlar({ puan, sec }: { puan: number; sec?: (n: number) => void }) {
 }
 
 function SoruKarti({ okulId, s }: { okulId: string; s: Soru }) {
-  const { kullanici, profil, ogrenci } = useAuth();
+  const { kullanici, profil } = useAuth();
   const [cevaplar, setCevaplar] = useState<Cevap[]>([]);
   const [metin, setMetin] = useState('');
   const [hata, setHata] = useState('');
@@ -108,7 +108,7 @@ function SoruKarti({ okulId, s }: { okulId: string; s: Soru }) {
             {kullanici?.uid === c.uid && <button type="button" className="ml-2 text-red-600 hover:underline" onClick={() => deleteDoc(doc(fbDb(), 'okullar', okulId, 'sorular', s.id, 'cevaplar', c.id))}>sil</button>}</p>
         </div>
       ))}
-      {kullanici && profil && !ogrenci && (
+      {kullanici && profil && (
         <div className="flex gap-2">
           <input className="girdi" aria-label="Cevap yaz" placeholder="Cevap yaz" value={metin} maxLength={1000} onChange={e => setMetin(e.target.value)} />
           <Buton type="button" disabled={!metin.trim()} onClick={() => addDoc(collection(fbDb(), 'okullar', okulId, 'sorular', s.id, 'cevaplar'), { metin: metin.trim(), uid: kullanici.uid, adSoyad: profil.adSoyad, tarih: serverTimestamp() }).then(() => setMetin('')).catch(e => setHata(hataMesaji(e)))}>Gönder</Buton>
@@ -121,7 +121,7 @@ function SoruKarti({ okulId, s }: { okulId: string; s: Soru }) {
 
 export function OkulSayfasi() {
   const { okulId = '' } = useParams();
-  const { kullanici, profil, ogrenci } = useAuth();
+  const { kullanici, profil } = useAuth();
   const [okul, setOkul] = useState<Okul | null | undefined>(undefined);
   const [degerlendirmeler, setDegerlendirmeler] = useState<Degerlendirme[]>([]);
   const [sorular, setSorular] = useState<Soru[]>([]);
@@ -147,7 +147,7 @@ export function OkulSayfasi() {
   if (!firebaseHazir) return <Uyari tur="dikkat">Okul sayfaları için Firebase bağlantısı gerekli.</Uyari>;
   if (okul === undefined) return <SayfaYukleniyor />;
   if (okul === null) return <Uyari tur="hata">Okul bulunamadı. <Link to="/okullar" className="underline">Okullara dön</Link></Uyari>;
-  const yazabilir = !!kullanici && !!profil && !ogrenci;
+  const yazabilir = !!kullanici && !!profil;
 
   return (
     <div className="mx-auto grid max-w-3xl gap-5">

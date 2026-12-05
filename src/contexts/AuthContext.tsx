@@ -1,22 +1,16 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
-  createUserWithEmailAndPassword, getIdTokenResult, onAuthStateChanged, signInWithCustomToken, sendPasswordResetEmail, signInWithEmailAndPassword,
+  createUserWithEmailAndPassword, getIdTokenResult, onAuthStateChanged, sendPasswordResetEmail, signInWithEmailAndPassword,
   signInWithPopup, signOut, updateProfile, type User
 } from 'firebase/auth';
 import { doc, getDoc, onSnapshot, serverTimestamp, setDoc, updateDoc } from 'firebase/firestore';
-import { httpsCallable } from 'firebase/functions';
-import { fbAuth, fbDb, fbFunctions, firebaseHazir, googleSaglayici } from '@/lib/firebase';
+import { fbAuth, fbDb, firebaseHazir, googleSaglayici } from '@/lib/firebase';
 import { profilEksikleri, type KullaniciProfili, type ProfilAlanlari } from '@/types/kullanici';
-
-/** Öğrenci paneline kodla giren öğrencinin oturum bilgisi (öğretmen hesabı değildir). */
-export interface OgrenciOturumu { ogretmenUid: string; ogrenciId: string; egitimYili: string }
 
 interface AuthDegeri {
   kullanici: User | null;
-  ogrenci: OgrenciOturumu | null;
   /** Sunucudan verilen admin yetkisi (custom claim) */
   admin: boolean;
-  ogrenciGirisi: (kod: string) => Promise<void>;
   profil: KullaniciProfili | null;
   yukleniyor: boolean;
   girisYap: (eposta: string, sifre: string) => Promise<void>;
@@ -46,7 +40,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [kullanici, setKullanici] = useState<User | null>(null);
   const [profil, setProfil] = useState<KullaniciProfili | null>(null);
   const [yukleniyor, setYukleniyor] = useState(firebaseHazir);
-  const [ogrenci, setOgrenci] = useState<OgrenciOturumu | null>(null);
   const [admin, setAdmin] = useState(false);
 
   useEffect(() => {
@@ -55,16 +48,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     const iptal = onAuthStateChanged(fbAuth(), async u => {
       profilAboneligi?.();
       setKullanici(u);
-      if (!u) { setProfil(null); setOgrenci(null); setAdmin(false); setYukleniyor(false); return; }
+      if (!u) { setProfil(null); setAdmin(false); setYukleniyor(false); return; }
       setYukleniyor(true);
       const claims = (await getIdTokenResult(u)).claims;
-      if (claims.rol === 'ogrenci') {
-        setProfil(null);
-        setOgrenci({ ogretmenUid: String(claims.ogretmenUid), ogrenciId: String(claims.ogrenciId), egitimYili: String(claims.egitimYili ?? '') });
-        setYukleniyor(false);
-        return;
-      }
-      setOgrenci(null);
       setAdmin(claims.admin === true);
       profilAboneligi = onSnapshot(doc(fbDb(), 'users', u.uid), snap => {
         setProfil(snap.exists() ? ({ ...(snap.data() as KullaniciProfili), uid: u.uid }) : null);
@@ -114,14 +100,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const cikisYap = useCallback(async () => { await signOut(fbAuth()); }, []);
 
-  const ogrenciGirisi = useCallback(async (kod: string) => {
-    const f = httpsCallable<{ kod: string }, { token: string }>(fbFunctions(), 'ogrenciGiris');
-    const { data } = await f({ kod: kod.replace(/\D/g, '') });
-    await signInWithCustomToken(fbAuth(), data.token);
-  }, []);
-
-  const deger = useMemo<AuthDegeri>(() => ({ kullanici, ogrenci, admin, ogrenciGirisi, profil, yukleniyor, girisYap, kayitOl, googleIleGiris, sifreSifirla, profilKaydet, cikisYap }),
-    [kullanici, ogrenci, admin, ogrenciGirisi, profil, yukleniyor, girisYap, kayitOl, googleIleGiris, sifreSifirla, profilKaydet, cikisYap]);
+  const deger = useMemo<AuthDegeri>(() => ({ kullanici, admin, profil, yukleniyor, girisYap, kayitOl, googleIleGiris, sifreSifirla, profilKaydet, cikisYap }),
+    [kullanici, admin, profil, yukleniyor, girisYap, kayitOl, googleIleGiris, sifreSifirla, profilKaydet, cikisYap]);
 
   return <AuthCtx.Provider value={deger}>{children}</AuthCtx.Provider>;
 }

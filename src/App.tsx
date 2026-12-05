@@ -18,7 +18,6 @@ const DosyalarimSayfasi = lazy(() => import('@/modules/documents/pages/Dosyalari
 const OturmaListesi = lazy(() => import('@/modules/seating/pages/OturmaSayfalari').then(m => ({ default: m.OturmaListesi })));
 const OturmaPlaniSayfasi = lazy(() => import('@/modules/seating/pages/OturmaSayfalari').then(m => ({ default: m.OturmaPlaniSayfasi })));
 const StajSayfasi = lazy(() => import('@/modules/staj/pages/StajSayfasi'));
-const OgrenciPaneli = lazy(() => import('@/modules/staj/pages/OgrenciPaneli'));
 const ArsivSayfasi = lazy(() => import('@/modules/documents/arsiv/ArsivSayfasi'));
 const OkullarSayfasi = lazy(() => import('@/modules/schools/okulSayfalari').then(m => ({ default: m.OkullarSayfasi })));
 const OkulSayfasi = lazy(() => import('@/modules/schools/okulSayfalari').then(m => ({ default: m.OkulSayfasi })));
@@ -51,7 +50,6 @@ const router = createBrowserRouter([
       { path: '/sinav-analizi/:sinavId', element: gec(<KorumaliRota><SinavSayfasi /></KorumaliRota>) },
       { path: '/staj', element: gec(<KorumaliRota><StajSayfasi /></KorumaliRota>) },
       { path: '/staj/:sekme', element: gec(<KorumaliRota><StajSayfasi /></KorumaliRota>) },
-      { path: '/ogrenci', element: gec(<OgrenciPaneli />) },
       { path: '/arsiv', element: gec(<ArsivSayfasi />) },
       { path: '/okullar', element: gec(<OkullarSayfasi />) },
       { path: '/okullar/:okulId', element: gec(<OkulSayfasi />) },

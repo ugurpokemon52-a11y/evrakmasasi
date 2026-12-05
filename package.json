@@ -8,7 +8,7 @@
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "typecheck": "tsc -b --noEmit",
-    "test:kurallar": "npx -y firebase-tools@14 emulators:exec --only firestore,storage --project demo-evrakmasasi \"node --test tests/\"",
+    "test:kurallar": "npx -y firebase-tools@14 emulators:exec --only firestore --project demo-evrakmasasi \"node --test tests/\"",
     "yayinla": "npm run build && npx -y firebase-tools@14 deploy --only hosting",
     "yayinla:hepsi": "npm run build && npx -y firebase-tools@14 deploy"
   },
@@ -19,7 +19,6 @@
     "firebase": "^11.10.0",
     "jspdf": "^3.0.4",
     "jspdf-autotable": "^5.0.9",
-    "jszip": "^3.10.2",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.30.6"
