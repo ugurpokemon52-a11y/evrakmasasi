@@ -1,8 +1,7 @@
 # Android uygulamasını (APK) derler. Her main gönderiminde ve elle (Actions › APK derle › Run workflow) çalışır.
 # APK, Actions sayfasındaki çalıştırmanın altında ve "Releases" bölümünde indirilebilir.
 #
-# Firebase bağlantısı için yayinla.yml'deki VITE_FIREBASE_... sırları kullanılır.
-# Sırlar eklenmediyse APK yine derlenir ama giriş gerektiren sayfalar "Firebase bağlantısını kurun" uyarısı gösterir.
+# Firebase ayarları depodaki .env.production dosyasından okunur.
 name: APK derle
 
 on:
@@ -25,12 +24,6 @@ jobs:
       - run: npm ci
       - name: Web uygulamasını derle
         run: npm run build
-        env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
       - name: Derlemeyi uygulamaya kopyala
         run: |
           rm -rf android/app/src/main/assets/www

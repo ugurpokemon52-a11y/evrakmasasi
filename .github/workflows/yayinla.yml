@@ -4,8 +4,7 @@
 # GitHub › Settings › Secrets and variables › Actions bölümüne eklenecekler:
 #   FIREBASE_SERVICE_ACCOUNT   firebase init hosting:github ile otomatik eklenir (ya da hizmet hesabı JSON'u)
 #   FIREBASE_PROJECT_ID        ör. evrakmasasi
-#   VITE_FIREBASE_API_KEY, VITE_FIREBASE_AUTH_DOMAIN, VITE_FIREBASE_PROJECT_ID,
-#   VITE_FIREBASE_MESSAGING_SENDER_ID, VITE_FIREBASE_APP_ID
+# (Firebase web ayarları .env.production dosyasında.)
 name: Yayınla
 
 on:
@@ -33,12 +32,6 @@ jobs:
       - run: npm ci
       - name: Derle
         run: npm run build
-        env:
-          VITE_FIREBASE_API_KEY: ${{ secrets.VITE_FIREBASE_API_KEY }}
-          VITE_FIREBASE_AUTH_DOMAIN: ${{ secrets.VITE_FIREBASE_AUTH_DOMAIN }}
-          VITE_FIREBASE_PROJECT_ID: ${{ secrets.VITE_FIREBASE_PROJECT_ID }}
-          VITE_FIREBASE_MESSAGING_SENDER_ID: ${{ secrets.VITE_FIREBASE_MESSAGING_SENDER_ID }}
-          VITE_FIREBASE_APP_ID: ${{ secrets.VITE_FIREBASE_APP_ID }}
       - name: Firebase Hosting
         if: env.HOSTING_HAZIR == 'true'
         uses: FirebaseExtended/action-hosting-deploy@v0

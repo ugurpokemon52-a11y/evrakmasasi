@@ -107,7 +107,7 @@ Site `https://PROJE.web.app` adresinde açılır.
 `.github/workflows/yayinla.yml` hazır: `main` dalına gönderilen her değişiklik canlıya çıkar, pull request'ler için 7 günlük önizleme adresi oluşur.
 
 1. `firebase init hosting:github` komutunu çalıştır; GitHub deposunu seç. `FIREBASE_SERVICE_ACCOUNT_...` sırrını kendisi ekler. Oluşturduğu iş akışı dosyalarını silip bu depodakini kullanabilirsin; sırrın adını `FIREBASE_SERVICE_ACCOUNT` olarak değiştir ya da iş akışındaki adı uyarla.
-2. Depoda **Settings › Secrets and variables › Actions** bölümüne `FIREBASE_PROJECT_ID` ve `.env` dosyasındaki beş `VITE_FIREBASE_...` değerini ekle.
+2. Depoda **Settings › Secrets and variables › Actions** bölümüne `FIREBASE_PROJECT_ID` ekle (Firebase web ayarları `.env.production` dosyasında).
 
 Kurallar iş akışıyla yayınlanmaz; değiştirdiğinde `firebase deploy --only firestore:rules,firestore:indexes` çalıştır.
 
@@ -115,7 +115,7 @@ Kurallar iş akışıyla yayınlanmaz; değiştirdiğinde `firebase deploy --onl
 
 `android/` klasörü web uygulamasını telefona kurulan bir uygulamaya çevirir; veriler yine aynı Firebase projesinde durur, telefonla bilgisayar aynı hesabı görür.
 
-1. Projeyi GitHub'a gönder ve **Settings › Secrets and variables › Actions** bölümüne `.env` dosyasındaki beş `VITE_FIREBASE_...` değerini ekle.
+1. Firebase web ayarlarını `.env.production` dosyasına yaz ve projeyi GitHub'a gönder.
 2. **Actions › APK derle › Run workflow** (her `main` gönderiminde de kendiliğinden çalışır).
 3. Birkaç dakika sonra APK, deponun **Releases** bölümünde `EvrakMasasi-vN.apk` adıyla iner. Telefonda açıp kur (“bilinmeyen kaynaklara izin ver” istenir).
 
