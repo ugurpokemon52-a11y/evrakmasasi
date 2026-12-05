@@ -111,6 +111,16 @@ Site `https://PROJE.web.app` adresinde açılır.
 
 Kurallar iş akışıyla yayınlanmaz; değiştirdiğinde `firebase deploy --only firestore:rules,firestore:indexes` çalıştır.
 
+## Android uygulaması (APK)
+
+`android/` klasörü web uygulamasını telefona kurulan bir uygulamaya çevirir; veriler yine aynı Firebase projesinde durur, telefonla bilgisayar aynı hesabı görür.
+
+1. Projeyi GitHub'a gönder ve **Settings › Secrets and variables › Actions** bölümüne `.env` dosyasındaki beş `VITE_FIREBASE_...` değerini ekle.
+2. **Actions › APK derle › Run workflow** (her `main` gönderiminde de kendiliğinden çalışır).
+3. Birkaç dakika sonra APK, deponun **Releases** bölümünde `EvrakMasasi-vN.apk` adıyla iner. Telefonda açıp kur (“bilinmeyen kaynaklara izin ver” istenir).
+
+Uygulamada farklar: Google ile giriş yoktur (e-posta/şifre kullanılır); indirilen dosyalar **İndirilenler/EvrakMasasi** klasörüne kaydedilir ve paylaşım menüsü açılır; Drive bağlantıları telefonun tarayıcısında açılır. Güncellemeler aynı imza anahtarıyla (`android/app/evrakmasasi.jks`) derlendiği için eski sürümün üstüne kurulur.
+
 ## 5. Güvenlik
 
 - **Kurallar:** `firestore.rules`. Her öğretmen yalnızca kendi verisini görür; admin yetkisi yalnızca sunucudan (custom claim) verilir; ortak içeriğe (müfredat, arşiv, okullar, sınav görevleri) yalnızca admin yazar.

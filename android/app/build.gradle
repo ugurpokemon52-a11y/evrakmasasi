@@ -1,0 +1,40 @@
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.huseyinocak.evrakmasasi'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'com.huseyinocak.evrakmasasi'
+        minSdk 29
+        targetSdk 34
+        versionCode (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+        versionName "1.0." + (System.getenv('GITHUB_RUN_NUMBER') ?: '0')
+    }
+
+    signingConfigs {
+        anahtar {
+            storeFile file('evrakmasasi.jks')
+            storePassword 'evrakmasasi2026'
+            keyAlias 'evrakmasasi'
+            keyPassword 'evrakmasasi2026'
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            signingConfig signingConfigs.anahtar
+        }
+        debug {
+            signingConfig signingConfigs.anahtar
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}

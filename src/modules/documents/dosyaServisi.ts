@@ -1,5 +1,6 @@
 import { addDoc, collection, deleteDoc, doc, onSnapshot, orderBy, query, serverTimestamp, type Timestamp } from 'firebase/firestore';
 import { fbAuth, fbDb, firebaseHazir } from '@/lib/firebase';
+import { androidKopru } from '@/lib/platform';
 import { BICIM_BILGI, dosyaAdi, type Belge, type Bicim } from './model';
 import { belgeUret } from './render';
 
@@ -15,6 +16,14 @@ export interface DosyaKaydi {
 }
 
 export function blobIndir(blob: Blob, ad: string) {
+  const kopru = androidKopru;
+  if (kopru) {
+    // Android uygulaması: dosya İndirilenler/EvrakMasasi klasörüne kaydedilir.
+    const r = new FileReader();
+    r.onload = () => kopru.saveFile(ad, String(r.result).split(',')[1] ?? '', blob.type || 'application/octet-stream');
+    r.readAsDataURL(blob);
+    return;
+  }
   const a = document.createElement('a');
   a.href = URL.createObjectURL(blob);
   a.download = ad;

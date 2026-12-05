@@ -7,3 +7,8 @@ dist
 firebase-debug.log
 firestore-debug.log
 service-account.json
+android/.gradle
+android/build
+android/app/build
+android/app/src/main/assets/www
+android/local.properties

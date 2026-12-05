@@ -5,6 +5,7 @@ import { Alan, Buton, Uyari } from '@/components/ui';
 import { useAuth } from '@/contexts/AuthContext';
 import { hataMesaji } from '@/lib/hatalar';
 import { BOS_PROFIL, profilEksikleri, type ProfilAlanlari } from '@/types/kullanici';
+import { uygulamaIcinde } from '@/lib/platform';
 import { AuthKabugu, Ayrac, GoogleDugmesi } from './GirisSayfasi';
 
 export default function KayitSayfasi() {
@@ -31,7 +32,7 @@ export default function KayitSayfasi() {
   return (
     <AuthKabugu baslik="Öğretmen hesabı oluştur" alt={<>Zaten hesabın var mı? <Link to={`/giris${prm.toString() ? '?' + prm : ''}`} className="font-semibold text-marka-800 hover:underline dark:text-marka-300">Giriş yap</Link></>}>
       <GoogleDugmesi metin="Google ile kayıt ol" />
-      <p className="-mt-2 text-center text-xs text-slate-500">Google ile kayıt olursan okul bilgilerini bir sonraki adımda girersin.</p>
+      {!uygulamaIcinde && <p className="-mt-2 text-center text-xs text-slate-500">Google ile kayıt olursan okul bilgilerini bir sonraki adımda girersin.</p>}
       <Ayrac />
       <form onSubmit={gonder} className="grid gap-4" noValidate>
         <Alan id="eposta" etiket="E-posta" type="email" autoComplete="email" inputMode="email" required value={eposta} onChange={e => setEposta(e.target.value)} />
